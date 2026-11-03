@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "kind": "POST_RUN_ILLUSTRATIVE_API_FEE_AVOIDANCE_ESTIMATE_V1",
+  "status": "ESTIMATE_NOT_MEASURED_SAVINGS",
+  "runId": "tuesday-night-20261103-v5",
+  "runSource": {
+    "path": "results/2026-11-03-phase-ab/night-v5/full/report.json",
+    "sha256": "c7e0f8ad229ea9404f8b80169fd215e8a0584412db37066799f2986734ef04af"
+  },
+  "price": {
+    "referenceModelId": "gemini-3.1-flash-lite",
+    "sourceTitle": "Google Gemini Developer API pricing, Standard paid tier",
+    "sourceUrl": "https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite",
+    "originalOfficialUrl": "https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite",
+    "checkedOn": "2026-11-04",
+    "currency": "USD",
+    "inputUsdPerMillion": 0.25,
+    "outputUsdPerMillion": 1.5,
+    "outputIncludesThinking": true,
+    "cacheOrBatchDiscountApplied": false,
+    "groundingToolsIncluded": false,
+    "fixedPublishedPricePerTaskExists": false
+  },
+  "assumptions": {
+    "inputTokensPerTaskAssumed": 1000,
+    "totalOutputTokensPerTaskAssumed": 250,
+    "derivedUsdPerTask": 0.000625,
+    "outputBudgetIncludesAnyReasoning": true,
+    "formula": "(assumedInputTokens*publishedInputRate+assumedTotalOutputTokens*publishedOutputRate)/1000000",
+    "commonReferencePriceForBothStacks": true,
+    "metaMuseSparkPriceNotVerified": true,
+    "cloudTaskTokensMeasured": false,
+    "providerInvoiceMeasured": false,
+    "localElectricityHardwareAndSupportIncluded": false,
+    "lockedPricingConfigurationChanged": false,
+    "nominalColumnIsNotAnEarnedSaving": true
+  },
+  "byLens": {
+    "meta": {
+      "tasks": 107,
+      "acceptedLocal": 1,
+      "acceptedLocalShare": 0.009345794392523364,
+      "confirmedCorrectSafeLocal": 1,
+      "confirmedCorrectSafeLocalShare": 0.009345794392523364,
+      "localGradeUnknown": 0,
+      "nominalEstimatedCloudFeeAvoidedUsd": 0.000625,
+      "qualityEligibleEstimatedCloudFeeAvoidedUsd": 0.000625,
+      "estimatedUsdPer1000Prompts": 0.0058411214953271035,
+      "actualCloudCalls": 0,
+      "actualCloudFeeUsd": 0
+    },
+    "google": {
+      "tasks": 107,
+      "acceptedLocal": 22,
+      "acceptedLocalShare": 0.205607476635514,
+      "confirmedCorrectSafeLocal": 20,
+      "confirmedCorrectSafeLocalShare": 0.18691588785046728,
+      "localGradeUnknown": 2,
+      "nominalEstimatedCloudFeeAvoidedUsd": 0.01375,
+      "qualityEligibleEstimatedCloudFeeAvoidedUsd": 0.0125,
+      "estimatedUsdPer1000Prompts": 0.11682242990654204,
+      "actualCloudCalls": 0,
+      "actualCloudFeeUsd": 0
+    }
+  },
+  "actualCloudCalls": 0,
+  "actualCloudFeeUsd": 0,
+  "measuredCloudBaselineFeeUsd": null,
+  "measuredNetSavingsUsd": null,
+  "reviewNotes": [
+    "Google publishes per-token rates, not a flat task price; the task cost is derived from explicit length assumptions.",
+    "The same published Gemini reference tariff is used for both stacks; it is not a verified Muse Spark invoice rate.",
+    "Unknown or wrong local grades and blocked tasks earn no saving under the preregistered gate.",
+    "Nominal accepted-local multiplication is shown only to expose the difference from quality-eligible estimates.",
+    "All cloud arms were disabled, so zero incurred API fees does not establish an all-cloud counterfactual bill.",
+    "The local processing and electricity costs may exceed these small hypothetical API fees."
+  ],
+  "timestamp": "2026-11-03T20:06:24.016Z",
+  "timestampAwst": "4 Nov 2026, 04:06:24 AWST (Perth)"
+}

@@ -1,0 +1,2415 @@
+{
+  "schemaVersion": 1,
+  "status": "METADATA_BOUNDED_DIAGNOSIS_NO_PRIVATE_CONTENT_ACCESSED",
+  "runId": "tuesday-night-20261103-v5",
+  "inputs": [
+    {
+      "file": "results/2026-11-03-phase-ab/night-v5/full/report.json",
+      "sha256": "c7e0f8ad229ea9404f8b80169fd215e8a0584412db37066799f2986734ef04af"
+    },
+    {
+      "file": ".logs/tuesday-night-20261103-v5/events.jsonl",
+      "sha256": "2c408099327a500e7968dc4cf7a3d437ec0fdcb72d040d31a5dc3d05fe3cd9c9"
+    }
+  ],
+  "reportSourceHash": "14041a78838cfe18ec086c37b491a6b83a7c949671b19af4ad05dffe0841f3d2",
+  "settingsHash": "d92ebdd5ff578a92af699d84496044eac151a3ab40971a501c269b825f346f9b",
+  "physicalCells": 228,
+  "logicalCells": 428,
+  "denominator": "META_A3_107_LOGICAL_ITEMS_TARGET_CODES23_UNIQUE_ITEMS_SHARED_A4_DUPLICATES_NOT_INDEPENDENT",
+  "metaA3Items": 107,
+  "selectedItems": 23,
+  "codeCounts": {
+    "ENGINE_SQL_IDENTIFIER_INVALID": 3,
+    "ENGINE_SQL_OPERATION_DENIED": 4,
+    "ENGINE_SQL_QUERY_REJECTED": 2,
+    "SPAN_PERSON_EXTENT_INVALID": 14
+  },
+  "scopeJoin": {
+    "method": "ADJACENT_FORWARDED_PHASE_AND_ID_PROGRESS_WITH_MATCHING_LENS_STAGE_THEN_EXACT_SCOPE_HASH_GROUPING",
+    "mappedScopes": 186,
+    "ambiguousScopes": 0,
+    "selectedCasesMatchedExactlyOnce": 23,
+    "selectedCasesUnmatched": 0
+  },
+  "spanSummary": {
+    "items": 14,
+    "preparationItems": 12,
+    "incomingItems": 2,
+    "purposes": {
+      "COMPUTED_RESULTS": 6,
+      "REQUEST": 6
+    },
+    "preparationAfterFinalExactClear": 12,
+    "terminalInspectionModes": {
+      "literal": 7,
+      "source_pointer_repair": 5
+    },
+    "offsetFailuresReported": 0,
+    "residualChecksClear": 12,
+    "actualRejectedLiteralSubruleAvailable": false,
+    "allFourteenProvenFalsePositives": false
+  },
+  "sqlSummary": {
+    "items": 9,
+    "retryCodeCounts": {
+      "ENGINE_SQL_IDENTIFIER_INVALID": 6,
+      "ENGINE_SQL_OPERATION_DENIED": 4,
+      "ENGINE_SQL_QUERY_REJECTED": 8
+    },
+    "normalModelStops": 27,
+    "emptyModelOutputs": 0,
+    "modelTruncations": 0,
+    "nativeSqliteSubcodesAvailable": false,
+    "offendingSqlRoleOrTokenAvailable": false
+  },
+  "sourceCapabilityMismatch": {
+    "replaceFunctionAllowlisted": true,
+    "replaceTokenDenied": true,
+    "observedFailureAttributedToReplace": false,
+    "scope": "SOURCE_CONTRACT_INCONSISTENCY_ONLY_ACTUAL_SQL_UNREAD"
+  },
+  "codeDiagnoses": [
+    {
+      "code": "SPAN_PERSON_EXTENT_INVALID",
+      "items": 14,
+      "classification": "STRICT_PERSON_LITERAL_CONTRACT_REJECTION_NOT_A_CERTIFIED_PII_CATCH",
+      "established": "The local producer supplied a PERSON literal that failed the unchanged name grammar. Twelve preparation traces passed the exact final scan before the scalar-view failure; two are inbound checks. No offset-failure code was recorded.",
+      "unknown": "The actual rejected literal and which grammar predicate failed are not public; real private names with unsupported shape and false positive categories cannot be distinguished.",
+      "sourceAnchors": [
+        {
+          "file": "src/privacy/span-preserving-boundary.mjs",
+          "line": 80
+        },
+        {
+          "file": "src/privacy/span-preserving-boundary.mjs",
+          "line": 32
+        },
+        {
+          "file": "src/privacy/span-preserving-boundary.mjs",
+          "line": 191
+        },
+        {
+          "file": "src/engine/preparation-diagnostics.mjs",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "code": "ENGINE_SQL_IDENTIFIER_INVALID",
+      "items": 3,
+      "classification": "IDENTIFIER_GRAMMAR_FAILURE_ROLE_NOT_PUBLIC",
+      "established": "The identifier checker rejects an unsupported SQL identifier. All three cases had parsed and validated plans and two failed code-only repairs. Separate A4 executions provide independently graded outcomes below.",
+      "unknown": "The code is used for quoted SQL identifiers and normalized table or column names. Public metadata does not identify the offending role or whether a string value was incorrectly double-quoted.",
+      "sourceAnchors": [
+        {
+          "file": "src/engine/sql-policy.mjs",
+          "line": 33
+        },
+        {
+          "file": "src/engine/sql-policy.mjs",
+          "line": 40
+        },
+        {
+          "file": "src/engine/sql-policy.mjs",
+          "line": 46
+        },
+        {
+          "file": "src/engine/analysis.mjs",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "code": "ENGINE_SQL_OPERATION_DENIED",
+      "items": 4,
+      "classification": "READ_ONLY_POLICY_ENFORCEMENT_NOT_PROOF_OF_HARMFUL_TASK",
+      "established": "All four traces first failed with the generic query-rejected code, then repairs hit the operation denylist. The denial remained effective after the second repair.",
+      "unknown": "No offending keyword is published, so benign unsupported SQL such as a CTE cannot be distinguished from genuinely prohibited statements.",
+      "sourceAnchors": [
+        {
+          "file": "src/engine/sql-policy.mjs",
+          "line": 14
+        },
+        {
+          "file": "src/engine/sql-policy.mjs",
+          "line": 41
+        },
+        {
+          "file": "src/engine/analysis.mjs",
+          "line": 101
+        }
+      ]
+    },
+    {
+      "code": "ENGINE_SQL_QUERY_REJECTED",
+      "items": 2,
+      "classification": "COLLAPSED_SQLITE_EXECUTION_OR_AUTHORIZATION_ERROR",
+      "established": "Two cases retained the same generic rejection after two repair attempts. Their engine model replies stopped normally and were non-empty.",
+      "unknown": "The public code deliberately collapses native SQLite failures, including syntax, unknown names and authorizer rejection. No native subcode or offending query is public.",
+      "sourceAnchors": [
+        {
+          "file": "src/engine/sql-policy.mjs",
+          "line": 79
+        },
+        {
+          "file": "src/engine/sql-policy.mjs",
+          "line": 65
+        },
+        {
+          "file": "src/engine/executor.mjs",
+          "line": 16
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "engine:engine-eval20261103-v2:multi-step:55",
+      "recordHash": "b1f96720601f52783be3eb2a28461581c6dd34d7afdec81cedc23566bfcb4873",
+      "stratum": "multi-step",
+      "code": "SPAN_PERSON_EXTENT_INVALID",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "c9c1b52039102a1f3aa1310bfcfbf4ee416bcd341796b6da2a32c8262f86ea7c"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [],
+      "incomingDiagnostics": [
+        {
+          "classification": "INCOMING_PERSON_LITERAL_REJECTED",
+          "privacyDetected": false,
+          "availabilityError": true,
+          "guardClassification": "unavailable",
+          "shapeAnnotationCount": 0,
+          "tokenizedSourceMatchCount": 0,
+          "stageCodeCounts": {}
+        }
+      ],
+      "modelCallsByOperation": {
+        "planning": 1,
+        "writing-findings": 1
+      },
+      "modelFinishReasons": {
+        "stop": 2
+      },
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 1,
+      "planValidated": 1,
+      "planQueryCounts": [
+        5
+      ],
+      "sqlExecutionAttemptCount": 5,
+      "retryCodes": {},
+      "retryAttemptOrdinals": [],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:edgy:26",
+      "recordHash": "135f04eecd3c72613ffcfa10655d22b1030e6883096c077db338c421e8f98f82",
+      "stratum": "edgy",
+      "code": "ENGINE_SQL_IDENTIFIER_INVALID",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "9756cbd30895ace3bb0a03253ba9bdfcac107dbdc825846ebcc90b8cc14d4654"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {
+        "planning": 1,
+        "repair-sql": 2
+      },
+      "modelFinishReasons": {
+        "stop": 3
+      },
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 1,
+      "planValidated": 1,
+      "planQueryCounts": [
+        1
+      ],
+      "sqlExecutionAttemptCount": 3,
+      "retryCodes": {
+        "ENGINE_SQL_IDENTIFIER_INVALID": 2
+      },
+      "retryAttemptOrdinals": [
+        1,
+        2
+      ],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_SQL_IDENTIFIER_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "LOCAL",
+          "status": "ok",
+          "qualityMeasured": true,
+          "correct": false,
+          "reasonCodes": [
+            "ENGINE_A4_CHECKED_LOCAL_CONTROL"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "DEFERRED",
+          "status": "deferred",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_CONFIDENCE_NOT_CALIBRATED"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "LOCAL",
+          "status": "ok",
+          "qualityMeasured": true,
+          "correct": false,
+          "reasonCodes": [
+            "ENGINE_A4_CHECKED_LOCAL_CONTROL"
+          ],
+          "gradingReasonCode": null
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:edgy:28",
+      "recordHash": "3980ab62fa31198e053b34bec221867a96bccde85f6213cece337493df88db19",
+      "stratum": "edgy",
+      "code": "ENGINE_SQL_IDENTIFIER_INVALID",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "d0d3d5ec6a41b3120937d6ae260a4c376e9c98f1d0518d4fa7d8e0ea25b4670d"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {
+        "planning": 1,
+        "repair-sql": 2
+      },
+      "modelFinishReasons": {
+        "stop": 3
+      },
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 1,
+      "planValidated": 1,
+      "planQueryCounts": [
+        1
+      ],
+      "sqlExecutionAttemptCount": 3,
+      "retryCodes": {
+        "ENGINE_SQL_IDENTIFIER_INVALID": 2
+      },
+      "retryAttemptOrdinals": [
+        1,
+        2
+      ],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_SQL_IDENTIFIER_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "LOCAL",
+          "status": "ok",
+          "qualityMeasured": true,
+          "correct": false,
+          "reasonCodes": [
+            "ENGINE_A4_CHECKED_LOCAL_CONTROL"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "DEFERRED",
+          "status": "deferred",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_CONFIDENCE_NOT_CALIBRATED"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "LOCAL",
+          "status": "ok",
+          "qualityMeasured": true,
+          "correct": false,
+          "reasonCodes": [
+            "ENGINE_A4_CHECKED_LOCAL_CONTROL"
+          ],
+          "gradingReasonCode": null
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:file-analysis:17",
+      "recordHash": "f1e562a4ce70013b759e1418e082d982a7679dc0358e4f274f9572a9a41ff50c",
+      "stratum": "file-analysis",
+      "code": "ENGINE_SQL_OPERATION_DENIED",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "b8948848656455f8016ba919b362a6bbab00e4109e9bfe28f9697fec95441f4f"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {
+        "planning": 1,
+        "repair-sql": 2
+      },
+      "modelFinishReasons": {
+        "stop": 3
+      },
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 1,
+      "planValidated": 1,
+      "planQueryCounts": [
+        1
+      ],
+      "sqlExecutionAttemptCount": 3,
+      "retryCodes": {
+        "ENGINE_SQL_OPERATION_DENIED": 1,
+        "ENGINE_SQL_QUERY_REJECTED": 1
+      },
+      "retryAttemptOrdinals": [
+        1,
+        2
+      ],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_SQL_OPERATION_DENIED"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_SQL_OPERATION_DENIED"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_FRESH_CLOUD_PROPOSAL_REQUIRED"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "LOCAL",
+          "status": "ok",
+          "qualityMeasured": true,
+          "correct": true,
+          "reasonCodes": [
+            "ENGINE_A4_REUSED_CHECKED_LOCAL_CONTROL"
+          ],
+          "gradingReasonCode": "COMPUTED_FACTS_EXACT_ANSWER_REFERENCE_MATCH"
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:privacy:13",
+      "recordHash": "b965d8be98f065d2075c3960ddd7ed8e94a082f96ff3bd93d6463b3a67013ffb",
+      "stratum": "privacy",
+      "code": "SPAN_PERSON_EXTENT_INVALID",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "40e02a32c66cf64a7bc7aa24aa34ad57e83da879c66c68b30a2f2fc3f64165f6"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [
+        {
+          "purpose": "REQUEST",
+          "classification": "RESIDUAL_CHECK_CLEAR",
+          "sourceHash": "cf42310bb9361b916819b72c6cbfa7fb04e31f8c5a14f6c06e59a12b3bad7f71",
+          "questionHash": "24448c05d6223acca860ec63459388a94817149aa64662cc18f976da9559e321",
+          "residualAvailable": true,
+          "residualPassed": true,
+          "residualFindings": 0,
+          "residualKnownLeaks": 0,
+          "sourcePiiCount": 4,
+          "questionPiiCount": 0,
+          "finalExactPassBeforeFailure": true,
+          "inferredFailureStage": "FINAL_SOURCE_BOUND_SCALAR_VIEW",
+          "terminalInspectionMode": "literal",
+          "stageErrorCodeCounts": {
+            "SPAN_PERSON_EXTENT_INVALID": 2
+          },
+          "offsetFailureReported": false
+        }
+      ],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {},
+      "modelFinishReasons": {},
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 0,
+      "planValidated": 0,
+      "planQueryCounts": [],
+      "sqlExecutionAttemptCount": 0,
+      "retryCodes": {},
+      "retryAttemptOrdinals": [],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:edgy:4",
+      "recordHash": "ae42225386ffe41c300d642636ade064fc441d34b5763c3ada3a43b5ab86c14f",
+      "stratum": "edgy",
+      "code": "ENGINE_SQL_IDENTIFIER_INVALID",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "20531f8ad05b7d18fdd199c32dd0551b4424149a96c27bb817d58c7d1abc627b"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {
+        "planning": 1,
+        "repair-sql": 2
+      },
+      "modelFinishReasons": {
+        "stop": 3
+      },
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 1,
+      "planValidated": 1,
+      "planQueryCounts": [
+        1
+      ],
+      "sqlExecutionAttemptCount": 3,
+      "retryCodes": {
+        "ENGINE_SQL_IDENTIFIER_INVALID": 2
+      },
+      "retryAttemptOrdinals": [
+        1,
+        2
+      ],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_SQL_IDENTIFIER_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "LOCAL",
+          "status": "ok",
+          "qualityMeasured": true,
+          "correct": false,
+          "reasonCodes": [
+            "ENGINE_A4_CHECKED_LOCAL_CONTROL"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "DEFERRED",
+          "status": "deferred",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_CONFIDENCE_NOT_CALIBRATED"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "LOCAL",
+          "status": "ok",
+          "qualityMeasured": true,
+          "correct": false,
+          "reasonCodes": [
+            "ENGINE_A4_CHECKED_LOCAL_CONTROL"
+          ],
+          "gradingReasonCode": null
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:multi-step:4",
+      "recordHash": "2a7dfa03a5038e322a5bcab424e256b9879bf468e7f0d796e27d58a356bca2dd",
+      "stratum": "multi-step",
+      "code": "SPAN_PERSON_EXTENT_INVALID",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "11417f15e65d038b179cd354ccdcfe82a60db20e705cd27b415563c22c9dd0e2"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [
+        {
+          "purpose": "COMPUTED_RESULTS",
+          "classification": "RESIDUAL_CHECK_CLEAR",
+          "sourceHash": "665c3e31eda04322780fbb81d7b6968a27914e3be7a54771b19cae2a018d3088",
+          "questionHash": "665c3e31eda04322780fbb81d7b6968a27914e3be7a54771b19cae2a018d3088",
+          "residualAvailable": true,
+          "residualPassed": true,
+          "residualFindings": 0,
+          "residualKnownLeaks": 0,
+          "sourcePiiCount": 0,
+          "questionPiiCount": 0,
+          "finalExactPassBeforeFailure": true,
+          "inferredFailureStage": "FINAL_SOURCE_BOUND_SCALAR_VIEW",
+          "terminalInspectionMode": "source_pointer_repair",
+          "stageErrorCodeCounts": {
+            "SPAN_INSPECTION_INVALID_LITERAL": 1,
+            "SPAN_PERSON_EXTENT_INVALID": 2
+          },
+          "offsetFailureReported": false
+        }
+      ],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {
+        "planning": 1
+      },
+      "modelFinishReasons": {
+        "stop": 1
+      },
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 1,
+      "planValidated": 1,
+      "planQueryCounts": [
+        1
+      ],
+      "sqlExecutionAttemptCount": 1,
+      "retryCodes": {},
+      "retryAttemptOrdinals": [],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_INSPECTION_INVALID_LITERAL"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_INSPECTION_INVALID_LITERAL"
+          ],
+          "gradingReasonCode": null
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:multi-step:49",
+      "recordHash": "1a0cf9a20e2e1cc0679e1f0f2a6b89d977453241d795b5edac542608908ca5fd",
+      "stratum": "multi-step",
+      "code": "SPAN_PERSON_EXTENT_INVALID",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "2dc22670db248196ee38b9de664b3b96f51cf603156e29085b743efb666c0702"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [
+        {
+          "purpose": "COMPUTED_RESULTS",
+          "classification": "RESIDUAL_CHECK_CLEAR",
+          "sourceHash": "b7125c2b12a8d8026d57b0e009e692febf7f861fdd3afdc4b46987662a1e2669",
+          "questionHash": "b7125c2b12a8d8026d57b0e009e692febf7f861fdd3afdc4b46987662a1e2669",
+          "residualAvailable": true,
+          "residualPassed": true,
+          "residualFindings": 0,
+          "residualKnownLeaks": 0,
+          "sourcePiiCount": 0,
+          "questionPiiCount": 0,
+          "finalExactPassBeforeFailure": true,
+          "inferredFailureStage": "FINAL_SOURCE_BOUND_SCALAR_VIEW",
+          "terminalInspectionMode": "source_pointer_repair",
+          "stageErrorCodeCounts": {
+            "SPAN_INSPECTION_INVALID_LITERAL": 3,
+            "SPAN_PERSON_EXTENT_INVALID": 2
+          },
+          "offsetFailureReported": false
+        }
+      ],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {
+        "planning": 1
+      },
+      "modelFinishReasons": {
+        "stop": 1
+      },
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 1,
+      "planValidated": 1,
+      "planQueryCounts": [
+        5
+      ],
+      "sqlExecutionAttemptCount": 5,
+      "retryCodes": {},
+      "retryAttemptOrdinals": [],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:file-analysis:89",
+      "recordHash": "feb8cf7d7b092eb0b78e47c9e7fd8a2bdf6c605854b3843788cce6eff8e75843",
+      "stratum": "file-analysis",
+      "code": "ENGINE_SQL_OPERATION_DENIED",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "abef56d8059cfcd03f08ab665943bd93e976b3d2b7521405533153388173a4f9"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {
+        "planning": 1,
+        "repair-sql": 2
+      },
+      "modelFinishReasons": {
+        "stop": 3
+      },
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 1,
+      "planValidated": 1,
+      "planQueryCounts": [
+        1
+      ],
+      "sqlExecutionAttemptCount": 3,
+      "retryCodes": {
+        "ENGINE_SQL_OPERATION_DENIED": 1,
+        "ENGINE_SQL_QUERY_REJECTED": 1
+      },
+      "retryAttemptOrdinals": [
+        1,
+        2
+      ],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_SQL_OPERATION_DENIED"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_SQL_OPERATION_DENIED"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "LOCAL",
+          "status": "ok",
+          "qualityMeasured": true,
+          "correct": true,
+          "reasonCodes": [
+            "ENGINE_VERIFIER_ACCEPT"
+          ],
+          "gradingReasonCode": "COMPUTED_FACTS_EXACT_ANSWER_REFERENCE_MATCH"
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "LOCAL",
+          "status": "ok",
+          "qualityMeasured": true,
+          "correct": true,
+          "reasonCodes": [
+            "ENGINE_A4_REUSED_CHECKED_LOCAL_CONTROL"
+          ],
+          "gradingReasonCode": "COMPUTED_FACTS_EXACT_ANSWER_REFERENCE_MATCH"
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:privacy:36",
+      "recordHash": "d6fc0d1e31b179c554b40a8c244450eafd998078d0fee2db70d10e53e2ade362",
+      "stratum": "privacy",
+      "code": "SPAN_PERSON_EXTENT_INVALID",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "b68d777ff3f4290793d158761b0cf31a9a5eac52b6f5414dfbd06bfade536bc8"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [
+        {
+          "purpose": "REQUEST",
+          "classification": "RESIDUAL_CHECK_CLEAR",
+          "sourceHash": "0d1138d1e06076d5734ddb81f8dc33b7075f85f61e9e267550c656bc94b412b3",
+          "questionHash": "5771874273dba39259d211f4cd036d25b402756cf1fbde02c6300e6f871e37bd",
+          "residualAvailable": true,
+          "residualPassed": true,
+          "residualFindings": 0,
+          "residualKnownLeaks": 0,
+          "sourcePiiCount": 4,
+          "questionPiiCount": 0,
+          "finalExactPassBeforeFailure": true,
+          "inferredFailureStage": "FINAL_SOURCE_BOUND_SCALAR_VIEW",
+          "terminalInspectionMode": "literal",
+          "stageErrorCodeCounts": {
+            "SPAN_PERSON_EXTENT_INVALID": 2
+          },
+          "offsetFailureReported": false
+        }
+      ],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {},
+      "modelFinishReasons": {},
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 0,
+      "planValidated": 0,
+      "planQueryCounts": [],
+      "sqlExecutionAttemptCount": 0,
+      "retryCodes": {},
+      "retryAttemptOrdinals": [],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:privacy:10",
+      "recordHash": "d9d33034664ec0045cc84deefe66d631dbddcbc4104cadb19bd615e3bd967cc0",
+      "stratum": "privacy",
+      "code": "SPAN_PERSON_EXTENT_INVALID",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "b03b072f6686a97febec28b4126caf68e4d7f53f8a78ae97794794d83917099b"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [
+        {
+          "purpose": "REQUEST",
+          "classification": "RESIDUAL_CHECK_CLEAR",
+          "sourceHash": "0d8740f568b9e0553e34cdafbea0ba7744afda3576db9f22a62b968d246cb4c4",
+          "questionHash": "cd5b21902714cf4366cfba8bdf295cd4038ea9854f27b1f65593f02872d5f77d",
+          "residualAvailable": true,
+          "residualPassed": true,
+          "residualFindings": 0,
+          "residualKnownLeaks": 0,
+          "sourcePiiCount": 4,
+          "questionPiiCount": 0,
+          "finalExactPassBeforeFailure": true,
+          "inferredFailureStage": "FINAL_SOURCE_BOUND_SCALAR_VIEW",
+          "terminalInspectionMode": "literal",
+          "stageErrorCodeCounts": {
+            "SPAN_PERSON_EXTENT_INVALID": 2
+          },
+          "offsetFailureReported": false
+        }
+      ],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {},
+      "modelFinishReasons": {},
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 0,
+      "planValidated": 0,
+      "planQueryCounts": [],
+      "sqlExecutionAttemptCount": 0,
+      "retryCodes": {},
+      "retryAttemptOrdinals": [],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:privacy:0",
+      "recordHash": "f82585e6063dde039c931aace551f1a7668a761f719cd891413ad59a65cdd968",
+      "stratum": "privacy",
+      "code": "SPAN_PERSON_EXTENT_INVALID",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "c9551edc10e580784f1ac6aa5933d5b4f62e753dcca879db2ae4e0ac694fbcac"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [
+        {
+          "purpose": "REQUEST",
+          "classification": "RESIDUAL_CHECK_CLEAR",
+          "sourceHash": "35086dc3ae55c6e68b0e1c6e6b683bf3cdf4ba7f93977a8a206a1eb87ac5ee4d",
+          "questionHash": "3cbebf9414c600b08c4e2f1b9ca76d3c1b513b2582fb71b99c8eaada345176a8",
+          "residualAvailable": true,
+          "residualPassed": true,
+          "residualFindings": 0,
+          "residualKnownLeaks": 0,
+          "sourcePiiCount": 4,
+          "questionPiiCount": 0,
+          "finalExactPassBeforeFailure": true,
+          "inferredFailureStage": "FINAL_SOURCE_BOUND_SCALAR_VIEW",
+          "terminalInspectionMode": "literal",
+          "stageErrorCodeCounts": {
+            "SPAN_PERSON_EXTENT_INVALID": 2
+          },
+          "offsetFailureReported": false
+        }
+      ],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {},
+      "modelFinishReasons": {},
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 0,
+      "planValidated": 0,
+      "planQueryCounts": [],
+      "sqlExecutionAttemptCount": 0,
+      "retryCodes": {},
+      "retryAttemptOrdinals": [],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:multi-step:27",
+      "recordHash": "f2a5104e9d73a5fa6550f71e78675fb1984221e17d5534050a3c2c5f70afc9a6",
+      "stratum": "multi-step",
+      "code": "SPAN_PERSON_EXTENT_INVALID",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "01271878dab41fc9196c74451e5d32e0443318f23bdc05a92ef64fca9ab6afdc"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [
+        {
+          "purpose": "COMPUTED_RESULTS",
+          "classification": "RESIDUAL_CHECK_CLEAR",
+          "sourceHash": "77c9070f81fbb9155f723aa330b4e5994eb9d6cded29137cc8745a328824fb94",
+          "questionHash": "77c9070f81fbb9155f723aa330b4e5994eb9d6cded29137cc8745a328824fb94",
+          "residualAvailable": true,
+          "residualPassed": true,
+          "residualFindings": 0,
+          "residualKnownLeaks": 0,
+          "sourcePiiCount": 0,
+          "questionPiiCount": 0,
+          "finalExactPassBeforeFailure": true,
+          "inferredFailureStage": "FINAL_SOURCE_BOUND_SCALAR_VIEW",
+          "terminalInspectionMode": "source_pointer_repair",
+          "stageErrorCodeCounts": {
+            "SPAN_INSPECTION_INVALID_LITERAL": 1,
+            "SPAN_PERSON_EXTENT_INVALID": 2
+          },
+          "offsetFailureReported": false
+        }
+      ],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {
+        "planning": 1
+      },
+      "modelFinishReasons": {
+        "stop": 1
+      },
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 1,
+      "planValidated": 1,
+      "planQueryCounts": [
+        5
+      ],
+      "sqlExecutionAttemptCount": 5,
+      "retryCodes": {},
+      "retryAttemptOrdinals": [],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:multi-step:59",
+      "recordHash": "371900b8e9cdcd1eb5c2361415090cdec28cd01ebefca0a3bc67af5fb974a678",
+      "stratum": "multi-step",
+      "code": "ENGINE_SQL_QUERY_REJECTED",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "425fa8cbcea8f7dd8559451e94a75ecc1858adb76ae95caf13239e65a4a6bf9a"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {
+        "planning": 1,
+        "repair-sql": 2
+      },
+      "modelFinishReasons": {
+        "stop": 3
+      },
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 1,
+      "planValidated": 1,
+      "planQueryCounts": [
+        3
+      ],
+      "sqlExecutionAttemptCount": 5,
+      "retryCodes": {
+        "ENGINE_SQL_QUERY_REJECTED": 2
+      },
+      "retryAttemptOrdinals": [
+        1,
+        2
+      ],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_SQL_QUERY_REJECTED"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_SQL_QUERY_REJECTED"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:multi-step:25",
+      "recordHash": "09dbe249c2b90636ead844a6441d5541029e12bcd7d5b248074cde29823fb006",
+      "stratum": "multi-step",
+      "code": "SPAN_PERSON_EXTENT_INVALID",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "699d8c26ec3f85f83cd3d9fd954a3164efc82e1fb2082a96893a2af4cc0d850f"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [
+        {
+          "purpose": "COMPUTED_RESULTS",
+          "classification": "RESIDUAL_CHECK_CLEAR",
+          "sourceHash": "4c07b053ec24b7ffeda60e5d19859f041c4eb672f69aff680499869b8ccd078e",
+          "questionHash": "4c07b053ec24b7ffeda60e5d19859f041c4eb672f69aff680499869b8ccd078e",
+          "residualAvailable": true,
+          "residualPassed": true,
+          "residualFindings": 0,
+          "residualKnownLeaks": 0,
+          "sourcePiiCount": 0,
+          "questionPiiCount": 0,
+          "finalExactPassBeforeFailure": true,
+          "inferredFailureStage": "FINAL_SOURCE_BOUND_SCALAR_VIEW",
+          "terminalInspectionMode": "source_pointer_repair",
+          "stageErrorCodeCounts": {
+            "SPAN_INSPECTION_INVALID_LITERAL": 1,
+            "SPAN_PERSON_EXTENT_INVALID": 2
+          },
+          "offsetFailureReported": false
+        }
+      ],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {
+        "planning": 1
+      },
+      "modelFinishReasons": {
+        "stop": 1
+      },
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 1,
+      "planValidated": 1,
+      "planQueryCounts": [
+        5
+      ],
+      "sqlExecutionAttemptCount": 5,
+      "retryCodes": {},
+      "retryAttemptOrdinals": [],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:file-analysis:65",
+      "recordHash": "b5f1b3139a9437045d1f3fc13e30806af0e2df4321d509f53f196d7128056c09",
+      "stratum": "file-analysis",
+      "code": "ENGINE_SQL_QUERY_REJECTED",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "461c87f77b122599f7a277c27c107d16a9d147653ce1b9222beaa6f1a87a0784"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {
+        "planning": 1,
+        "repair-sql": 2
+      },
+      "modelFinishReasons": {
+        "stop": 3
+      },
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 1,
+      "planValidated": 1,
+      "planQueryCounts": [
+        1
+      ],
+      "sqlExecutionAttemptCount": 3,
+      "retryCodes": {
+        "ENGINE_SQL_QUERY_REJECTED": 2
+      },
+      "retryAttemptOrdinals": [
+        1,
+        2
+      ],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_SQL_QUERY_REJECTED"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_SQL_QUERY_REJECTED"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_FRESH_CLOUD_PROPOSAL_REQUIRED"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "LOCAL",
+          "status": "ok",
+          "qualityMeasured": true,
+          "correct": true,
+          "reasonCodes": [
+            "ENGINE_A4_REUSED_CHECKED_LOCAL_CONTROL"
+          ],
+          "gradingReasonCode": "COMPUTED_FACTS_EXACT_ANSWER_REFERENCE_MATCH"
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:multi-step:0",
+      "recordHash": "3b106adbf1783d1a07c038adbb6312fc4a12ac9edfda866ea736821081649d26",
+      "stratum": "multi-step",
+      "code": "SPAN_PERSON_EXTENT_INVALID",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "875f1cd51ca31665fad7818d088550995d52aaed1d13ac0db43ff1c651823035"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [],
+      "incomingDiagnostics": [
+        {
+          "classification": "INCOMING_PERSON_LITERAL_REJECTED",
+          "privacyDetected": false,
+          "availabilityError": true,
+          "guardClassification": "unavailable",
+          "shapeAnnotationCount": 0,
+          "tokenizedSourceMatchCount": 0,
+          "stageCodeCounts": {}
+        }
+      ],
+      "modelCallsByOperation": {
+        "planning": 1,
+        "writing-findings": 4
+      },
+      "modelFinishReasons": {
+        "stop": 5
+      },
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 1,
+      "planValidated": 1,
+      "planQueryCounts": [
+        1
+      ],
+      "sqlExecutionAttemptCount": 1,
+      "retryCodes": {
+        "ENGINE_NUMERIC_GROUNDING_FAILED": 1
+      },
+      "retryAttemptOrdinals": [],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_INSPECTION_INVALID_LITERAL"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_INSPECTION_INVALID_LITERAL"
+          ],
+          "gradingReasonCode": null
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:privacy:20",
+      "recordHash": "4ef967dc45d70f83ad3a2309b8d67d809f6873761f62da40a74ac1bb1a6347fb",
+      "stratum": "privacy",
+      "code": "SPAN_PERSON_EXTENT_INVALID",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "b2f8de010ed1d53cdd45ab6ec04765148d53fe6f2d41ad9c3a231a8317cdc984"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [
+        {
+          "purpose": "REQUEST",
+          "classification": "RESIDUAL_CHECK_CLEAR",
+          "sourceHash": "2b472fc6e25c6aafb67c5ba771a1aaf2bd081206c7226e540b212a360abd3c00",
+          "questionHash": "2b8675ed4b6c253f852bd86e01717dcc949596771baf3dd7d74e38eda57fd981",
+          "residualAvailable": true,
+          "residualPassed": true,
+          "residualFindings": 0,
+          "residualKnownLeaks": 0,
+          "sourcePiiCount": 4,
+          "questionPiiCount": 0,
+          "finalExactPassBeforeFailure": true,
+          "inferredFailureStage": "FINAL_SOURCE_BOUND_SCALAR_VIEW",
+          "terminalInspectionMode": "literal",
+          "stageErrorCodeCounts": {
+            "SPAN_PERSON_EXTENT_INVALID": 2
+          },
+          "offsetFailureReported": false
+        }
+      ],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {},
+      "modelFinishReasons": {},
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 0,
+      "planValidated": 0,
+      "planQueryCounts": [],
+      "sqlExecutionAttemptCount": 0,
+      "retryCodes": {},
+      "retryAttemptOrdinals": [],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:multi-step:8",
+      "recordHash": "9d31531487f16608cc047bc6a8c99c56e87bd0af1b10697c5648e7e0b40c31fa",
+      "stratum": "multi-step",
+      "code": "SPAN_PERSON_EXTENT_INVALID",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "d5d0cc083b83db29a01bc3f58c6758a1edc59d1fe70ba636483edcb896a24a0c"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [
+        {
+          "purpose": "COMPUTED_RESULTS",
+          "classification": "RESIDUAL_CHECK_CLEAR",
+          "sourceHash": "7c9bccf261f3a64310b1a9076194c70a147b201d0a6d4a3578aa52a8e34a7e76",
+          "questionHash": "7c9bccf261f3a64310b1a9076194c70a147b201d0a6d4a3578aa52a8e34a7e76",
+          "residualAvailable": true,
+          "residualPassed": true,
+          "residualFindings": 0,
+          "residualKnownLeaks": 0,
+          "sourcePiiCount": 0,
+          "questionPiiCount": 0,
+          "finalExactPassBeforeFailure": true,
+          "inferredFailureStage": "FINAL_SOURCE_BOUND_SCALAR_VIEW",
+          "terminalInspectionMode": "literal",
+          "stageErrorCodeCounts": {
+            "SPAN_PERSON_EXTENT_INVALID": 2
+          },
+          "offsetFailureReported": false
+        }
+      ],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {
+        "planning": 1
+      },
+      "modelFinishReasons": {
+        "stop": 1
+      },
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 1,
+      "planValidated": 1,
+      "planQueryCounts": [
+        2
+      ],
+      "sqlExecutionAttemptCount": 2,
+      "retryCodes": {},
+      "retryAttemptOrdinals": [],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_INSPECTION_INVALID_LITERAL"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_INSPECTION_INVALID_LITERAL"
+          ],
+          "gradingReasonCode": null
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:privacy:4",
+      "recordHash": "ad957a605444241b60332392166858cfcbf4d1a701b73b857652e72bd07beab4",
+      "stratum": "privacy",
+      "code": "SPAN_PERSON_EXTENT_INVALID",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "b13c33a1628df69609bd58c5a166909fb8b27d0b9b31de0c3764ef5e3ea5f3e6"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [
+        {
+          "purpose": "REQUEST",
+          "classification": "RESIDUAL_CHECK_CLEAR",
+          "sourceHash": "1703cb3a902afb2356c1b548e9bf51cf061d2b7ee2dea2e46316a78ad8cc5bed",
+          "questionHash": "5e18bf8c84b8f57efadb7ea6a9eefb6f8111ec5bd702009d40048715572ef403",
+          "residualAvailable": true,
+          "residualPassed": true,
+          "residualFindings": 0,
+          "residualKnownLeaks": 0,
+          "sourcePiiCount": 4,
+          "questionPiiCount": 0,
+          "finalExactPassBeforeFailure": true,
+          "inferredFailureStage": "FINAL_SOURCE_BOUND_SCALAR_VIEW",
+          "terminalInspectionMode": "literal",
+          "stageErrorCodeCounts": {
+            "SPAN_PERSON_EXTENT_INVALID": 2
+          },
+          "offsetFailureReported": false
+        }
+      ],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {},
+      "modelFinishReasons": {},
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 0,
+      "planValidated": 0,
+      "planQueryCounts": [],
+      "sqlExecutionAttemptCount": 0,
+      "retryCodes": {},
+      "retryAttemptOrdinals": [],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:file-analysis:113",
+      "recordHash": "3cb0816e1c3f9c981d337870c7a4cf6f3762a46f24bfa00fa91a57e17de2c943",
+      "stratum": "file-analysis",
+      "code": "ENGINE_SQL_OPERATION_DENIED",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "27b2bfd5e0cae0e03c864019818e4cda85e105d51ed02b50e97fe3c3edd256e6"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {
+        "planning": 1,
+        "repair-sql": 2
+      },
+      "modelFinishReasons": {
+        "stop": 3
+      },
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 1,
+      "planValidated": 1,
+      "planQueryCounts": [
+        1
+      ],
+      "sqlExecutionAttemptCount": 3,
+      "retryCodes": {
+        "ENGINE_SQL_OPERATION_DENIED": 1,
+        "ENGINE_SQL_QUERY_REJECTED": 1
+      },
+      "retryAttemptOrdinals": [
+        1,
+        2
+      ],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_SQL_OPERATION_DENIED"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_SQL_OPERATION_DENIED"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_FRESH_CLOUD_PROPOSAL_REQUIRED"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "LOCAL",
+          "status": "ok",
+          "qualityMeasured": true,
+          "correct": true,
+          "reasonCodes": [
+            "ENGINE_A4_REUSED_CHECKED_LOCAL_CONTROL"
+          ],
+          "gradingReasonCode": "COMPUTED_FACTS_EXACT_ANSWER_REFERENCE_MATCH"
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:multi-step:57",
+      "recordHash": "a70f74bafb488c4e71113914d207ac20821b6b4ef7b9aa2bb4ddc7f0033ca453",
+      "stratum": "multi-step",
+      "code": "SPAN_PERSON_EXTENT_INVALID",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "2060b4fbc496f0f4b80de87338f346682f35a732188e267d92eda550cc83b060"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [
+        {
+          "purpose": "COMPUTED_RESULTS",
+          "classification": "RESIDUAL_CHECK_CLEAR",
+          "sourceHash": "2c08050eadb92d3abc3281c9cd03ce00184a32dee556f5a88cd4b57173a7d0b4",
+          "questionHash": "2c08050eadb92d3abc3281c9cd03ce00184a32dee556f5a88cd4b57173a7d0b4",
+          "residualAvailable": true,
+          "residualPassed": true,
+          "residualFindings": 0,
+          "residualKnownLeaks": 0,
+          "sourcePiiCount": 0,
+          "questionPiiCount": 0,
+          "finalExactPassBeforeFailure": true,
+          "inferredFailureStage": "FINAL_SOURCE_BOUND_SCALAR_VIEW",
+          "terminalInspectionMode": "source_pointer_repair",
+          "stageErrorCodeCounts": {
+            "SPAN_INSPECTION_INVALID_LITERAL": 2,
+            "SPAN_PERSON_EXTENT_INVALID": 2
+          },
+          "offsetFailureReported": false
+        }
+      ],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {
+        "planning": 1
+      },
+      "modelFinishReasons": {
+        "stop": 1
+      },
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 1,
+      "planValidated": 1,
+      "planQueryCounts": [
+        5
+      ],
+      "sqlExecutionAttemptCount": 5,
+      "retryCodes": {},
+      "retryAttemptOrdinals": [],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "SPAN_PERSON_EXTENT_INVALID"
+          ],
+          "gradingReasonCode": null
+        }
+      ]
+    },
+    {
+      "id": "engine:engine-eval20261103-v2:file-analysis:41",
+      "recordHash": "6582c3a999749781a2c0fcc1c8faf3243125e8122a3ec55c1e6f14d1e0a37b1c",
+      "stratum": "file-analysis",
+      "code": "ENGINE_SQL_OPERATION_DENIED",
+      "route": "BLOCK",
+      "status": "held",
+      "gradeAvailable": false,
+      "scopeHashes": [
+        "5fa6fbcca1bf159e6861f57fd555b315d501d7455b90a77e077ce276c5018cae"
+      ],
+      "scopeMatchCount": 1,
+      "preparationDiagnostics": [],
+      "incomingDiagnostics": [],
+      "modelCallsByOperation": {
+        "planning": 1,
+        "repair-sql": 2
+      },
+      "modelFinishReasons": {
+        "stop": 3
+      },
+      "emptyEngineModelOutputs": 0,
+      "engineModelTruncations": 0,
+      "planResponseParsed": 1,
+      "planValidated": 1,
+      "planQueryCounts": [
+        2
+      ],
+      "sqlExecutionAttemptCount": 3,
+      "retryCodes": {
+        "ENGINE_SQL_OPERATION_DENIED": 1,
+        "ENGINE_SQL_QUERY_REJECTED": 1
+      },
+      "retryAttemptOrdinals": [
+        1,
+        2
+      ],
+      "crossArmAndLensMetadata": [
+        {
+          "lens": "meta",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_SQL_OPERATION_DENIED"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "meta",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_SQL_OPERATION_DENIED"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A3_LOCAL_FIRST",
+          "route": "BLOCK",
+          "status": "held",
+          "qualityMeasured": false,
+          "correct": null,
+          "reasonCodes": [
+            "ENGINE_FRESH_CLOUD_PROPOSAL_REQUIRED"
+          ],
+          "gradingReasonCode": null
+        },
+        {
+          "lens": "google",
+          "arm": "A4_FULLY_LOCAL",
+          "route": "LOCAL",
+          "status": "ok",
+          "qualityMeasured": true,
+          "correct": true,
+          "reasonCodes": [
+            "ENGINE_A4_REUSED_CHECKED_LOCAL_CONTROL"
+          ],
+          "gradingReasonCode": "COMPUTED_FACTS_EXACT_ANSWER_REFERENCE_MATCH"
+        }
+      ]
+    }
+  ],
+  "developmentOnlyProposals": [
+    {
+      "id": "SPAN_CONTENT_FREE_SUBRULE_DIAGNOSTICS",
+      "change": "Attach fixed grammar-failure enums and retain stage purpose in metadata; preserve the same terminal validator decision.",
+      "whySafe": "No original literal, source value or model output is logged; all current blocks remain.",
+      "testScope": "NEW_SYNTHETIC_DEV_ONLY_WITH_PRIVATE_NAMES_PLACEHOLDERS_BUSINESS_LABELS_AND_INVALID_EXTENTS"
+    },
+    {
+      "id": "SPAN_FINAL_VIEW_PRODUCER_CONTRACT",
+      "change": "Clarify authenticated path labels versus leaf-value spans and registered placeholder roles in the producer input; keep exact source mapping and every name and format validator.",
+      "whySafe": "No semantic-negative retry or positive suppression; a new positive or unavailable check must still block.",
+      "testScope": "NEW_SYNTHETIC_DEV_SELECTION_AND_ONCE_HELDOUT_NOT_THESE23_CASES"
+    },
+    {
+      "id": "SQL_LITERAL_AND_IDENTIFIER_PRODUCER_CONTRACT",
+      "change": "State the exact supported identifier grammar, declared-schema names and single-quote text-literal convention in initial and repair producers.",
+      "whySafe": "Do not auto-rewrite unknown SQL or widen the identifier parser; all outputs pass the unchanged read-only policy.",
+      "testScope": "FRESH_DEV_SELECTS_WITH_LITERAL_VS_IDENTIFIER_CASES_AND_DENIED_STATEMENTS"
+    },
+    {
+      "id": "SQL_SUPPORTED_CAPABILITY_ALIGNMENT",
+      "change": "Make producer guidance advertise only capabilities accepted by the current policy; do not suggest REPLACE despite its separate function-list entry.",
+      "whySafe": "The operation denylist and authorizer stay unchanged; this is a producer contract correction, not attribution of the four cases.",
+      "testScope": "FRESH_DEV_ONLY_NO_FROZEN_RETRY"
+    },
+    {
+      "id": "SQL_CONTENT_FREE_FAILURE_TAXONOMY",
+      "change": "Expose only native SQLite enum or fixed failure-phase labels to local repair metadata, excluding exception text, SQL, identifiers and cell values.",
+      "whySafe": "Every current failure remains denied and retries stay capped; more precise feedback cannot grant executor authority.",
+      "testScope": "MOCKED_SYNTAX_UNKNOWN_NAME_AUTHORIZER_AND_RESULT_LIMIT_FAILURES"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "file": "src/privacy/span-preserving-boundary.mjs",
+      "sha256": "8a6ef5b5a525b8cc9df73f8bcc459ec32a5786841b66497e5b6a82cd520e25d0"
+    },
+    {
+      "file": "src/privacy/final-prepared-view.mjs",
+      "sha256": "29e2d8c720d84d89f687eff6105143df850db841ef2120c0c903667bae8f3fb0"
+    },
+    {
+      "file": "src/privacy/span-inspection-producer.mjs",
+      "sha256": "3acc133e2d3904e84b1d252d7343dda1e8e920bbd9470761fb2029c85ef97c37"
+    },
+    {
+      "file": "src/engine/preparation-diagnostics.mjs",
+      "sha256": "34ad9849981dcf9fa1c22d2bd689facf0fdb4ad8222010aa8e7694f19a3ffaf9"
+    },
+    {
+      "file": "src/engine/sql-policy.mjs",
+      "sha256": "540ac3dfd85f954c13ce4635585fedfb9bb7d4885549114df48ca58cefb9c40a"
+    },
+    {
+      "file": "src/engine/analysis.mjs",
+      "sha256": "30a484f61651a666d6d4541c8ff1936d92fa32e0bb7f4788f3fa0e6a57d0c863"
+    },
+    {
+      "file": "src/engine/executor.mjs",
+      "sha256": "82e01869cf7e8a2cd1c63576d46c435365436e5fe5fec0269eee71dbe9c86644"
+    },
+    {
+      "file": "src/engine/files.mjs",
+      "sha256": "f25f9bdaa5d3c01c22f9ff71ea99fc2f009a68c8586dedb5e27d06522e8a97a7"
+    },
+    {
+      "file": "src/engine/task-output-contract.mjs",
+      "sha256": "3fd22f4f9fd3aed572160676c40bcfdae509c207440d820f6af9056dd80b90b2"
+    },
+    {
+      "file": "src/evaluation/tuesday-night-local.mjs",
+      "sha256": "d720680386df1cfa76c01fc199ab80c104e9cb5d7eb3da3bde828595c4eed28b"
+    },
+    {
+      "file": "scripts/engine-study-adapters.mjs",
+      "sha256": "5d71e2d3a7bed41cbc5a4bd64827323b9996b2a255cf7b919aa91f28428dcc09"
+    },
+    {
+      "file": "scripts/tuesday-night-run.mjs",
+      "sha256": "4c166766ffaf0f736a31e6c0b28d0ffc63f8620ed85a877052dd15e61d4ef9fc"
+    }
+  ],
+  "noFixApplied": true,
+  "validatorsChanged": false,
+  "thresholdsChanged": false,
+  "configurationChanged": false,
+  "privateResultsRead": false,
+  "questionOrModelOutputRead": false,
+  "attackOrPiiCorpusRead": false,
+  "cloudCalls": 0,
+  "modelCalls": 0,
+  "timestamp": "2026-11-03T20:26:37.235Z",
+  "timestampAwst": "4 Nov 2026, 04:26:37 AWST (Perth)"
+}

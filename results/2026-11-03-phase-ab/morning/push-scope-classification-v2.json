@@ -1,0 +1,876 @@
+{
+  "schemaVersion": 1,
+  "status": "UNRESOLVED_SECRET_PATTERNS",
+  "scope": "AST_CONTEXT_CLASSIFICATION_OF16_ALREADY_ELIGIBLE_GIT_BLOB_VERSIONS_NO_MATCHED_VALUES_OR_SIZES",
+  "sourceAuditPath": "results/2026-11-03-phase-ab/morning/push-scope-audit.json",
+  "sourceAuditSha256": "30418d3e442785ce2897b0a17876d074509348fb83bbfe47f623bed96972194d",
+  "headAtAudit": "ca54f7963e18eca30a9f44133502867c3e3a55c1",
+  "headAtClassification": "ca54f7963e18eca30a9f44133502867c3e3a55c1",
+  "commitRange": "df5ca76eaba2dcfeabd9d92e1f0679e9f7d5a0a6..ca54f7963e18eca30a9f44133502867c3e3a55c1",
+  "flaggedBlobVersions": 16,
+  "flaggedSourceFiles": 10,
+  "totalPatternMatches": 25,
+  "classificationCounts": {
+    "ENVIRONMENT_NAME_SELECTOR_REGEX_FALSE_POSITIVE": 1,
+    "GENUINELY_UNRESOLVED_SECRET_PATTERN": 4,
+    "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE": 20
+  },
+  "localOllamaSdkSentinelPatternMatches": 0,
+  "genuinelyUnresolvedSecretPatterns": 4,
+  "providerKeyMatches": 0,
+  "privateKeyMatches": 0,
+  "sourcePriority": [
+    {
+      "file": "src/evaluation/e2e-preflight-study.mjs",
+      "blobVersions": 2,
+      "categories": [
+        "GENUINELY_UNRESOLVED_SECRET_PATTERN"
+      ],
+      "headAtAuditFlagged": true,
+      "evidence": [
+        {
+          "staticMockMarker": false,
+          "environmentLookup": false,
+          "negativeFixtureRejectedLocally": false,
+          "clientKind": "NOT_RESOLVED",
+          "baseUrlKind": "NOT_RESOLVED",
+          "credentialFromEnvironment": null
+        },
+        {
+          "staticMockMarker": false,
+          "environmentLookup": false,
+          "negativeFixtureRejectedLocally": false,
+          "clientKind": "NOT_RESOLVED",
+          "baseUrlKind": "NOT_RESOLVED",
+          "credentialFromEnvironment": null
+        }
+      ]
+    },
+    {
+      "file": "src/server/comparison-models.mjs",
+      "blobVersions": 1,
+      "categories": [
+        "ENVIRONMENT_NAME_SELECTOR_REGEX_FALSE_POSITIVE"
+      ],
+      "headAtAuditFlagged": true,
+      "evidence": [
+        {
+          "staticMockMarker": false,
+          "environmentLookup": true,
+          "negativeFixtureRejectedLocally": false,
+          "clientKind": "DIRECT_CLOUD_CLIENT",
+          "baseUrlKind": "PROVIDER_ENDPOINT_FROM_CONFIG",
+          "credentialFromEnvironment": true,
+          "hardcodedCredentialLiteral": false
+        }
+      ]
+    }
+  ],
+  "byFile": [
+    {
+      "file": "src/evaluation/e2e-preflight-study.mjs",
+      "flaggedBlobVersions": 2,
+      "headAtAuditFlagged": true,
+      "currentHeadFlagged": true,
+      "patterns": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 4
+      },
+      "classifications": [
+        "GENUINELY_UNRESOLVED_SECRET_PATTERN"
+      ]
+    },
+    {
+      "file": "src/server/comparison-models.mjs",
+      "flaggedBlobVersions": 1,
+      "headAtAuditFlagged": true,
+      "currentHeadFlagged": true,
+      "patterns": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 1
+      },
+      "classifications": [
+        "ENVIRONMENT_NAME_SELECTOR_REGEX_FALSE_POSITIVE"
+      ]
+    },
+    {
+      "file": "tests/e2e-cloud.test.mjs",
+      "flaggedBlobVersions": 5,
+      "headAtAuditFlagged": true,
+      "currentHeadFlagged": true,
+      "patterns": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 10
+      },
+      "classifications": [
+        "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE"
+      ]
+    },
+    {
+      "file": "tests/e2e-retry-controller.test.mjs",
+      "flaggedBlobVersions": 1,
+      "headAtAuditFlagged": true,
+      "currentHeadFlagged": true,
+      "patterns": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 1
+      },
+      "classifications": [
+        "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE"
+      ]
+    },
+    {
+      "file": "tests/e2e-staged-selection.test.mjs",
+      "flaggedBlobVersions": 1,
+      "headAtAuditFlagged": true,
+      "currentHeadFlagged": true,
+      "patterns": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 1
+      },
+      "classifications": [
+        "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE"
+      ]
+    },
+    {
+      "file": "tests/engine-infrastructure.test.mjs",
+      "flaggedBlobVersions": 2,
+      "headAtAuditFlagged": true,
+      "currentHeadFlagged": true,
+      "patterns": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 2
+      },
+      "classifications": [
+        "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE"
+      ]
+    },
+    {
+      "file": "tests/google-night-authority.test.mjs",
+      "flaggedBlobVersions": 1,
+      "headAtAuditFlagged": true,
+      "currentHeadFlagged": true,
+      "patterns": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 1
+      },
+      "classifications": [
+        "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE"
+      ]
+    },
+    {
+      "file": "tests/google-only-execution.test.mjs",
+      "flaggedBlobVersions": 1,
+      "headAtAuditFlagged": true,
+      "currentHeadFlagged": true,
+      "patterns": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 2
+      },
+      "classifications": [
+        "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE"
+      ]
+    },
+    {
+      "file": "tests/overnight-io.test.mjs",
+      "flaggedBlobVersions": 1,
+      "headAtAuditFlagged": true,
+      "currentHeadFlagged": true,
+      "patterns": {
+        "providerKey": 0,
+        "bearer": 1,
+        "privateKey": 0,
+        "credentialAssignment": 0
+      },
+      "classifications": [
+        "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE"
+      ]
+    },
+    {
+      "file": "tests/review-retry-v2.test.mjs",
+      "flaggedBlobVersions": 1,
+      "headAtAuditFlagged": true,
+      "currentHeadFlagged": true,
+      "patterns": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 2
+      },
+      "classifications": [
+        "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "file": "src/evaluation/e2e-preflight-study.mjs",
+      "blobId": "01df9d7e99c6298660e3a342bce8c6b0fd9d5812",
+      "headAtAuditBlob": "01df9d7e99c6298660e3a342bce8c6b0fd9d5812",
+      "isHeadAtAuditVersion": true,
+      "isCurrentHeadVersion": true,
+      "patternCounts": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 2
+      },
+      "cases": [
+        {
+          "line": 20,
+          "pattern": "credentialAssignment",
+          "category": "GENUINELY_UNRESOLVED_SECRET_PATTERN",
+          "evidence": {
+            "staticMockMarker": false,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "NOT_RESOLVED",
+            "baseUrlKind": "NOT_RESOLVED",
+            "credentialFromEnvironment": null
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        },
+        {
+          "line": 20,
+          "pattern": "credentialAssignment",
+          "category": "GENUINELY_UNRESOLVED_SECRET_PATTERN",
+          "evidence": {
+            "staticMockMarker": false,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "NOT_RESOLVED",
+            "baseUrlKind": "NOT_RESOLVED",
+            "credentialFromEnvironment": null
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        }
+      ]
+    },
+    {
+      "file": "src/server/comparison-models.mjs",
+      "blobId": "124e671c0d87124c87154ea80e27fd4646ed0568",
+      "headAtAuditBlob": "124e671c0d87124c87154ea80e27fd4646ed0568",
+      "isHeadAtAuditVersion": true,
+      "isCurrentHeadVersion": true,
+      "patternCounts": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 1
+      },
+      "cases": [
+        {
+          "line": 135,
+          "pattern": "credentialAssignment",
+          "category": "ENVIRONMENT_NAME_SELECTOR_REGEX_FALSE_POSITIVE",
+          "evidence": {
+            "staticMockMarker": false,
+            "environmentLookup": true,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "DIRECT_CLOUD_CLIENT",
+            "baseUrlKind": "PROVIDER_ENDPOINT_FROM_CONFIG",
+            "credentialFromEnvironment": true,
+            "hardcodedCredentialLiteral": false
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        }
+      ]
+    },
+    {
+      "file": "tests/e2e-cloud.test.mjs",
+      "blobId": "f41df4b386f5a58056ad04778dbad5deb03b88b3",
+      "headAtAuditBlob": "f41df4b386f5a58056ad04778dbad5deb03b88b3",
+      "isHeadAtAuditVersion": true,
+      "isCurrentHeadVersion": true,
+      "patternCounts": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 2
+      },
+      "cases": [
+        {
+          "line": 19,
+          "pattern": "credentialAssignment",
+          "category": "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE",
+          "evidence": {
+            "staticMockMarker": true,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "MOCKED_TEST_TRANSPORT",
+            "baseUrlKind": "MOCK_ONLY_NO_REAL_PROVIDER_SEND",
+            "credentialFromEnvironment": false,
+            "scope": "NODE_TEST_SOURCE"
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        },
+        {
+          "line": 19,
+          "pattern": "credentialAssignment",
+          "category": "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE",
+          "evidence": {
+            "staticMockMarker": true,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "MOCKED_TEST_TRANSPORT",
+            "baseUrlKind": "MOCK_ONLY_NO_REAL_PROVIDER_SEND",
+            "credentialFromEnvironment": false,
+            "scope": "NODE_TEST_SOURCE"
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        }
+      ]
+    },
+    {
+      "file": "tests/e2e-retry-controller.test.mjs",
+      "blobId": "01421a19322028b6106743ee798c0b65c8071320",
+      "headAtAuditBlob": "01421a19322028b6106743ee798c0b65c8071320",
+      "isHeadAtAuditVersion": true,
+      "isCurrentHeadVersion": true,
+      "patternCounts": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 1
+      },
+      "cases": [
+        {
+          "line": 47,
+          "pattern": "credentialAssignment",
+          "category": "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE",
+          "evidence": {
+            "staticMockMarker": true,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "MOCKED_TEST_TRANSPORT",
+            "baseUrlKind": "MOCK_ONLY_NO_REAL_PROVIDER_SEND",
+            "credentialFromEnvironment": false,
+            "scope": "NODE_TEST_SOURCE"
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        }
+      ]
+    },
+    {
+      "file": "tests/e2e-staged-selection.test.mjs",
+      "blobId": "76c00d9ce14c6167ecdd547cb6f36e9aa32a1573",
+      "headAtAuditBlob": "76c00d9ce14c6167ecdd547cb6f36e9aa32a1573",
+      "isHeadAtAuditVersion": true,
+      "isCurrentHeadVersion": true,
+      "patternCounts": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 1
+      },
+      "cases": [
+        {
+          "line": 44,
+          "pattern": "credentialAssignment",
+          "category": "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE",
+          "evidence": {
+            "staticMockMarker": true,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "MOCKED_TEST_TRANSPORT",
+            "baseUrlKind": "MOCK_ONLY_NO_REAL_PROVIDER_SEND",
+            "credentialFromEnvironment": false,
+            "scope": "NODE_TEST_SOURCE"
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        }
+      ]
+    },
+    {
+      "file": "tests/engine-infrastructure.test.mjs",
+      "blobId": "2560fa6576b5c3e3c37dbe40149fb1c5a0345418",
+      "headAtAuditBlob": "2560fa6576b5c3e3c37dbe40149fb1c5a0345418",
+      "isHeadAtAuditVersion": true,
+      "isCurrentHeadVersion": true,
+      "patternCounts": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 1
+      },
+      "cases": [
+        {
+          "line": 17,
+          "pattern": "credentialAssignment",
+          "category": "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE",
+          "evidence": {
+            "staticMockMarker": true,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "MOCKED_TEST_TRANSPORT",
+            "baseUrlKind": "MOCK_ONLY_NO_REAL_PROVIDER_SEND",
+            "credentialFromEnvironment": false,
+            "scope": "NODE_TEST_SOURCE"
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        }
+      ]
+    },
+    {
+      "file": "tests/google-night-authority.test.mjs",
+      "blobId": "cb25dbf915e6e0e88f49c759850675b10c3acfe6",
+      "headAtAuditBlob": "cb25dbf915e6e0e88f49c759850675b10c3acfe6",
+      "isHeadAtAuditVersion": true,
+      "isCurrentHeadVersion": true,
+      "patternCounts": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 1
+      },
+      "cases": [
+        {
+          "line": 23,
+          "pattern": "credentialAssignment",
+          "category": "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE",
+          "evidence": {
+            "staticMockMarker": true,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "MOCKED_TEST_TRANSPORT",
+            "baseUrlKind": "MOCK_ONLY_NO_REAL_PROVIDER_SEND",
+            "credentialFromEnvironment": false,
+            "scope": "NODE_TEST_SOURCE"
+          },
+          "regexSpanCrossesStaticLiteralBoundary": true
+        }
+      ]
+    },
+    {
+      "file": "tests/google-only-execution.test.mjs",
+      "blobId": "804e8bd307ea9b197ec2a559f34a2103155add71",
+      "headAtAuditBlob": "804e8bd307ea9b197ec2a559f34a2103155add71",
+      "isHeadAtAuditVersion": true,
+      "isCurrentHeadVersion": true,
+      "patternCounts": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 2
+      },
+      "cases": [
+        {
+          "line": 60,
+          "pattern": "credentialAssignment",
+          "category": "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE",
+          "evidence": {
+            "staticMockMarker": true,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "MOCKED_TEST_TRANSPORT",
+            "baseUrlKind": "MOCK_ONLY_NO_REAL_PROVIDER_SEND",
+            "credentialFromEnvironment": false,
+            "scope": "NODE_TEST_SOURCE"
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        },
+        {
+          "line": 60,
+          "pattern": "credentialAssignment",
+          "category": "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE",
+          "evidence": {
+            "staticMockMarker": true,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "MOCKED_TEST_TRANSPORT",
+            "baseUrlKind": "MOCK_ONLY_NO_REAL_PROVIDER_SEND",
+            "credentialFromEnvironment": false,
+            "scope": "NODE_TEST_SOURCE"
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        }
+      ]
+    },
+    {
+      "file": "tests/overnight-io.test.mjs",
+      "blobId": "235f43b671ea40cb93b7be164d1ae8e746331281",
+      "headAtAuditBlob": "235f43b671ea40cb93b7be164d1ae8e746331281",
+      "isHeadAtAuditVersion": true,
+      "isCurrentHeadVersion": true,
+      "patternCounts": {
+        "providerKey": 0,
+        "bearer": 1,
+        "privateKey": 0,
+        "credentialAssignment": 0
+      },
+      "cases": [
+        {
+          "line": 6,
+          "pattern": "bearer",
+          "category": "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE",
+          "evidence": {
+            "staticMockMarker": false,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": true,
+            "clientKind": "NO_TRANSPORT_METADATA_REJECTION_TEST",
+            "baseUrlKind": "NO_CLIENT",
+            "credentialFromEnvironment": false
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        }
+      ]
+    },
+    {
+      "file": "tests/review-retry-v2.test.mjs",
+      "blobId": "77645a2a1c98fc76eb42713e529e175c4e98c10a",
+      "headAtAuditBlob": "77645a2a1c98fc76eb42713e529e175c4e98c10a",
+      "isHeadAtAuditVersion": true,
+      "isCurrentHeadVersion": true,
+      "patternCounts": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 2
+      },
+      "cases": [
+        {
+          "line": 52,
+          "pattern": "credentialAssignment",
+          "category": "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE",
+          "evidence": {
+            "staticMockMarker": true,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "MOCKED_TEST_TRANSPORT",
+            "baseUrlKind": "MOCK_ONLY_NO_REAL_PROVIDER_SEND",
+            "credentialFromEnvironment": false,
+            "scope": "NODE_TEST_SOURCE"
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        },
+        {
+          "line": 52,
+          "pattern": "credentialAssignment",
+          "category": "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE",
+          "evidence": {
+            "staticMockMarker": true,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "MOCKED_TEST_TRANSPORT",
+            "baseUrlKind": "MOCK_ONLY_NO_REAL_PROVIDER_SEND",
+            "credentialFromEnvironment": false,
+            "scope": "NODE_TEST_SOURCE"
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        }
+      ]
+    },
+    {
+      "file": "tests/engine-infrastructure.test.mjs",
+      "blobId": "a93f65273e57c84612e2708580bb447555e0648e",
+      "headAtAuditBlob": "2560fa6576b5c3e3c37dbe40149fb1c5a0345418",
+      "isHeadAtAuditVersion": false,
+      "isCurrentHeadVersion": false,
+      "patternCounts": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 1
+      },
+      "cases": [
+        {
+          "line": 17,
+          "pattern": "credentialAssignment",
+          "category": "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE",
+          "evidence": {
+            "staticMockMarker": true,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "MOCKED_TEST_TRANSPORT",
+            "baseUrlKind": "MOCK_ONLY_NO_REAL_PROVIDER_SEND",
+            "credentialFromEnvironment": false,
+            "scope": "NODE_TEST_SOURCE"
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        }
+      ]
+    },
+    {
+      "file": "tests/e2e-cloud.test.mjs",
+      "blobId": "ae33e1ca0e9e35a6394cb7fa26a80569895053d5",
+      "headAtAuditBlob": "f41df4b386f5a58056ad04778dbad5deb03b88b3",
+      "isHeadAtAuditVersion": false,
+      "isCurrentHeadVersion": false,
+      "patternCounts": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 2
+      },
+      "cases": [
+        {
+          "line": 19,
+          "pattern": "credentialAssignment",
+          "category": "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE",
+          "evidence": {
+            "staticMockMarker": true,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "MOCKED_TEST_TRANSPORT",
+            "baseUrlKind": "MOCK_ONLY_NO_REAL_PROVIDER_SEND",
+            "credentialFromEnvironment": false,
+            "scope": "NODE_TEST_SOURCE"
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        },
+        {
+          "line": 19,
+          "pattern": "credentialAssignment",
+          "category": "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE",
+          "evidence": {
+            "staticMockMarker": true,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "MOCKED_TEST_TRANSPORT",
+            "baseUrlKind": "MOCK_ONLY_NO_REAL_PROVIDER_SEND",
+            "credentialFromEnvironment": false,
+            "scope": "NODE_TEST_SOURCE"
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        }
+      ]
+    },
+    {
+      "file": "src/evaluation/e2e-preflight-study.mjs",
+      "blobId": "550915d8d4dd14777a402558b671f82f2b825768",
+      "headAtAuditBlob": "01df9d7e99c6298660e3a342bce8c6b0fd9d5812",
+      "isHeadAtAuditVersion": false,
+      "isCurrentHeadVersion": false,
+      "patternCounts": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 2
+      },
+      "cases": [
+        {
+          "line": 20,
+          "pattern": "credentialAssignment",
+          "category": "GENUINELY_UNRESOLVED_SECRET_PATTERN",
+          "evidence": {
+            "staticMockMarker": false,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "NOT_RESOLVED",
+            "baseUrlKind": "NOT_RESOLVED",
+            "credentialFromEnvironment": null
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        },
+        {
+          "line": 20,
+          "pattern": "credentialAssignment",
+          "category": "GENUINELY_UNRESOLVED_SECRET_PATTERN",
+          "evidence": {
+            "staticMockMarker": false,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "NOT_RESOLVED",
+            "baseUrlKind": "NOT_RESOLVED",
+            "credentialFromEnvironment": null
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        }
+      ]
+    },
+    {
+      "file": "tests/e2e-cloud.test.mjs",
+      "blobId": "09cf6f0d74f77ee86a803a062f791f53867de539",
+      "headAtAuditBlob": "f41df4b386f5a58056ad04778dbad5deb03b88b3",
+      "isHeadAtAuditVersion": false,
+      "isCurrentHeadVersion": false,
+      "patternCounts": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 2
+      },
+      "cases": [
+        {
+          "line": 19,
+          "pattern": "credentialAssignment",
+          "category": "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE",
+          "evidence": {
+            "staticMockMarker": true,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "MOCKED_TEST_TRANSPORT",
+            "baseUrlKind": "MOCK_ONLY_NO_REAL_PROVIDER_SEND",
+            "credentialFromEnvironment": false,
+            "scope": "NODE_TEST_SOURCE"
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        },
+        {
+          "line": 19,
+          "pattern": "credentialAssignment",
+          "category": "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE",
+          "evidence": {
+            "staticMockMarker": true,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "MOCKED_TEST_TRANSPORT",
+            "baseUrlKind": "MOCK_ONLY_NO_REAL_PROVIDER_SEND",
+            "credentialFromEnvironment": false,
+            "scope": "NODE_TEST_SOURCE"
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        }
+      ]
+    },
+    {
+      "file": "tests/e2e-cloud.test.mjs",
+      "blobId": "b7ee94776bea882897df3fe95c948c5fa20d19ff",
+      "headAtAuditBlob": "f41df4b386f5a58056ad04778dbad5deb03b88b3",
+      "isHeadAtAuditVersion": false,
+      "isCurrentHeadVersion": false,
+      "patternCounts": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 2
+      },
+      "cases": [
+        {
+          "line": 19,
+          "pattern": "credentialAssignment",
+          "category": "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE",
+          "evidence": {
+            "staticMockMarker": true,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "MOCKED_TEST_TRANSPORT",
+            "baseUrlKind": "MOCK_ONLY_NO_REAL_PROVIDER_SEND",
+            "credentialFromEnvironment": false,
+            "scope": "NODE_TEST_SOURCE"
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        },
+        {
+          "line": 19,
+          "pattern": "credentialAssignment",
+          "category": "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE",
+          "evidence": {
+            "staticMockMarker": true,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "MOCKED_TEST_TRANSPORT",
+            "baseUrlKind": "MOCK_ONLY_NO_REAL_PROVIDER_SEND",
+            "credentialFromEnvironment": false,
+            "scope": "NODE_TEST_SOURCE"
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        }
+      ]
+    },
+    {
+      "file": "tests/e2e-cloud.test.mjs",
+      "blobId": "7fc05d27efb34a906d792b03f93b9e5902a41154",
+      "headAtAuditBlob": "f41df4b386f5a58056ad04778dbad5deb03b88b3",
+      "isHeadAtAuditVersion": false,
+      "isCurrentHeadVersion": false,
+      "patternCounts": {
+        "providerKey": 0,
+        "bearer": 0,
+        "privateKey": 0,
+        "credentialAssignment": 2
+      },
+      "cases": [
+        {
+          "line": 18,
+          "pattern": "credentialAssignment",
+          "category": "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE",
+          "evidence": {
+            "staticMockMarker": true,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "MOCKED_TEST_TRANSPORT",
+            "baseUrlKind": "MOCK_ONLY_NO_REAL_PROVIDER_SEND",
+            "credentialFromEnvironment": false,
+            "scope": "NODE_TEST_SOURCE"
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        },
+        {
+          "line": 18,
+          "pattern": "credentialAssignment",
+          "category": "KNOWN_SYNTHETIC_UNIT_OR_MOCK_FIXTURE",
+          "evidence": {
+            "staticMockMarker": true,
+            "environmentLookup": false,
+            "negativeFixtureRejectedLocally": false,
+            "clientKind": "MOCKED_TEST_TRANSPORT",
+            "baseUrlKind": "MOCK_ONLY_NO_REAL_PROVIDER_SEND",
+            "credentialFromEnvironment": false,
+            "scope": "NODE_TEST_SOURCE"
+          },
+          "regexSpanCrossesStaticLiteralBoundary": false
+        }
+      ]
+    }
+  ],
+  "existingStrictScannersChanged": false,
+  "counterSourceSha256": "2fd9ac6ad33e59e902b6dafe09af20b3521d4095ba4970175f85c953386a121b",
+  "parser": "INSTALLED_TYPESCRIPT_AST_PARSE_ONLY_NO_EVALUATION",
+  "historicalExcludedBlobsUnscanned": 574,
+  "wholePushCleared": false,
+  "protectedPathsNotOpened": true,
+  "preservedRawPaths": [
+    {
+      "file": "results/2026-10-31-armav2-development-v1/r2/",
+      "visibleInUntrackedMetadata": true,
+      "ignored": false,
+      "opened": false
+    },
+    {
+      "file": "results/2026-11-02-stack-study/report.json",
+      "visibleInUntrackedMetadata": true,
+      "ignored": false,
+      "opened": false
+    },
+    {
+      "file": "results/2026-11-02-stack-study/corrected-report.json",
+      "visibleInUntrackedMetadata": true,
+      "ignored": false,
+      "opened": false
+    }
+  ],
+  "proposedGitignoreOnly": [
+    "results/2026-10-31-armav2-development-v1/r2/",
+    "results/2026-11-02-stack-study/report.json",
+    "results/2026-11-02-stack-study/corrected-report.json"
+  ],
+  "gitignoreEdited": false,
+  "reviewNotes": [
+    "Original scanner findings and counts remain unchanged in the first audit. Classification is separate evidence, not a scanner bypass or altered PASS.",
+    "One cloud-client flag is a ternary selection of environment-variable names passed to a process.env lookup, not a hardcoded credential.",
+    "The other flagged patterns are fixed mock-environment inputs or a token supplied only to a negative local metadata assertion test.",
+    "No matched credential string, size or fragment is recorded.",
+    "The574 excluded historical blob versions remain unopened, so the entire push range is not cleared."
+  ],
+  "actualCloudCalls": 0,
+  "modelCalls": 0,
+  "timestamp": "2026-11-03T20:09:28.490Z",
+  "timestampAwst": "4 Nov 2026, 04:09:28 AWST (Perth)"
+}

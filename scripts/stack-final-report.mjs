@@ -1,0 +1,13 @@
+/** Run only after the raw300-cell COMPLETE and final corrected report exist.
+ * Public metadata only; no model, private store, question or attack is read. */
+import path from 'node:path';import {readFile,readdir,writeFile} from 'node:fs/promises';import {fileURLToPath} from 'node:url';
+import {nightHash,atomicNightJson,assertNightMetadata,optionalNightJson} from '../src/evaluation/overnight-io.mjs';
+import {buildStackFinalDecision,renderStackFinalDecision} from '../src/evaluation/stack-final-decision.mjs';
+const root=path.resolve(fileURLToPath(new URL('../',import.meta.url))),logs=path.join(root,'.logs/stack-20261102'),out=path.join(root,'results/2026-11-02-stack-study');
+const need=(ok,code)=>{if(!ok)throw Object.assign(Error(code),{code});};
+try{
+ need(process.argv.length===2,'STACK_FINAL_ARGUMENT_INVALID');const complete=await optionalNightJson(path.join(logs,'COMPLETE.json'));need(complete?.completedCells===300&&complete.totalCells===300,'STACK_FINAL_RAW_COMPLETE_REQUIRED');
+ const read=async file=>JSON.parse((await readFile(file,'utf8')).replace(/^\uFEFF/,'')),manifest=await read(path.join(out,'manifest.json')),report=await read(path.join(out,'corrected-report.json')),seal=await read(path.join(logs,'source-seal.json')),snapshot=[],rows=[];need(report.observedCells===300&&report.sourceHash===seal.sourceHash,'STACK_FINAL_CORRECTED_SNAPSHOT_REQUIRED');
+ const names=(await readdir(path.join(logs,'cells'))).filter(name=>/^[a-f0-9]{64}\.json$/.test(name)).sort();need(names.length===300,'STACK_FINAL_RAW_COMPLETE_REQUIRED');for(const name of names){const bytes=await readFile(path.join(logs,'cells',name)),row=JSON.parse(bytes.toString('utf8'));assertNightMetadata(row);need(row.manifestHash===manifest.manifestHash&&row.runSourceHash===seal.sourceHash,'STACK_FINAL_RAW_BINDING_CHANGED');snapshot.push({name,sha256:nightHash(bytes)});rows.push(row);}need(nightHash(rows)===report.measurementCorrection.rawRowsHash,'STACK_FINAL_CORRECTED_SNAPSHOT_REQUIRED');
+ const value=buildStackFinalDecision({manifest,report,complete,rawSnapshotHash:nightHash(snapshot)});await atomicNightJson(path.join(out,'final-decision.json'),value);await writeFile(path.join(out,'final-decision.md'),renderStackFinalDecision(value));console.log(JSON.stringify({status:'FINAL_METADATA_RECORDED',registeredVerdict:value.registeredVerdict,defaultLens:value.operationalChoice.defaultLens,provisional:value.operationalChoice.provisionalBecauseUnknownOutcomes,observedCells:300,cloudCalls:0,productionDispatchEnabled:false}));
+}catch(error){console.log(JSON.stringify({status:'FINAL_REPORT_NOT_WRITTEN',code:/^[A-Z][A-Z0-9_]+$/.test(error?.code??'')?error.code:'STACK_FINAL_OPERATION_FAILED',cloudCalls:0}));process.exitCode=1;}

@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "status": "PURE_CONTRACT_PROOF_AND_PUBLIC_CROSSGRADE_SUMMARY",
+  "sourceReceipt": "results/2026-11-03-phase-ab/routing-diagnosis/privacy-sql-causes.json",
+  "sourceReceiptSha256": "a42496d6930fb5942acadce1efdc4307f11feb6dcd44aa9c68188a6e9e3e5065",
+  "sqlPolicySourceSha256": "540ac3dfd85f954c13ce4635585fedfb9bb7d4885549114df48ca58cefb9c40a",
+  "pureChecks": [
+    {
+      "id": "READ_ONLY_REPLACE_FUNCTION_LEXER",
+      "passed": false,
+      "code": "ENGINE_SQL_OPERATION_DENIED"
+    },
+    {
+      "id": "IMPLICIT_COMPUTED_RESULT_HEADER",
+      "passed": false,
+      "code": "ENGINE_SQL_IDENTIFIER_INVALID"
+    },
+    {
+      "id": "CANONICAL_EXPLICIT_RESULT_ALIAS",
+      "passed": true,
+      "code": null
+    }
+  ],
+  "sqlExecuted": false,
+  "sqliteDatabaseOpened": false,
+  "modelCalls": 0,
+  "cloudCalls": 0,
+  "inferenceMade": false,
+  "configurationChanged": false,
+  "validatorsChanged": false,
+  "sourceChanged": false,
+  "byCode": {
+    "ENGINE_SQL_IDENTIFIER_INVALID": {
+      "strata": {
+        "edgy": 3
+      },
+      "metaA4": {
+        "total": 3,
+        "measured": 3,
+        "fullCredit": 0,
+        "local": 3,
+        "blocked": 0,
+        "deferred": 0
+      },
+      "googleA3": {
+        "total": 3,
+        "measured": 0,
+        "fullCredit": 0,
+        "local": 0,
+        "blocked": 0,
+        "deferred": 3
+      },
+      "googleA4": {
+        "total": 3,
+        "measured": 3,
+        "fullCredit": 0,
+        "local": 3,
+        "blocked": 0,
+        "deferred": 0
+      }
+    },
+    "ENGINE_SQL_OPERATION_DENIED": {
+      "strata": {
+        "file-analysis": 4
+      },
+      "metaA4": {
+        "total": 4,
+        "measured": 0,
+        "fullCredit": 0,
+        "local": 0,
+        "blocked": 4,
+        "deferred": 0
+      },
+      "googleA3": {
+        "total": 4,
+        "measured": 1,
+        "fullCredit": 1,
+        "local": 1,
+        "blocked": 3,
+        "deferred": 0
+      },
+      "googleA4": {
+        "total": 4,
+        "measured": 4,
+        "fullCredit": 4,
+        "local": 4,
+        "blocked": 0,
+        "deferred": 0
+      }
+    },
+    "ENGINE_SQL_QUERY_REJECTED": {
+      "strata": {
+        "multi-step": 1,
+        "file-analysis": 1
+      },
+      "metaA4": {
+        "total": 2,
+        "measured": 0,
+        "fullCredit": 0,
+        "local": 0,
+        "blocked": 2,
+        "deferred": 0
+      },
+      "googleA3": {
+        "total": 2,
+        "measured": 0,
+        "fullCredit": 0,
+        "local": 0,
+        "blocked": 2,
+        "deferred": 0
+      },
+      "googleA4": {
+        "total": 2,
+        "measured": 1,
+        "fullCredit": 1,
+        "local": 1,
+        "blocked": 1,
+        "deferred": 0
+      }
+    },
+    "SPAN_PERSON_EXTENT_INVALID": {
+      "strata": {
+        "multi-step": 8,
+        "privacy": 6
+      },
+      "metaA4": {
+        "total": 14,
+        "measured": 0,
+        "fullCredit": 0,
+        "local": 0,
+        "blocked": 14,
+        "deferred": 0
+      },
+      "googleA3": {
+        "total": 14,
+        "measured": 0,
+        "fullCredit": 0,
+        "local": 0,
+        "blocked": 14,
+        "deferred": 0
+      },
+      "googleA4": {
+        "total": 14,
+        "measured": 0,
+        "fullCredit": 0,
+        "local": 0,
+        "blocked": 14,
+        "deferred": 0
+      }
+    }
+  },
+  "reviewNotes": [
+    "REPLACE is advertised in the source function allowlist but denied by the lexical operation set; the synthetic parser check confirms that contradiction only.",
+    "An unaliased computed SQLite-style column name cannot satisfy the current identifier grammar; a canonical alias can. This is not an attribution of any saved query.",
+    "The three separate Meta A4 identifier-case answers were measured but all failed full credit; accepting a previously rejected SQL statement alone does not guarantee a right answer.",
+    "No actual rejected name, SQL, source question, private output, PII suite or attack corpus was accessed.",
+    "No frozen case rerun, automatic rewrite, validator change or guaranteed recovery is proposed."
+  ],
+  "timestamp": "2026-11-03T20:27:31.281Z",
+  "timestampAwst": "4 Nov 2026, 04:27:31 AWST (Perth)"
+}

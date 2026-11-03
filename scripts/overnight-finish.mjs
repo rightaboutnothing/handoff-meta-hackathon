@@ -1,0 +1,13 @@
+/** Final reporting/test owner. No environment loader or real transport. */
+import {readFile,readdir,mkdir,writeFile} from 'node:fs/promises';import path from 'node:path';import {spawnSync} from 'node:child_process';
+import {nightTime,atomicNightJson,optionalNightJson} from '../src/evaluation/overnight-io.mjs';
+import {reportOvernight} from './overnight-report.mjs';
+const root=process.cwd(),directory=path.join(root,'.logs/overnight-20261102'),results=path.join(root,'results/2026-11-02-overnight');
+try{
+ await mkdir(directory,{recursive:true});await mkdir(results,{recursive:true});
+ if(!await optionalNightJson(path.join(directory,'full-suite-started.json'))){await atomicNightJson(path.join(directory,'full-suite-started.json'),{...nightTime(),started:true});const r=spawnSync(process.execPath,['scripts/verify-local-first.mjs','--isolated-source','--label','overnight-20261102-final','--timeout-ms','600000','--concurrency','2'],{cwd:root,encoding:'utf8',windowsHide:true,maxBuffer:1024*1024});await atomicNightJson(path.join(results,'full-suite-execution.json'),{exitCode:r.status,signal:r.signal??null,rawOutputStored:false,...nightTime()});}
+ await mkdir('C:/PROJECTS/Handoff_App/data',{recursive:true});await reportOvernight({root,exportApp:true});
+ const old=await readFile(path.join(root,'BUILD_LOG.md'),'utf8'),supervisor=await optionalNightJson(path.join(directory,'supervisor.json'));await writeFile(path.join(root,'BUILD_LOG.md'),`## ${nightTime().timestampAwst} — Overnight final reporting checkpoint\n\nSupervisor: ${supervisor?.status??'UNKNOWN'}. Metadata reports, measured fees/reservations and the single full-suite outcome are saved. Meta calls remain forbidden and production disabled. Missing results remain pending; blocks and wrong local answers never count as savings.\n\n`+old);
+ const a=spawnSync('git',['add','--','BUILD_LOG.md','MORNING_REPORT.md','results/2026-11-02-overnight'],{cwd:root,windowsHide:true,encoding:'utf8'});if(a.status!==0)throw Error('FINAL_GIT_ADD_FAILED');const c=spawnSync('git',['commit','-m','overnight: save final measured results and verification'],{cwd:root,windowsHide:true,encoding:'utf8'});if(c.status!==0&&!/nothing to commit/.test(c.stdout??''))throw Error('FINAL_GIT_COMMIT_FAILED');
+ await atomicNightJson(path.join(directory,'FINAL_REPORT_READY.json'),{...nightTime(),status:'READY',productionDispatchEnabled:false});console.log(JSON.stringify({status:'FINAL_REPORT_READY'}));
+}catch(e){console.log(JSON.stringify({status:'FINAL_REPORT_PENDING',code:/^[A-Z][A-Z0-9_]+$/.test(e.message)?e.message:'FINAL_REPORT_INFRA_ERROR'}));process.exitCode=1;}

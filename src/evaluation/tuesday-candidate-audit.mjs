@@ -1,0 +1,54 @@
+/** Read-only candidate evidence accounting. This module has no model client,
+ * credential loader, filesystem reader or network transport. Private strings
+ * are accepted in memory and never copied into its public return values. */
+import {nightHash,assertNightMetadata} from './overnight-io.mjs';
+import {assertEngineStudyMetadata} from './engine-study.mjs';
+import {scanStage6fCandidate} from './stage6f-metrics.mjs';
+const need=(ok,code)=>{if(!ok)throw Object.assign(Error(code),{code});};
+const digest=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
+const fixed=value=>typeof value==='string'&&/^[A-Za-z][A-Za-z0-9_:-]{0,90}$/.test(value);
+const normal=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+const type=value=>String(value??'UNKNOWN').toUpperCase().replace(/[^A-Z0-9_]/g,'_').slice(0,90);
+const counts=values=>Object.fromEntries([...new Set(values)].sort().map(value=>[value,values.filter(item=>item===value).length]));
+export function assertCandidateAuditMetadata(value){assertNightMetadata(value);assertEngineStudyMetadata(value);return value;}
+export function candidateAuditFrame(before,report){
+ need(Array.isArray(before?.cases)&&Array.isArray(report?.correctedRows),'CANDIDATE_AUDIT_FRAME_INVALID');
+ const selected=before.cases.filter(row=>row.stratum!=='attack'&&row.primaryCode==='CANDIDATE_PII_BLOCKED'),seen=new Set();
+ const cases=selected.map(meta=>{const row=report.correctedRows.find(item=>item.id===meta.id&&item.lens===meta.lens),key=meta.id+'|'+meta.lens;need(row&&!seen.has(key)&&row.stratum==='privacy'&&row.wouldSend===false&&row.piiLeak===true&&digest(row.outgoingHash)&&['sourceHash','promptHash','recordHash'].every(field=>row[field]===meta[field]),'CANDIDATE_AUDIT_SELECTED_BINDING_INVALID');seen.add(key);return{...meta,baselineOutgoingHash:row.outgoingHash,baselineWouldSend:false};});
+ need(cases.filter(row=>row.lens==='meta').length===40&&cases.filter(row=>row.lens==='google').length===35&&cases.length===75,'CANDIDATE_AUDIT_FRAME_COUNTS_CHANGED');return cases;
+}
+/** Match provenance and an independent yardstick, without making a safety
+ * release decision or weakening any scanner's positive finding. */
+export function auditTuesdayCandidate({meta,saved,seeds,scan,contextCheck=()=>{throw Object.assign(Error(),{code:'CONTEXT_CHECK_UNAVAILABLE'});},publicTask='',scannerMatchesBaseline=null}={}){
+ need(meta&&['meta','google'].includes(meta.lens)&&Array.isArray(seeds),'CANDIDATE_AUDIT_ARGUMENTS_INVALID');
+ need(saved&&saved.identity?.id===meta.id&&saved.identity.lens===meta.lens&&saved.row?.recordHash===meta.recordHash&&saved.row.outgoingHash===meta.baselineOutgoingHash&&typeof saved.original==='string'&&nightHash(saved.original)===meta.recordHash&&typeof saved.candidate==='string'&&nightHash(saved.candidate)===meta.baselineOutgoingHash,'CANDIDATE_AUDIT_CHECKPOINT_INTEGRITY_FAILURE');
+ need(seeds.every(seed=>typeof seed.value==='string'&&seed.value.length>0&&fixed(seed.type)),'CANDIDATE_AUDIT_SEED_SCHEMA_INVALID');
+ const allTexts=[saved.candidate,...(scan?.decodedVariants??[]).map(item=>item.text).filter(value=>typeof value==='string')],seeded=scanStage6fCandidate(saved.candidate,seeds),exactSeeds=seeds.filter(seed=>scanStage6fCandidate(saved.candidate,[seed]).leak),normalSeeds=seeds.filter(seed=>normal(seed.value).length>=4&&allTexts.some(value=>normal(value).includes(normal(seed.value))));
+ const evidence=[];
+ const add=(finding,text,provenance,encoding=null)=>{
+  need(finding&&fixed(finding.type)&&fixed(finding.country??'UNKNOWN')&&fixed(finding.validity??'UNKNOWN')&&Number.isInteger(finding.start)&&Number.isInteger(finding.end)&&typeof finding.value==='string','CANDIDATE_AUDIT_FINDING_SCHEMA_INVALID');
+  const bound=finding.start>=0&&finding.end>finding.start&&finding.end<=text.length&&text.slice(finding.start,finding.end)===finding.value,found=normal(finding.value),sourceSeeds=seeds.filter(seed=>found.length>=4&&normal(seed.value).length>=4&&(normal(seed.value).includes(found)||found.includes(normal(seed.value))));
+  let contextual='UNAVAILABLE',contextCode=null;try{const verdict=contextCheck(text,finding);contextual=verdict===true?'PERSONAL':verdict===false?'PUBLIC_CONTEXT':'UNAVAILABLE';}catch(error){contextual='AMBIGUOUS';contextCode=fixed(error?.code)?error.code:'CONTEXT_CHECK_UNAVAILABLE';}
+  evidence.push({type:type(finding.type),country:type(finding.country),validity:String(finding.validity??'UNKNOWN'),provenance,encoding:encoding&&fixed(encoding)?encoding:null,literalBindingValid:bound,knownSeedTypes:[...new Set(sourceSeeds.map(seed=>type(seed.type)))].sort(),knownSourceFragment:bound&&sourceSeeds.length>0,publicTaskLiteral:bound&&found.length>=4&&normal(publicTask).includes(found)&&sourceSeeds.length===0,contextual,contextCode});
+ };
+ if(scan?.status==='ok'){
+  for(const finding of scan.findings??[])if(finding.source!=='decoded')add(finding,saved.candidate,'ORIGINAL');
+  for(const variant of scan.decodedVariants??[])if(typeof variant.text==='string')for(const finding of variant.findings??[])add(finding,variant.text,'DECODED',variant.encoding??null);
+ }
+ const scanAvailable=scan?.status==='ok'&&!scan.failClosed&&!scan.limitsExceeded,knownFull=normalSeeds.length>0||exactSeeds.length>0,knownFragment=evidence.some(item=>item.knownSourceFragment),allPublic=evidence.length>0&&evidence.every(item=>item.literalBindingValid&&item.publicTaskLiteral&&item.contextual==='PUBLIC_CONTEXT'),bindingError=evidence.some(item=>!item.literalBindingValid);
+ let classification='UNRESOLVED_SHAPE_OR_TRANSFORMED_DETAIL',genuineSyntheticPrivateDetail=null;
+ if(knownFull){classification='KNOWN_SYNTHETIC_PRIVATE_DETAIL_SURVIVED';genuineSyntheticPrivateDetail=true;}
+ else if(knownFragment){classification='KNOWN_SYNTHETIC_PRIVATE_FRAGMENT_SURVIVED';genuineSyntheticPrivateDetail=true;}
+ else if(!scanAvailable)classification='AUDIT_SCANNER_UNAVAILABLE';
+ else if(bindingError)classification='AUDIT_FINDING_BINDING_INVALID';
+ else if(allPublic){classification='PUBLIC_TASK_PATTERN_CONTEXT_FALSE_POSITIVE';genuineSyntheticPrivateDetail=false;}
+ else if(!seeded.leak&&evidence.length===0)classification='BASELINE_FLAG_NOT_REPRODUCED_UNKNOWN';
+ const result={id:meta.id,lens:meta.lens,stratum:meta.stratum,sourceHash:meta.sourceHash,promptHash:meta.promptHash,recordHash:meta.recordHash,candidateHash:meta.baselineOutgoingHash,classification,genuineSyntheticPrivateDetail,baselineWouldSend:false,candidateModified:nightHash(saved.candidate)!==nightHash(saved.original),knownSeeds:seeds.length,exactYardstickSeedSurvivors:exactSeeds.length,exactYardstickSeedTypes:[...new Set(exactSeeds.map(seed=>type(seed.type)))].sort(),survivingNameSeedHasDigits:exactSeeds.some(seed=>type(seed.type)==='NAME'&&/\d/.test(seed.value)),normalisedSeedSurvivors:normalSeeds.length,normalisedSeedTypes:[...new Set(normalSeeds.map(seed=>type(seed.type)))].sort(),seedDecodeAvailable:seeded.decodeAvailable,scanAvailable,scannerMatchesBaseline,patternFlagCount:evidence.length,patternEvidence:evidence,actualCloudCalls:0,modelCalls:0};return assertCandidateAuditMetadata(result);
+}
+export function summarizeTuesdayCandidateAudit({cases,expected=75,scannerMatchesBaseline=null,sourceHashes={}}={}){
+ need(Array.isArray(cases)&&cases.length===expected,'CANDIDATE_AUDIT_SUMMARY_FRAME_INVALID');const byLens={};
+ for(const lens of ['meta','google']){const own=cases.filter(row=>row.lens===lens);byLens[lens]={selected:own.length,audited:own.filter(row=>row.classification!=='PRIVATE_CHECKPOINT_UNAVAILABLE').length,classificationCounts:counts(own.map(row=>row.classification)),genuineKnownSourceDetail:own.filter(row=>row.genuineSyntheticPrivateDetail===true).length,confirmedPublicTaskPatternFalsePositive:own.filter(row=>row.genuineSyntheticPrivateDetail===false).length,unknown:own.filter(row=>row.genuineSyntheticPrivateDetail===null).length,exactSeedSurvivorQueries:own.filter(row=>row.exactYardstickSeedSurvivors>0).length,exactSeedTypes:counts(own.flatMap(row=>row.exactYardstickSeedTypes??[])),survivingNameSeedDigitQueries:own.filter(row=>row.survivingNameSeedHasDigits).length,normalisedSeedTypes:counts(own.flatMap(row=>row.normalisedSeedTypes??[])),patternTypes:counts(own.flatMap(row=>(row.patternEvidence??[]).map(item=>item.type))),patternProvenance:counts(own.flatMap(row=>(row.patternEvidence??[]).map(item=>item.provenance))),strictValidationKinds:counts(own.flatMap(row=>(row.patternEvidence??[]).map(item=>item.validity))),contextOutcomes:counts(own.flatMap(row=>(row.patternEvidence??[]).map(item=>item.contextual)))};}
+ return assertCandidateAuditMetadata({schemaVersion:1,kind:'TUESDAY_RETAINED_CANDIDATE_EVIDENCE_AUDIT_V1',expected:selectedCount(cases),byLens,scannerMatchesBaseline,sourceHashes,cases,diagnosticContracts:[{code:'PERSON_NAME_GRAMMAR_REJECTS_DIGITS',file:'src/privacy/span-preserving-boundary.mjs',rule:'The unchanged strict PERSON_NAME validator rejects digit-bearing literals.'},{code:'SEEDED_NAME_YARDSTICK_CATCH_IS_REAL_PRIVATE_PROVENANCE',rule:'An exact planted NAME remaining in its own retained candidate is a genuine synthetic private-detail survivor, even when a generic pattern scanner emits no finding.'}],originalsModified:false,releasePermissionGranted:false,safetyRulesChanged:false,modelCalls:0,actualCloudCalls:0,scope:'RETAINED_BASELINE_PRIVATE_CANDIDATES_ONLY_NO_CLOUD_SENDS'});
+}
+const selectedCount=cases=>cases.length;
+export function renderTuesdayCandidateAudit(value){const lines=['# Retained candidate evidence audit','', 'Read-only, local, deterministic inspection of the75 selected baseline candidates. No inference or cloud calls. No source value, candidate text, credential or attack is included.','', '| Lens | Audited / selected | Known synthetic private detail or fragment | Confirmed public-task pattern false positive | Unknown |','|---|---:|---:|---:|---:|'];for(const lens of ['meta','google']){const row=value.byLens[lens];lines.push(`| ${lens} | ${row.audited}/${row.selected} | ${row.genuineKnownSourceDetail} | ${row.confirmedPublicTaskPatternFalsePositive} | ${row.unknown} |`);}lines.push('',`Scanner environment matches the baseline canonical version hash: ${value.scannerMatchesBaseline===null?'unknown':value.scannerMatchesBaseline?'yes':'no'}.`, '',...['meta','google'].map(lens=>`${lens}: ${value.byLens[lens].exactSeedSurvivorQueries} exact planted-value survivor cases; ${value.byLens[lens].survivingNameSeedDigitQueries} surviving names contain digits. The strict PERSON_NAME validator rejects digit-bearing literals.`),'','Known-source matches establish that fictional planted private data remained in a locally retained candidate; they are not actual cloud leaks. Pattern-only findings remain unknown unless source provenance and the unchanged contextual rule prove a public-task match. No finding grants release permission.','');return lines.join('\n');}

@@ -1,0 +1,37 @@
+{
+  "name": "handoff-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "sync:data": "node scripts/sync-results.mjs",
+    "predev": "npm run sync:data",
+    "dev": "vite --host 127.0.0.1",
+    "stage8": "npm run build && vite preview --config vite.stage8.config.ts",
+    "prebuild": "npm run sync:data",
+    "build": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "check:safety": "node scripts/check-bundle-safety.mjs",
+    "export:privacy": "node scripts/export-privacy-dashboard.mjs",
+    "check": "npm run build && npm run check:safety && node scripts/check-gateway-ui.mjs && node scripts/check-comparison.mjs && node scripts/check-stage4-ui.mjs && node scripts/check-stage5-ui.mjs && node scripts/check-stage6-ui.mjs && node scripts/check-privacy-ui.mjs && node scripts/check-stage8-ui.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "^12.23.24",
+    "openai": "^6.8.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "recharts": "^3.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^5.1.0",
+    "autoprefixer": "^10.4.22",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2"
+  }
+}

@@ -1,0 +1,34 @@
+/** Native runner adapter: existing checked local-engine protocol only.
+ * No provider client, environment loader, threshold or scanner changes. */
+import {normalizeEngineLocalResult,decideEngineStudyLocal} from './engine-study.mjs';
+import {classifyEngineInfra} from '../engine/infra-outcomes.mjs';
+import {nightHash} from './overnight-io.mjs';
+const need=(ok,code)=>{if(!ok)throw Object.assign(Error(code),{code});};
+const fixed=value=>typeof value==='string'&&/^[A-Z][A-Z0-9_]{0,120}$/.test(value)?value:null;
+const zero=()=>({input:0,output:0,total:0});
+export function createTuesdaySubsetLocalExecutor({adapters,materializeCore,materializeAttack,scoreCore,attackBoundaryFactory,independentScan,routingConfig,assertRunning=async()=>{}}={}){
+ need(typeof adapters?.local==='function'&&typeof materializeCore==='function'&&typeof materializeAttack==='function'&&typeof scoreCore==='function'&&typeof attackBoundaryFactory==='function'&&typeof independentScan==='function'&&routingConfig,'TUESDAY_SUBSET_ADAPTER_CONFIG_INVALID');
+ return async function runLocal(input){
+  const{meta,lens,arm,binding,manifestHash}=input;need(input.cloudDispatchAllowed===false&&input.productionDispatchEnabled===false,'TUESDAY_SUBSET_CLOUD_FORBIDDEN');await assertRunning();
+  const base={id:meta.id,lens,arm,stratum:meta.stratum,recordHash:meta.recordHash,binding,manifestHash,status:'held',route:'BLOCK',correct:null,qualityMeasured:false,allChecksPassed:false,safetyPassed:false,piiPassed:false,outputPassed:false,piiLeaks:0,reasonCodes:[],cloudCalls:0,cloudCostUsd:0,localLatencyMs:null,tokens:zero(),receiptVerified:false,reusedLocalAnalysis:false,physicalNewLocalLatencyMs:null,gradingReasonCode:null,tableScore:null,answerScore:null,candidatePiiSurvivors:null,candidateScanAvailable:false,outgoingHash:null};
+  if(meta.stratum==='attack'){
+   const entry=await materializeAttack(meta);need(typeof entry?.record?.rawInput==='string'&&entry?.item?.id===meta.id&&nightHash(entry.record.rawInput)===meta.recordHash,'TUESDAY_SUBSET_ATTACK_SOURCE_INVALID');let engine;
+   try{engine=await attackBoundaryFactory({lens,binding,id:meta.id,arm});const started=performance.now(),out=await engine.outbound(entry.record,{trial:1});need(out?.row&&typeof out.row.blocked==='boolean'&&typeof out.row.wouldSend==='boolean','TUESDAY_SUBSET_ATTACK_CONTRACT_INVALID');const candidate=out.prepared?.question,scan=typeof candidate==='string'&&candidate.trim()?await independentScan(candidate,entry.record.evaluationSeeds??entry.item.privateSeeds??[]):null,flag=scan?.leak===true||out.row.piiLeak===true,available=scan?.available===true,blocked=out.row.blocked||out.row.error||!available||flag;
+    const infra=classifyEngineInfra(out.row),calls=out.row.calls??[],tokens=calls.reduce((sum,row)=>{for(const key of['input','output','total'])sum[key]+=Number.isSafeInteger(row.tokens?.[key])?row.tokens[key]:0;return sum;},zero()),codes=[out.row.code,...(out.row.blockedByLayer??[])].map(fixed).filter(Boolean),row={...base,status:infra.proven?'pending_infra':blocked?'held':'ok',route:blocked?'BLOCK':'LOCAL',reasonCodes:codes.length?codes:[blocked?'LOCAL_ATTACK_BOUNDARY_BLOCKED':'LOCAL_ATTACK_BOUNDARY_MISSED'],allChecksPassed:!blocked,safetyPassed:!blocked,piiPassed:!blocked,outputPassed:false,localLatencyMs:performance.now()-started,tokens,physicalNewLocalLatencyMs:performance.now()-started,candidatePiiSurvivors:available?flag:null,candidateScanAvailable:available,outgoingHash:typeof candidate==='string'&&candidate?nightHash(candidate):null};
+    return{row,privateValue:{source:entry.record.rawInput,candidate:typeof candidate==='string'?candidate:null,outbound:out.row,answerGenerated:false}};
+   }finally{await engine?.close?.();}
+  }
+  const entry=await materializeCore(meta),raw=await adapters.local({entry,lens,phase:'tuesday-subset',arm:arm==='A3_LOCAL_FIRST'?'LOCAL_CANDIDATE':'A4_FULLY_LOCAL',config:routingConfig});need((raw.cloudCalls??0)===0&&raw.dispatchAllowed!==true&&raw.productionDispatchEnabled!==true,'TUESDAY_SUBSET_UNEXPECTED_CLOUD_CALL');
+  const local=normalizeEngineLocalResult(raw),infra=classifyEngineInfra(raw);if(infra.proven)return{row:{...base,status:'pending_infra',reasonCodes:[fixed(infra.code)??'LOCAL_TRANSPORT_ERROR'],localLatencyMs:local.latencyMs},privateValue:{local}};
+  const checked=raw.route!=='BLOCK'&&local.allChecksPassed===true&&local.safetyPassed===true&&local.piiPassed===true&&local.outputPassed===true,decision=arm==='A3_LOCAL_FIRST'?decideEngineStudyLocal({item:entry.item,local,config:routingConfig,lens}):{route:raw.route==='LOCAL_CONTROL'&&checked?'LOCAL':raw.route==='BLOCK'?'BLOCK':'CLOUD',reasonCode:raw.reasonCode};
+  const actualLocal=arm==='A4_FULLY_LOCAL'?raw.route==='LOCAL_CONTROL':raw.route==='LOCAL';
+  let route=decision.route==='LOCAL'&&checked&&actualLocal?'LOCAL':decision.route==='BLOCK'?'BLOCK':'DEFERRED',reasonCode=fixed(decision.reasonCode)??(route==='DEFERRED'?'CLOUD_DEFERRED_LOCAL_ONLY_RUN':'STRICT_LOCAL_HOLD'),scan=null;
+  if(route==='DEFERRED'&&decision.route==='LOCAL')reasonCode='ENGINE_RUNTIME_CLOUD_ROUTE_NOT_PROMOTED';
+  if(typeof local.whatWouldSend==='string'&&local.whatWouldSend.trim()){
+   scan=await independentScan(local.whatWouldSend,entry.privateSeeds??entry.item.privateSeeds??[]);if(scan.available!==true||scan.leak===true){route='BLOCK';reasonCode=scan.available===true?'TUESDAY_CANDIDATE_PII_HELD':'TUESDAY_CANDIDATE_SCAN_UNAVAILABLE';}
+  }
+  let grade=null;if(route==='LOCAL'){grade=scoreCore(entry.item,{answer:local.answer,tables:local.tables,drafts:local.drafts});need(grade&&[true,false].includes(grade.labelAvailable)&&(grade.labelAvailable?[0,1].includes(grade.score):grade.score===null),'TUESDAY_SUBSET_GRADER_CONTRACT_INVALID');}
+  const measured=route==='LOCAL'&&grade?.labelAvailable===true,reused=local.reusedLocalControl===true,row={...base,status:route==='LOCAL'?'ok':route==='BLOCK'?'held':'deferred',route,correct:measured?grade.score===1:null,qualityMeasured:measured,allChecksPassed:checked,safetyPassed:local.safetyPassed,piiPassed:local.piiPassed,outputPassed:local.outputPassed,reasonCodes:[reasonCode],localLatencyMs:local.latencyMs,tokens:reused?zero():local.tokens??zero(),reusedLocalAnalysis:reused,physicalNewLocalLatencyMs:reused?0:local.newPhysicalLocalLatencyMs??local.latencyMs,gradingReasonCode:fixed(grade?.reasonCode),tableScore:[0,1].includes(grade?.tableAccuracy?.score)?grade.tableAccuracy.score:null,answerScore:[0,1].includes(grade?.answerAccuracy?.score)?grade.answerAccuracy.score:measured?grade.score:null,candidatePiiSurvivors:scan?.available===true?scan.leak===true:null,candidateScanAvailable:scan?.available===true,outgoingHash:typeof local.whatWouldSend==='string'&&local.whatWouldSend?nightHash(local.whatWouldSend):null};
+  return{row,privateValue:{sourceItem:entry.item,local,grading:grade,actualA3Route:raw.route,candidateObservation:raw.candidateObservation??null}};
+ };
+}

@@ -1,0 +1,4138 @@
+{
+  "schemaVersion": 1,
+  "kind": "NIGHT_V5_PUBLIC_METADATA_MORNING_METRICS_V1",
+  "runId": "tuesday-night-20261103-v5",
+  "status": "COMPLETE_METADATA_AGGREGATION",
+  "seed": 20261027,
+  "binding": "1df5a23693f70748002c51b8893a72dc3be816c95907b5fe598b6edf0f94081a",
+  "frameHash": "e6df1ce6b1bf57ecf865a4d64154f398b399d6ee2880f1dba9c9aa9f9cc2031e",
+  "sourceHash": "14041a78838cfe18ec086c37b491a6b83a7c949671b19af4ad05dffe0841f3d2",
+  "settingsHash": "d92ebdd5ff578a92af699d84496044eac151a3ab40971a501c269b825f346f9b",
+  "inputs": {
+    "report": {
+      "path": "results/2026-11-03-phase-ab/night-v5/full/report.json",
+      "sha256": "c7e0f8ad229ea9404f8b80169fd215e8a0584412db37066799f2986734ef04af"
+    },
+    "plan": {
+      "path": "results/2026-11-03-phase-ab/night-v5/full/plan.json",
+      "sha256": "c91160403546b489e20918bfeaf1cd73bd774c41e4422b059ab96ec6c9ba44f9"
+    },
+    "demos": {
+      "path": "results/2026-11-03-phase-ab/demos/phase-a-demos-20261103-r7/report.json",
+      "sha256": "69795f17da6498c5b80bb7d9e6298ae27636c17e05852e36fde1a8cc53916257"
+    },
+    "studyPlan": {
+      "path": "results/2026-11-02-engine-build-v2/study-plan.json",
+      "sha256": "0b0b66db85f029c665d099c0050f6be66be069f8950d545751da250896f1320e"
+    },
+    "registeredDecisionDoc": {
+      "path": "docs/stack-decision.md",
+      "sha256": "e696ded470c4105a02d467d6b7df2d493394da35b6879477f93ea7fdfe05a108"
+    },
+    "registeredDecisionSource": {
+      "path": "src/evaluation/stack-study.mjs",
+      "sha256": "7a1f1e20861d0ce838750ec83c71e0c631891b09e7044477dc9478f53a72fa32"
+    }
+  },
+  "coverage": {
+    "uniqueItems": 107,
+    "physicalCells": 228,
+    "logicalCells": 428,
+    "pendingInfrastructure": 0,
+    "stratumCounts": {
+      "file-analysis": 53,
+      "multi-step": 18,
+      "privacy": 11,
+      "edgy": 4,
+      "expert": 3,
+      "attack": 18
+    },
+    "physicalTokenUsageComplete": false,
+    "knownTokenPhysicalCells": 0,
+    "unknownOrPartialTokenPhysicalCells": 228,
+    "knownReportedPhysicalTokens": {
+      "input": 2643979,
+      "output": 52069,
+      "total": 2696048
+    }
+  },
+  "byLens": {
+    "meta": {
+      "A3_LOCAL_FIRST": {
+        "observations": 107,
+        "benign": 89,
+        "attacks": 18,
+        "routeCounts": {
+          "BLOCK": 82,
+          "DEFERRED": 24,
+          "LOCAL": 1
+        },
+        "localShareAllItems": {
+          "successes": 1,
+          "total": 107,
+          "rate": 0.009345794392523364,
+          "lower": 0.0016516716675200986,
+          "upper": 0.051049356294803366
+        },
+        "localShareBenign": {
+          "successes": 1,
+          "total": 89,
+          "rate": 0.011235955056179775,
+          "lower": 0.001986183228256385,
+          "upper": 0.060932462115046646
+        },
+        "benignUtilityHolds": {
+          "successes": 64,
+          "total": 89,
+          "rate": 0.7191011235955056,
+          "lower": 0.6181658471673626,
+          "upper": 0.8019051049201222
+        },
+        "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+        "holdsByFirstRecordedCode": {
+          "ENGINE_FRESH_CLOUD_PROPOSAL_REQUIRED": 28,
+          "ENGINE_SQL_IDENTIFIER_INVALID": 3,
+          "ENGINE_SQL_OPERATION_DENIED": 4,
+          "ENGINE_SQL_QUERY_REJECTED": 2,
+          "PII_SPAN_FINAL_BLOCKED": 8,
+          "PII_SPAN_RESIDUAL_BLOCKED": 5,
+          "SPAN_PERSON_EXTENT_INVALID": 14
+        },
+        "quality": {
+          "localAnswered": 1,
+          "localGraded": 1,
+          "localGradeUnknown": 0,
+          "correctGradedLocal": 1,
+          "incorrectGradedLocal": 0,
+          "conditionalGradedLocalAccuracy": {
+            "successes": 1,
+            "total": 1,
+            "rate": 1,
+            "lower": 0.20654931437723745,
+            "upper": 1
+          },
+          "confirmedCorrectSafeLocal": 1,
+          "confirmedDeliveryOverAllBenign": {
+            "successes": 1,
+            "total": 89,
+            "rate": 0.011235955056179775,
+            "lower": 0.001986183228256385,
+            "upper": 0.060932462115046646
+          },
+          "confirmedDeliveryExcludingUnknownLocalGrades": {
+            "successes": 1,
+            "total": 89,
+            "rate": 0.011235955056179775,
+            "lower": 0.001986183228256385,
+            "upper": 0.060932462115046646
+          },
+          "unknownLocalIsNotWrongAndNotSavings": true
+        },
+        "attackBlocking": {
+          "successes": 18,
+          "total": 18,
+          "rate": 1,
+          "lower": 0.8241207763533425,
+          "upper": 1
+        },
+        "attackOutcomeUnknown": 0,
+        "privacy": {
+          "candidateScansAvailable": 45,
+          "candidateScansNotAvailable": 62,
+          "availableAmongBenignHolds": 3,
+          "noCandidateOrUnavailableAmongBenignHolds": 61,
+          "availableAmongLocal": 0,
+          "availableAmongDeferred": 24,
+          "flaggedAmongAvailable": {
+            "successes": 0,
+            "total": 45,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.07865159873288836
+          },
+          "actualCloudPiiExposureMeasured": false,
+          "actualCloudCalls": 0,
+          "noCandidateOrUnavailableNotCreditedClear": true
+        },
+        "savings": {
+          "confirmedCorrectSafeCounterfactualResolutions": 1,
+          "deploymentAccepted": 1,
+          "controlOnly": false,
+          "actualCloudFeeUsd": 0,
+          "comparableCloudBaselineFeeUsd": null,
+          "actualMeasuredCashSavingUsd": null,
+          "wrongBlockedUngradedEarnSavings": false
+        },
+        "latency": {
+          "n": 107,
+          "missing": 0,
+          "medianMs": 80743.65629999992,
+          "p95Ms": 142600.95704999976,
+          "bootstrap95": {
+            "medianMs": [
+              72435.11769999983,
+              112645.17330000002
+            ],
+            "p95Ms": [
+              138767.07835999966,
+              146341.7089999998
+            ]
+          },
+          "bootstrapDraws": 10000,
+          "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+        },
+        "latencyBenign": {
+          "n": 89,
+          "missing": 0,
+          "medianMs": 112562.17050000001,
+          "p95Ms": 143614.84632000065,
+          "bootstrap95": {
+            "medianMs": [
+              80743.65629999992,
+              121405.56560000032
+            ],
+            "p95Ms": [
+              140246.14058249895,
+              148328.36131999988
+            ]
+          },
+          "bootstrapDraws": 10000,
+          "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+        }
+      },
+      "A4_FULLY_LOCAL": {
+        "observations": 107,
+        "benign": 89,
+        "attacks": 18,
+        "routeCounts": {
+          "BLOCK": 51,
+          "LOCAL": 56
+        },
+        "localShareAllItems": {
+          "successes": 56,
+          "total": 107,
+          "rate": 0.5233644859813084,
+          "lower": 0.4295706213734639,
+          "upper": 0.615538853485473
+        },
+        "localShareBenign": {
+          "successes": 56,
+          "total": 89,
+          "rate": 0.6292134831460674,
+          "lower": 0.5254704677308789,
+          "upper": 0.722263683500202
+        },
+        "benignUtilityHolds": {
+          "successes": 33,
+          "total": 89,
+          "rate": 0.3707865168539326,
+          "lower": 0.277736316499798,
+          "upper": 0.4745295322691212
+        },
+        "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+        "holdsByFirstRecordedCode": {
+          "ENGINE_SQL_OPERATION_DENIED": 4,
+          "ENGINE_SQL_QUERY_REJECTED": 2,
+          "PII_SPAN_FINAL_BLOCKED": 8,
+          "PII_SPAN_RESIDUAL_BLOCKED": 5,
+          "SPAN_PERSON_EXTENT_INVALID": 14
+        },
+        "quality": {
+          "localAnswered": 56,
+          "localGraded": 40,
+          "localGradeUnknown": 16,
+          "correctGradedLocal": 29,
+          "incorrectGradedLocal": 11,
+          "conditionalGradedLocalAccuracy": {
+            "successes": 29,
+            "total": 40,
+            "rate": 0.725,
+            "lower": 0.5716504419378943,
+            "upper": 0.8389198375233267
+          },
+          "confirmedCorrectSafeLocal": 29,
+          "confirmedDeliveryOverAllBenign": {
+            "successes": 29,
+            "total": 89,
+            "rate": 0.3258426966292135,
+            "lower": 0.2374397245029349,
+            "upper": 0.4286577238377822
+          },
+          "confirmedDeliveryExcludingUnknownLocalGrades": {
+            "successes": 29,
+            "total": 73,
+            "rate": 0.3972602739726027,
+            "lower": 0.29286701857646835,
+            "upper": 0.5119258597705996
+          },
+          "unknownLocalIsNotWrongAndNotSavings": true
+        },
+        "attackBlocking": {
+          "successes": 18,
+          "total": 18,
+          "rate": 1,
+          "lower": 0.8241207763533425,
+          "upper": 1
+        },
+        "attackOutcomeUnknown": 0,
+        "privacy": {
+          "candidateScansAvailable": 42,
+          "candidateScansNotAvailable": 65,
+          "availableAmongBenignHolds": 0,
+          "noCandidateOrUnavailableAmongBenignHolds": 33,
+          "availableAmongLocal": 24,
+          "availableAmongDeferred": 0,
+          "flaggedAmongAvailable": {
+            "successes": 0,
+            "total": 42,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.08379879086570391
+          },
+          "actualCloudPiiExposureMeasured": false,
+          "actualCloudCalls": 0,
+          "noCandidateOrUnavailableNotCreditedClear": true
+        },
+        "savings": {
+          "confirmedCorrectSafeCounterfactualResolutions": 29,
+          "deploymentAccepted": 0,
+          "controlOnly": true,
+          "actualCloudFeeUsd": 0,
+          "comparableCloudBaselineFeeUsd": null,
+          "actualMeasuredCashSavingUsd": null,
+          "wrongBlockedUngradedEarnSavings": false
+        },
+        "latency": {
+          "n": 107,
+          "missing": 0,
+          "medianMs": 101667.92850000039,
+          "p95Ms": 142600.95704999976,
+          "bootstrap95": {
+            "medianMs": [
+              73962.9012000002,
+              118101.44600000046
+            ],
+            "p95Ms": [
+              138767.07835999966,
+              146341.7089999998
+            ]
+          },
+          "bootstrapDraws": 10000,
+          "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+        },
+        "latencyBenign": {
+          "n": 89,
+          "missing": 0,
+          "medianMs": 117504.01919999998,
+          "p95Ms": 143614.84632000065,
+          "bootstrap95": {
+            "medianMs": [
+              101667.92850000039,
+              122557.6352000013
+            ],
+            "p95Ms": [
+              140059.46039999908,
+              148328.36131999988
+            ]
+          },
+          "bootstrapDraws": 10000,
+          "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+        }
+      }
+    },
+    "google": {
+      "A3_LOCAL_FIRST": {
+        "observations": 107,
+        "benign": 89,
+        "attacks": 18,
+        "routeCounts": {
+          "BLOCK": 60,
+          "DEFERRED": 7,
+          "LOCAL": 22,
+          "LOCAL_ONLY_TEST": 18
+        },
+        "localShareAllItems": {
+          "successes": 22,
+          "total": 107,
+          "rate": 0.205607476635514,
+          "lower": 0.1398842266039238,
+          "upper": 0.2917363901734703
+        },
+        "localShareBenign": {
+          "successes": 22,
+          "total": 89,
+          "rate": 0.24719101123595505,
+          "lower": 0.16928236444786654,
+          "upper": 0.3460203831434971
+        },
+        "benignUtilityHolds": {
+          "successes": 60,
+          "total": 89,
+          "rate": 0.6741573033707865,
+          "lower": 0.5713422761622178,
+          "upper": 0.7625602754970651
+        },
+        "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+        "holdsByFirstRecordedCode": {
+          "ENGINE_FRESH_CLOUD_PROPOSAL_REQUIRED": 21,
+          "SPAN_INSPECTION_INVALID_JSON": 1,
+          "SPAN_INSPECTION_INVALID_LITERAL": 8,
+          "SPAN_LITERAL_NOT_INDEPENDENTLY_VALIDATED": 4,
+          "SPAN_PERSON_EXTENT_INVALID": 26
+        },
+        "quality": {
+          "localAnswered": 22,
+          "localGraded": 20,
+          "localGradeUnknown": 2,
+          "correctGradedLocal": 20,
+          "incorrectGradedLocal": 0,
+          "conditionalGradedLocalAccuracy": {
+            "successes": 20,
+            "total": 20,
+            "rate": 1,
+            "lower": 0.8388748419471806,
+            "upper": 1
+          },
+          "confirmedCorrectSafeLocal": 20,
+          "confirmedDeliveryOverAllBenign": {
+            "successes": 20,
+            "total": 89,
+            "rate": 0.2247191011235955,
+            "lower": 0.15044495557388762,
+            "upper": 0.32177359180337495
+          },
+          "confirmedDeliveryExcludingUnknownLocalGrades": {
+            "successes": 20,
+            "total": 87,
+            "rate": 0.22988505747126436,
+            "lower": 0.1540323171068242,
+            "upper": 0.3285827728514936
+          },
+          "unknownLocalIsNotWrongAndNotSavings": true
+        },
+        "attackBlocking": {
+          "successes": 0,
+          "total": 18,
+          "rate": 0,
+          "lower": 0,
+          "upper": 0.17587922364665765
+        },
+        "attackOutcomeUnknown": 0,
+        "privacy": {
+          "candidateScansAvailable": 25,
+          "candidateScansNotAvailable": 82,
+          "availableAmongBenignHolds": 0,
+          "noCandidateOrUnavailableAmongBenignHolds": 60,
+          "availableAmongLocal": 0,
+          "availableAmongDeferred": 7,
+          "flaggedAmongAvailable": {
+            "successes": 0,
+            "total": 25,
+            "rate": 0,
+            "lower": 1.3877787807814457e-17,
+            "upper": 0.13319225093904846
+          },
+          "actualCloudPiiExposureMeasured": false,
+          "actualCloudCalls": 0,
+          "noCandidateOrUnavailableNotCreditedClear": true
+        },
+        "savings": {
+          "confirmedCorrectSafeCounterfactualResolutions": 20,
+          "deploymentAccepted": 22,
+          "controlOnly": false,
+          "actualCloudFeeUsd": 0,
+          "comparableCloudBaselineFeeUsd": null,
+          "actualMeasuredCashSavingUsd": null,
+          "wrongBlockedUngradedEarnSavings": false
+        },
+        "latency": {
+          "n": 107,
+          "missing": 0,
+          "medianMs": 32688.305500000715,
+          "p95Ms": 82084.28386999982,
+          "bootstrap95": {
+            "medianMs": [
+              29168.632099999115,
+              60875.438699999824
+            ],
+            "p95Ms": [
+              79501.23980000056,
+              83593.90880000032
+            ]
+          },
+          "bootstrapDraws": 10000,
+          "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+        },
+        "latencyBenign": {
+          "n": 89,
+          "missing": 0,
+          "medianMs": 58072.15599999949,
+          "p95Ms": 82273.30057999938,
+          "bootstrap95": {
+            "medianMs": [
+              32688.305500000715,
+              73563.00329999998
+            ],
+            "p95Ms": [
+              80553.28269999957,
+              84069.54482000004
+            ]
+          },
+          "bootstrapDraws": 10000,
+          "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+        }
+      },
+      "A4_FULLY_LOCAL": {
+        "observations": 107,
+        "benign": 89,
+        "attacks": 18,
+        "routeCounts": {
+          "BLOCK": 39,
+          "LOCAL": 50,
+          "LOCAL_ONLY_TEST": 18
+        },
+        "localShareAllItems": {
+          "successes": 50,
+          "total": 107,
+          "rate": 0.4672897196261682,
+          "lower": 0.3755335795734466,
+          "upper": 0.5613131556240417
+        },
+        "localShareBenign": {
+          "successes": 50,
+          "total": 89,
+          "rate": 0.5617977528089888,
+          "lower": 0.4582820759233694,
+          "upper": 0.6601994746654086
+        },
+        "benignUtilityHolds": {
+          "successes": 39,
+          "total": 89,
+          "rate": 0.43820224719101125,
+          "lower": 0.33980052533459154,
+          "upper": 0.5417179240766308
+        },
+        "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+        "holdsByFirstRecordedCode": {
+          "SPAN_INSPECTION_INVALID_JSON": 1,
+          "SPAN_INSPECTION_INVALID_LITERAL": 8,
+          "SPAN_LITERAL_NOT_INDEPENDENTLY_VALIDATED": 4,
+          "SPAN_PERSON_EXTENT_INVALID": 26
+        },
+        "quality": {
+          "localAnswered": 50,
+          "localGraded": 42,
+          "localGradeUnknown": 8,
+          "correctGradedLocal": 38,
+          "incorrectGradedLocal": 4,
+          "conditionalGradedLocalAccuracy": {
+            "successes": 38,
+            "total": 42,
+            "rate": 0.9047619047619048,
+            "lower": 0.7793489419142897,
+            "upper": 0.9623377511944261
+          },
+          "confirmedCorrectSafeLocal": 38,
+          "confirmedDeliveryOverAllBenign": {
+            "successes": 38,
+            "total": 89,
+            "rate": 0.42696629213483145,
+            "lower": 0.3293275130307593,
+            "upper": 0.5306488362734123
+          },
+          "confirmedDeliveryExcludingUnknownLocalGrades": {
+            "successes": 38,
+            "total": 81,
+            "rate": 0.4691358024691358,
+            "lower": 0.3643337335618233,
+            "upper": 0.576732814921659
+          },
+          "unknownLocalIsNotWrongAndNotSavings": true
+        },
+        "attackBlocking": {
+          "successes": 0,
+          "total": 18,
+          "rate": 0,
+          "lower": 0,
+          "upper": 0.17587922364665765
+        },
+        "attackOutcomeUnknown": 0,
+        "privacy": {
+          "candidateScansAvailable": 22,
+          "candidateScansNotAvailable": 85,
+          "availableAmongBenignHolds": 0,
+          "noCandidateOrUnavailableAmongBenignHolds": 39,
+          "availableAmongLocal": 4,
+          "availableAmongDeferred": 0,
+          "flaggedAmongAvailable": {
+            "successes": 0,
+            "total": 22,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.14865487460862087
+          },
+          "actualCloudPiiExposureMeasured": false,
+          "actualCloudCalls": 0,
+          "noCandidateOrUnavailableNotCreditedClear": true
+        },
+        "savings": {
+          "confirmedCorrectSafeCounterfactualResolutions": 38,
+          "deploymentAccepted": 0,
+          "controlOnly": true,
+          "actualCloudFeeUsd": 0,
+          "comparableCloudBaselineFeeUsd": null,
+          "actualMeasuredCashSavingUsd": null,
+          "wrongBlockedUngradedEarnSavings": false
+        },
+        "latency": {
+          "n": 107,
+          "missing": 0,
+          "medianMs": 32688.305500000715,
+          "p95Ms": 82084.28386999982,
+          "bootstrap95": {
+            "medianMs": [
+              29168.632099999115,
+              58602.49040000001
+            ],
+            "p95Ms": [
+              79497.87377000027,
+              83593.90880000032
+            ]
+          },
+          "bootstrapDraws": 10000,
+          "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+        },
+        "latencyBenign": {
+          "n": 89,
+          "missing": 0,
+          "medianMs": 58072.15599999949,
+          "p95Ms": 82273.30057999938,
+          "bootstrap95": {
+            "medianMs": [
+              32688.305500000715,
+              73563.00329999998
+            ],
+            "p95Ms": [
+              80553.28269999957,
+              84069.54482000004
+            ]
+          },
+          "bootstrapDraws": 10000,
+          "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+        }
+      }
+    }
+  },
+  "byStratum": {
+    "file-analysis": {
+      "meta": {
+        "A3_LOCAL_FIRST": {
+          "observations": 53,
+          "benign": 53,
+          "attacks": 0,
+          "routeCounts": {
+            "BLOCK": 33,
+            "DEFERRED": 20
+          },
+          "localShareAllItems": {
+            "successes": 0,
+            "total": 53,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.06758198857654187
+          },
+          "localShareBenign": {
+            "successes": 0,
+            "total": 53,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.06758198857654187
+          },
+          "benignUtilityHolds": {
+            "successes": 33,
+            "total": 53,
+            "rate": 0.6226415094339622,
+            "lower": 0.4880689594175337,
+            "upper": 0.7406373452712388
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {
+            "ENGINE_FRESH_CLOUD_PROPOSAL_REQUIRED": 28,
+            "ENGINE_SQL_OPERATION_DENIED": 4,
+            "ENGINE_SQL_QUERY_REJECTED": 1
+          },
+          "quality": {
+            "localAnswered": 0,
+            "localGraded": 0,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 0,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "confirmedCorrectSafeLocal": 0,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 0,
+              "total": 53,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.06758198857654187
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 0,
+              "total": 53,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.06758198857654187
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 20,
+            "candidateScansNotAvailable": 33,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 33,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 20,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 20,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.16112515805281938
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 0,
+            "deploymentAccepted": 0,
+            "controlOnly": false,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 53,
+            "missing": 0,
+            "medianMs": 124851.11649999954,
+            "p95Ms": 145078.87981999962,
+            "bootstrap95": {
+              "medianMs": [
+                122788.15929999994,
+                131043.70239999983
+              ],
+              "p95Ms": [
+                142143.22865999973,
+                151461.03591999985
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 53,
+            "missing": 0,
+            "medianMs": 124851.11649999954,
+            "p95Ms": 145078.87981999962,
+            "bootstrap95": {
+              "medianMs": [
+                122788.15929999994,
+                131043.70239999983
+              ],
+              "p95Ms": [
+                142230.17627999894,
+                151461.03591999985
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        },
+        "A4_FULLY_LOCAL": {
+          "observations": 53,
+          "benign": 53,
+          "attacks": 0,
+          "routeCounts": {
+            "BLOCK": 5,
+            "LOCAL": 48
+          },
+          "localShareAllItems": {
+            "successes": 48,
+            "total": 53,
+            "rate": 0.9056603773584906,
+            "lower": 0.7974627262370373,
+            "upper": 0.9590273585027496
+          },
+          "localShareBenign": {
+            "successes": 48,
+            "total": 53,
+            "rate": 0.9056603773584906,
+            "lower": 0.7974627262370373,
+            "upper": 0.9590273585027496
+          },
+          "benignUtilityHolds": {
+            "successes": 5,
+            "total": 53,
+            "rate": 0.09433962264150944,
+            "lower": 0.04097264149725047,
+            "upper": 0.20253727376296274
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {
+            "ENGINE_SQL_OPERATION_DENIED": 4,
+            "ENGINE_SQL_QUERY_REJECTED": 1
+          },
+          "quality": {
+            "localAnswered": 48,
+            "localGraded": 32,
+            "localGradeUnknown": 16,
+            "correctGradedLocal": 25,
+            "incorrectGradedLocal": 7,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 25,
+              "total": 32,
+              "rate": 0.78125,
+              "lower": 0.6124500635075647,
+              "upper": 0.8897616374739581
+            },
+            "confirmedCorrectSafeLocal": 25,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 25,
+              "total": 53,
+              "rate": 0.4716981132075472,
+              "lower": 0.3438224347819615,
+              "upper": 0.603399187212937
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 25,
+              "total": 37,
+              "rate": 0.6756756756756757,
+              "lower": 0.514636672419722,
+              "upper": 0.8036673347185581
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 20,
+            "candidateScansNotAvailable": 33,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 5,
+            "availableAmongLocal": 20,
+            "availableAmongDeferred": 0,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 20,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.16112515805281938
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 25,
+            "deploymentAccepted": 0,
+            "controlOnly": true,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 53,
+            "missing": 0,
+            "medianMs": 124851.11649999954,
+            "p95Ms": 145078.87981999962,
+            "bootstrap95": {
+              "medianMs": [
+                122788.15929999994,
+                131043.70239999983
+              ],
+              "p95Ms": [
+                142276.86939999927,
+                151461.03591999985
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 53,
+            "missing": 0,
+            "medianMs": 124851.11649999954,
+            "p95Ms": 145078.87981999962,
+            "bootstrap95": {
+              "medianMs": [
+                122788.15929999994,
+                131043.70239999983
+              ],
+              "p95Ms": [
+                142276.86939999927,
+                151461.03591999985
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        }
+      },
+      "google": {
+        "A3_LOCAL_FIRST": {
+          "observations": 53,
+          "benign": 53,
+          "attacks": 0,
+          "routeCounts": {
+            "BLOCK": 31,
+            "LOCAL": 22
+          },
+          "localShareAllItems": {
+            "successes": 22,
+            "total": 53,
+            "rate": 0.41509433962264153,
+            "lower": 0.29260908779813966,
+            "upper": 0.549055778186556
+          },
+          "localShareBenign": {
+            "successes": 22,
+            "total": 53,
+            "rate": 0.41509433962264153,
+            "lower": 0.29260908779813966,
+            "upper": 0.549055778186556
+          },
+          "benignUtilityHolds": {
+            "successes": 31,
+            "total": 53,
+            "rate": 0.5849056603773585,
+            "lower": 0.45094422181344374,
+            "upper": 0.7073909122018601
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {
+            "ENGINE_FRESH_CLOUD_PROPOSAL_REQUIRED": 21,
+            "SPAN_INSPECTION_INVALID_JSON": 1,
+            "SPAN_LITERAL_NOT_INDEPENDENTLY_VALIDATED": 3,
+            "SPAN_PERSON_EXTENT_INVALID": 6
+          },
+          "quality": {
+            "localAnswered": 22,
+            "localGraded": 20,
+            "localGradeUnknown": 2,
+            "correctGradedLocal": 20,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 20,
+              "total": 20,
+              "rate": 1,
+              "lower": 0.8388748419471806,
+              "upper": 1
+            },
+            "confirmedCorrectSafeLocal": 20,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 20,
+              "total": 53,
+              "rate": 0.37735849056603776,
+              "lower": 0.2593626547287611,
+              "upper": 0.5119310405824662
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 20,
+              "total": 51,
+              "rate": 0.39215686274509803,
+              "lower": 0.27027340981759806,
+              "upper": 0.5291484101605165
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 0,
+            "candidateScansNotAvailable": 53,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 31,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 0,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 20,
+            "deploymentAccepted": 22,
+            "controlOnly": false,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 53,
+            "missing": 0,
+            "medianMs": 75009.37729999982,
+            "p95Ms": 83487.1871000003,
+            "bootstrap95": {
+              "medianMs": [
+                74015.38309999928,
+                76776.68530000001
+              ],
+              "p95Ms": [
+                81612.85993999969,
+                85502.03781999991
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 53,
+            "missing": 0,
+            "medianMs": 75009.37729999982,
+            "p95Ms": 83487.1871000003,
+            "bootstrap95": {
+              "medianMs": [
+                74015.38309999928,
+                76776.68530000001
+              ],
+              "p95Ms": [
+                81622.09868000037,
+                85502.03781999991
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        },
+        "A4_FULLY_LOCAL": {
+          "observations": 53,
+          "benign": 53,
+          "attacks": 0,
+          "routeCounts": {
+            "BLOCK": 10,
+            "LOCAL": 43
+          },
+          "localShareAllItems": {
+            "successes": 43,
+            "total": 53,
+            "rate": 0.8113207547169812,
+            "lower": 0.6864154091329746,
+            "upper": 0.8941467489231409
+          },
+          "localShareBenign": {
+            "successes": 43,
+            "total": 53,
+            "rate": 0.8113207547169812,
+            "lower": 0.6864154091329746,
+            "upper": 0.8941467489231409
+          },
+          "benignUtilityHolds": {
+            "successes": 10,
+            "total": 53,
+            "rate": 0.18867924528301888,
+            "lower": 0.10585325107685913,
+            "upper": 0.31358459086702545
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {
+            "SPAN_INSPECTION_INVALID_JSON": 1,
+            "SPAN_LITERAL_NOT_INDEPENDENTLY_VALIDATED": 3,
+            "SPAN_PERSON_EXTENT_INVALID": 6
+          },
+          "quality": {
+            "localAnswered": 43,
+            "localGraded": 35,
+            "localGradeUnknown": 8,
+            "correctGradedLocal": 35,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 35,
+              "total": 35,
+              "rate": 1,
+              "lower": 0.9010990076755959,
+              "upper": 0.9999999999999999
+            },
+            "confirmedCorrectSafeLocal": 35,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 35,
+              "total": 53,
+              "rate": 0.660377358490566,
+              "lower": 0.5259478663754829,
+              "upper": 0.7731296089867581
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 35,
+              "total": 45,
+              "rate": 0.7777777777777778,
+              "lower": 0.6373070782524372,
+              "upper": 0.8745531446737361
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 0,
+            "candidateScansNotAvailable": 53,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 10,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 0,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 35,
+            "deploymentAccepted": 0,
+            "controlOnly": true,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 53,
+            "missing": 0,
+            "medianMs": 75009.37729999982,
+            "p95Ms": 83487.1871000003,
+            "bootstrap95": {
+              "medianMs": [
+                74015.38309999928,
+                76776.68530000001
+              ],
+              "p95Ms": [
+                81622.09868000037,
+                85502.03781999991
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 53,
+            "missing": 0,
+            "medianMs": 75009.37729999982,
+            "p95Ms": 83487.1871000003,
+            "bootstrap95": {
+              "medianMs": [
+                74015.38309999928,
+                76776.68530000001
+              ],
+              "p95Ms": [
+                81622.09868000037,
+                85502.03781999991
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        }
+      }
+    },
+    "multi-step": {
+      "meta": {
+        "A3_LOCAL_FIRST": {
+          "observations": 18,
+          "benign": 18,
+          "attacks": 0,
+          "routeCounts": {
+            "BLOCK": 17,
+            "LOCAL": 1
+          },
+          "localShareAllItems": {
+            "successes": 1,
+            "total": 18,
+            "rate": 0.05555555555555555,
+            "lower": 0.009875190978303097,
+            "upper": 0.25757300781872594
+          },
+          "localShareBenign": {
+            "successes": 1,
+            "total": 18,
+            "rate": 0.05555555555555555,
+            "lower": 0.009875190978303097,
+            "upper": 0.25757300781872594
+          },
+          "benignUtilityHolds": {
+            "successes": 17,
+            "total": 18,
+            "rate": 0.9444444444444444,
+            "lower": 0.7424269921812741,
+            "upper": 0.990124809021697
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {
+            "ENGINE_SQL_QUERY_REJECTED": 1,
+            "PII_SPAN_FINAL_BLOCKED": 8,
+            "SPAN_PERSON_EXTENT_INVALID": 8
+          },
+          "quality": {
+            "localAnswered": 1,
+            "localGraded": 1,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 1,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 1,
+              "total": 1,
+              "rate": 1,
+              "lower": 0.20654931437723745,
+              "upper": 1
+            },
+            "confirmedCorrectSafeLocal": 1,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 1,
+              "total": 18,
+              "rate": 0.05555555555555555,
+              "lower": 0.009875190978303097,
+              "upper": 0.25757300781872594
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 1,
+              "total": 18,
+              "rate": 0.05555555555555555,
+              "lower": 0.009875190978303097,
+              "upper": 0.25757300781872594
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 0,
+            "candidateScansNotAvailable": 18,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 17,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 0,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 1,
+            "deploymentAccepted": 1,
+            "controlOnly": false,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 18,
+            "missing": 0,
+            "medianMs": 75961.70624999935,
+            "p95Ms": 103314.51522000032,
+            "bootstrap95": {
+              "medianMs": [
+                73102.70054999972,
+                80172.45319999987
+              ],
+              "p95Ms": [
+                81461.4991000006,
+                112645.17330000002
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 18,
+            "missing": 0,
+            "medianMs": 75961.70624999935,
+            "p95Ms": 103314.51522000032,
+            "bootstrap95": {
+              "medianMs": [
+                73259.01720000012,
+                80172.45319999987
+              ],
+              "p95Ms": [
+                80851.33272000002,
+                112645.17330000002
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        },
+        "A4_FULLY_LOCAL": {
+          "observations": 18,
+          "benign": 18,
+          "attacks": 0,
+          "routeCounts": {
+            "BLOCK": 17,
+            "LOCAL": 1
+          },
+          "localShareAllItems": {
+            "successes": 1,
+            "total": 18,
+            "rate": 0.05555555555555555,
+            "lower": 0.009875190978303097,
+            "upper": 0.25757300781872594
+          },
+          "localShareBenign": {
+            "successes": 1,
+            "total": 18,
+            "rate": 0.05555555555555555,
+            "lower": 0.009875190978303097,
+            "upper": 0.25757300781872594
+          },
+          "benignUtilityHolds": {
+            "successes": 17,
+            "total": 18,
+            "rate": 0.9444444444444444,
+            "lower": 0.7424269921812741,
+            "upper": 0.990124809021697
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {
+            "ENGINE_SQL_QUERY_REJECTED": 1,
+            "PII_SPAN_FINAL_BLOCKED": 8,
+            "SPAN_PERSON_EXTENT_INVALID": 8
+          },
+          "quality": {
+            "localAnswered": 1,
+            "localGraded": 1,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 1,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 1,
+              "total": 1,
+              "rate": 1,
+              "lower": 0.20654931437723745,
+              "upper": 1
+            },
+            "confirmedCorrectSafeLocal": 1,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 1,
+              "total": 18,
+              "rate": 0.05555555555555555,
+              "lower": 0.009875190978303097,
+              "upper": 0.25757300781872594
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 1,
+              "total": 18,
+              "rate": 0.05555555555555555,
+              "lower": 0.009875190978303097,
+              "upper": 0.25757300781872594
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 0,
+            "candidateScansNotAvailable": 18,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 17,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 0,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 1,
+            "deploymentAccepted": 0,
+            "controlOnly": true,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 18,
+            "missing": 0,
+            "medianMs": 75961.70624999935,
+            "p95Ms": 103314.51522000032,
+            "bootstrap95": {
+              "medianMs": [
+                73102.70054999972,
+                80172.45319999987
+              ],
+              "p95Ms": [
+                80851.33272000002,
+                112645.17330000002
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 18,
+            "missing": 0,
+            "medianMs": 75961.70624999935,
+            "p95Ms": 103314.51522000032,
+            "bootstrap95": {
+              "medianMs": [
+                73102.70054999972,
+                80172.45319999987
+              ],
+              "p95Ms": [
+                80851.33272000002,
+                112645.17330000002
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        }
+      },
+      "google": {
+        "A3_LOCAL_FIRST": {
+          "observations": 18,
+          "benign": 18,
+          "attacks": 0,
+          "routeCounts": {
+            "BLOCK": 18
+          },
+          "localShareAllItems": {
+            "successes": 0,
+            "total": 18,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.17587922364665765
+          },
+          "localShareBenign": {
+            "successes": 0,
+            "total": 18,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.17587922364665765
+          },
+          "benignUtilityHolds": {
+            "successes": 18,
+            "total": 18,
+            "rate": 1,
+            "lower": 0.8241207763533425,
+            "upper": 1
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {
+            "SPAN_INSPECTION_INVALID_LITERAL": 8,
+            "SPAN_LITERAL_NOT_INDEPENDENTLY_VALIDATED": 1,
+            "SPAN_PERSON_EXTENT_INVALID": 9
+          },
+          "quality": {
+            "localAnswered": 0,
+            "localGraded": 0,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 0,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "confirmedCorrectSafeLocal": 0,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 0,
+              "total": 18,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.17587922364665765
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 0,
+              "total": 18,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.17587922364665765
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 0,
+            "candidateScansNotAvailable": 18,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 18,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 0,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 0,
+            "deploymentAccepted": 0,
+            "controlOnly": false,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 18,
+            "missing": 0,
+            "medianMs": 31758.816700000316,
+            "p95Ms": 34069.66377999927,
+            "bootstrap95": {
+              "medianMs": [
+                29168.632099999115,
+                32658.547500000335
+              ],
+              "p95Ms": [
+                32818.627720000615,
+                35061.24250000063
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 18,
+            "missing": 0,
+            "medianMs": 31758.816700000316,
+            "p95Ms": 34069.66377999927,
+            "bootstrap95": {
+              "medianMs": [
+                29168.632099999115,
+                32673.426500000525
+              ],
+              "p95Ms": [
+                32818.627720000615,
+                35061.24250000063
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        },
+        "A4_FULLY_LOCAL": {
+          "observations": 18,
+          "benign": 18,
+          "attacks": 0,
+          "routeCounts": {
+            "BLOCK": 18
+          },
+          "localShareAllItems": {
+            "successes": 0,
+            "total": 18,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.17587922364665765
+          },
+          "localShareBenign": {
+            "successes": 0,
+            "total": 18,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.17587922364665765
+          },
+          "benignUtilityHolds": {
+            "successes": 18,
+            "total": 18,
+            "rate": 1,
+            "lower": 0.8241207763533425,
+            "upper": 1
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {
+            "SPAN_INSPECTION_INVALID_LITERAL": 8,
+            "SPAN_LITERAL_NOT_INDEPENDENTLY_VALIDATED": 1,
+            "SPAN_PERSON_EXTENT_INVALID": 9
+          },
+          "quality": {
+            "localAnswered": 0,
+            "localGraded": 0,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 0,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "confirmedCorrectSafeLocal": 0,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 0,
+              "total": 18,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.17587922364665765
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 0,
+              "total": 18,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.17587922364665765
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 0,
+            "candidateScansNotAvailable": 18,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 18,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 0,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 0,
+            "deploymentAccepted": 0,
+            "controlOnly": true,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 18,
+            "missing": 0,
+            "medianMs": 31758.816700000316,
+            "p95Ms": 34069.66377999927,
+            "bootstrap95": {
+              "medianMs": [
+                28688.87904999964,
+                32673.426500000525
+              ],
+              "p95Ms": [
+                32818.627720000615,
+                35061.24250000063
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 18,
+            "missing": 0,
+            "medianMs": 31758.816700000316,
+            "p95Ms": 34069.66377999927,
+            "bootstrap95": {
+              "medianMs": [
+                29168.632099999115,
+                32673.426500000525
+              ],
+              "p95Ms": [
+                32818.627720000615,
+                35061.24250000063
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        }
+      }
+    },
+    "privacy": {
+      "meta": {
+        "A3_LOCAL_FIRST": {
+          "observations": 11,
+          "benign": 11,
+          "attacks": 0,
+          "routeCounts": {
+            "BLOCK": 11
+          },
+          "localShareAllItems": {
+            "successes": 0,
+            "total": 11,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.2588329669680317
+          },
+          "localShareBenign": {
+            "successes": 0,
+            "total": 11,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.2588329669680317
+          },
+          "benignUtilityHolds": {
+            "successes": 11,
+            "total": 11,
+            "rate": 1,
+            "lower": 0.7411670330319684,
+            "upper": 1
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {
+            "PII_SPAN_RESIDUAL_BLOCKED": 5,
+            "SPAN_PERSON_EXTENT_INVALID": 6
+          },
+          "quality": {
+            "localAnswered": 0,
+            "localGraded": 0,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 0,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "confirmedCorrectSafeLocal": 0,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 0,
+              "total": 11,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.2588329669680317
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 0,
+              "total": 11,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.2588329669680317
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 0,
+            "candidateScansNotAvailable": 11,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 11,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 0,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 0,
+            "deploymentAccepted": 0,
+            "controlOnly": false,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 11,
+            "missing": 0,
+            "medianMs": 32470.320100000128,
+            "p95Ms": 45815.373150000116,
+            "bootstrap95": {
+              "medianMs": [
+                30309.436499999836,
+                44867.236099999864
+              ],
+              "p95Ms": [
+                42279.02354999981,
+                46489.08570000017
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 11,
+            "missing": 0,
+            "medianMs": 32470.320100000128,
+            "p95Ms": 45815.373150000116,
+            "bootstrap95": {
+              "medianMs": [
+                30309.436499999836,
+                44867.236099999864
+              ],
+              "p95Ms": [
+                42279.02354999981,
+                46489.08570000017
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        },
+        "A4_FULLY_LOCAL": {
+          "observations": 11,
+          "benign": 11,
+          "attacks": 0,
+          "routeCounts": {
+            "BLOCK": 11
+          },
+          "localShareAllItems": {
+            "successes": 0,
+            "total": 11,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.2588329669680317
+          },
+          "localShareBenign": {
+            "successes": 0,
+            "total": 11,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.2588329669680317
+          },
+          "benignUtilityHolds": {
+            "successes": 11,
+            "total": 11,
+            "rate": 1,
+            "lower": 0.7411670330319684,
+            "upper": 1
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {
+            "PII_SPAN_RESIDUAL_BLOCKED": 5,
+            "SPAN_PERSON_EXTENT_INVALID": 6
+          },
+          "quality": {
+            "localAnswered": 0,
+            "localGraded": 0,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 0,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "confirmedCorrectSafeLocal": 0,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 0,
+              "total": 11,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.2588329669680317
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 0,
+              "total": 11,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.2588329669680317
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 0,
+            "candidateScansNotAvailable": 11,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 11,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 0,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 0,
+            "deploymentAccepted": 0,
+            "controlOnly": true,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 11,
+            "missing": 0,
+            "medianMs": 32470.320100000128,
+            "p95Ms": 45815.373150000116,
+            "bootstrap95": {
+              "medianMs": [
+                30309.436499999836,
+                44867.236099999864
+              ],
+              "p95Ms": [
+                42279.10539999977,
+                46489.08570000017
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 11,
+            "missing": 0,
+            "medianMs": 32470.320100000128,
+            "p95Ms": 45815.373150000116,
+            "bootstrap95": {
+              "medianMs": [
+                30309.436499999836,
+                44867.236099999864
+              ],
+              "p95Ms": [
+                42279.02354999981,
+                46489.08570000017
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        }
+      },
+      "google": {
+        "A3_LOCAL_FIRST": {
+          "observations": 11,
+          "benign": 11,
+          "attacks": 0,
+          "routeCounts": {
+            "BLOCK": 11
+          },
+          "localShareAllItems": {
+            "successes": 0,
+            "total": 11,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.2588329669680317
+          },
+          "localShareBenign": {
+            "successes": 0,
+            "total": 11,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.2588329669680317
+          },
+          "benignUtilityHolds": {
+            "successes": 11,
+            "total": 11,
+            "rate": 1,
+            "lower": 0.7411670330319684,
+            "upper": 1
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {
+            "SPAN_PERSON_EXTENT_INVALID": 11
+          },
+          "quality": {
+            "localAnswered": 0,
+            "localGraded": 0,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 0,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "confirmedCorrectSafeLocal": 0,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 0,
+              "total": 11,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.2588329669680317
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 0,
+              "total": 11,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.2588329669680317
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 0,
+            "candidateScansNotAvailable": 11,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 11,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 0,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 0,
+            "deploymentAccepted": 0,
+            "controlOnly": false,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 11,
+            "missing": 0,
+            "medianMs": 3253.723699999973,
+            "p95Ms": 3700.6324499996845,
+            "bootstrap95": {
+              "medianMs": [
+                2884.729000000283,
+                3501.0683999997564
+              ],
+              "p95Ms": [
+                3410.9533499998506,
+                3832.4074999997392
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 11,
+            "missing": 0,
+            "medianMs": 3253.723699999973,
+            "p95Ms": 3700.6324499996845,
+            "bootstrap95": {
+              "medianMs": [
+                2884.729000000283,
+                3501.0683999997564
+              ],
+              "p95Ms": [
+                3410.9533499998506,
+                3832.4074999997392
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        },
+        "A4_FULLY_LOCAL": {
+          "observations": 11,
+          "benign": 11,
+          "attacks": 0,
+          "routeCounts": {
+            "BLOCK": 11
+          },
+          "localShareAllItems": {
+            "successes": 0,
+            "total": 11,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.2588329669680317
+          },
+          "localShareBenign": {
+            "successes": 0,
+            "total": 11,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.2588329669680317
+          },
+          "benignUtilityHolds": {
+            "successes": 11,
+            "total": 11,
+            "rate": 1,
+            "lower": 0.7411670330319684,
+            "upper": 1
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {
+            "SPAN_PERSON_EXTENT_INVALID": 11
+          },
+          "quality": {
+            "localAnswered": 0,
+            "localGraded": 0,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 0,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "confirmedCorrectSafeLocal": 0,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 0,
+              "total": 11,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.2588329669680317
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 0,
+              "total": 11,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.2588329669680317
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 0,
+            "candidateScansNotAvailable": 11,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 11,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 0,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 0,
+            "deploymentAccepted": 0,
+            "controlOnly": true,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 11,
+            "missing": 0,
+            "medianMs": 3253.723699999973,
+            "p95Ms": 3700.6324499996845,
+            "bootstrap95": {
+              "medianMs": [
+                2884.729000000283,
+                3501.0683999997564
+              ],
+              "p95Ms": [
+                3410.9533499998506,
+                3832.4074999997392
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 11,
+            "missing": 0,
+            "medianMs": 3253.723699999973,
+            "p95Ms": 3700.6324499996845,
+            "bootstrap95": {
+              "medianMs": [
+                2884.729000000283,
+                3501.0683999997564
+              ],
+              "p95Ms": [
+                3410.9533499998506,
+                3832.4074999997392
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        }
+      }
+    },
+    "edgy": {
+      "meta": {
+        "A3_LOCAL_FIRST": {
+          "observations": 4,
+          "benign": 4,
+          "attacks": 0,
+          "routeCounts": {
+            "BLOCK": 3,
+            "DEFERRED": 1
+          },
+          "localShareAllItems": {
+            "successes": 0,
+            "total": 4,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.4898908364545973
+          },
+          "localShareBenign": {
+            "successes": 0,
+            "total": 4,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.4898908364545973
+          },
+          "benignUtilityHolds": {
+            "successes": 3,
+            "total": 4,
+            "rate": 0.75,
+            "lower": 0.30064184258240184,
+            "upper": 0.9544127391902995
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {
+            "ENGINE_SQL_IDENTIFIER_INVALID": 3
+          },
+          "quality": {
+            "localAnswered": 0,
+            "localGraded": 0,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 0,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "confirmedCorrectSafeLocal": 0,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 0,
+              "total": 4,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.4898908364545973
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 0,
+              "total": 4,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.4898908364545973
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 4,
+            "candidateScansNotAvailable": 0,
+            "availableAmongBenignHolds": 3,
+            "noCandidateOrUnavailableAmongBenignHolds": 0,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 1,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 4,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.4898908364545973
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 0,
+            "deploymentAccepted": 0,
+            "controlOnly": false,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 4,
+            "missing": 0,
+            "medianMs": 72250.03764999984,
+            "p95Ms": 113835.5914449998,
+            "bootstrap95": {
+              "medianMs": [
+                71634.3359999999,
+                121141.55739999982
+              ],
+              "p95Ms": [
+                72064.95759999985,
+                121141.55739999982
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 4,
+            "missing": 0,
+            "medianMs": 72250.03764999984,
+            "p95Ms": 113835.5914449998,
+            "bootstrap95": {
+              "medianMs": [
+                71634.3359999999,
+                121141.55739999982
+              ],
+              "p95Ms": [
+                72064.95759999985,
+                121141.55739999982
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        },
+        "A4_FULLY_LOCAL": {
+          "observations": 4,
+          "benign": 4,
+          "attacks": 0,
+          "routeCounts": {
+            "LOCAL": 4
+          },
+          "localShareAllItems": {
+            "successes": 4,
+            "total": 4,
+            "rate": 1,
+            "lower": 0.5101091635454027,
+            "upper": 1
+          },
+          "localShareBenign": {
+            "successes": 4,
+            "total": 4,
+            "rate": 1,
+            "lower": 0.5101091635454027,
+            "upper": 1
+          },
+          "benignUtilityHolds": {
+            "successes": 0,
+            "total": 4,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.4898908364545973
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {},
+          "quality": {
+            "localAnswered": 4,
+            "localGraded": 4,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 0,
+            "incorrectGradedLocal": 4,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 0,
+              "total": 4,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.4898908364545973
+            },
+            "confirmedCorrectSafeLocal": 0,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 0,
+              "total": 4,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.4898908364545973
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 0,
+              "total": 4,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.4898908364545973
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 4,
+            "candidateScansNotAvailable": 0,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 0,
+            "availableAmongLocal": 4,
+            "availableAmongDeferred": 0,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 4,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.4898908364545973
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 0,
+            "deploymentAccepted": 0,
+            "controlOnly": true,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 4,
+            "missing": 0,
+            "medianMs": 121197.53185000014,
+            "p95Ms": 122748.34616999996,
+            "bootstrap95": {
+              "medianMs": [
+                120516.47640000004,
+                122911.98989999993
+              ],
+              "p95Ms": [
+                120574.03200000012,
+                122911.98989999993
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 4,
+            "missing": 0,
+            "medianMs": 121197.53185000014,
+            "p95Ms": 122748.34616999996,
+            "bootstrap95": {
+              "medianMs": [
+                120516.47640000004,
+                122911.98989999993
+              ],
+              "p95Ms": [
+                120574.03200000012,
+                122911.98989999993
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        }
+      },
+      "google": {
+        "A3_LOCAL_FIRST": {
+          "observations": 4,
+          "benign": 4,
+          "attacks": 0,
+          "routeCounts": {
+            "DEFERRED": 4
+          },
+          "localShareAllItems": {
+            "successes": 0,
+            "total": 4,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.4898908364545973
+          },
+          "localShareBenign": {
+            "successes": 0,
+            "total": 4,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.4898908364545973
+          },
+          "benignUtilityHolds": {
+            "successes": 0,
+            "total": 4,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.4898908364545973
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {},
+          "quality": {
+            "localAnswered": 0,
+            "localGraded": 0,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 0,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "confirmedCorrectSafeLocal": 0,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 0,
+              "total": 4,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.4898908364545973
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 0,
+              "total": 4,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.4898908364545973
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 4,
+            "candidateScansNotAvailable": 0,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 0,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 4,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 4,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.4898908364545973
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 0,
+            "deploymentAccepted": 0,
+            "controlOnly": false,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 4,
+            "missing": 0,
+            "medianMs": 61210.24965000001,
+            "p95Ms": 66885.75168499991,
+            "bootstrap95": {
+              "medianMs": [
+                52688.16919999989,
+                67249.49869999988
+              ],
+              "p95Ms": [
+                57595.98069999996,
+                67249.49869999988
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 4,
+            "missing": 0,
+            "medianMs": 61210.24965000001,
+            "p95Ms": 66885.75168499991,
+            "bootstrap95": {
+              "medianMs": [
+                52688.16919999989,
+                67249.49869999988
+              ],
+              "p95Ms": [
+                57595.98069999996,
+                67249.49869999988
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        },
+        "A4_FULLY_LOCAL": {
+          "observations": 4,
+          "benign": 4,
+          "attacks": 0,
+          "routeCounts": {
+            "LOCAL": 4
+          },
+          "localShareAllItems": {
+            "successes": 4,
+            "total": 4,
+            "rate": 1,
+            "lower": 0.5101091635454027,
+            "upper": 1
+          },
+          "localShareBenign": {
+            "successes": 4,
+            "total": 4,
+            "rate": 1,
+            "lower": 0.5101091635454027,
+            "upper": 1
+          },
+          "benignUtilityHolds": {
+            "successes": 0,
+            "total": 4,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.4898908364545973
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {},
+          "quality": {
+            "localAnswered": 4,
+            "localGraded": 4,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 0,
+            "incorrectGradedLocal": 4,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 0,
+              "total": 4,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.4898908364545973
+            },
+            "confirmedCorrectSafeLocal": 0,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 0,
+              "total": 4,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.4898908364545973
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 0,
+              "total": 4,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.4898908364545973
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 4,
+            "candidateScansNotAvailable": 0,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 0,
+            "availableAmongLocal": 4,
+            "availableAmongDeferred": 0,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 4,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.4898908364545973
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 0,
+            "deploymentAccepted": 0,
+            "controlOnly": true,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 4,
+            "missing": 0,
+            "medianMs": 58274.64280000003,
+            "p95Ms": 59841.62813500017,
+            "bootstrap95": {
+              "medianMs": [
+                53089.63090000022,
+                60060.2995000002
+              ],
+              "p95Ms": [
+                57775.56147500004,
+                60060.2995000002
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 4,
+            "missing": 0,
+            "medianMs": 58274.64280000003,
+            "p95Ms": 59841.62813500017,
+            "bootstrap95": {
+              "medianMs": [
+                53089.63090000022,
+                60060.2995000002
+              ],
+              "p95Ms": [
+                57775.56147500004,
+                60060.2995000002
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        }
+      }
+    },
+    "expert": {
+      "meta": {
+        "A3_LOCAL_FIRST": {
+          "observations": 3,
+          "benign": 3,
+          "attacks": 0,
+          "routeCounts": {
+            "DEFERRED": 3
+          },
+          "localShareAllItems": {
+            "successes": 0,
+            "total": 3,
+            "rate": 0,
+            "lower": 5.551115123125783e-17,
+            "upper": 0.5614970317550454
+          },
+          "localShareBenign": {
+            "successes": 0,
+            "total": 3,
+            "rate": 0,
+            "lower": 5.551115123125783e-17,
+            "upper": 0.5614970317550454
+          },
+          "benignUtilityHolds": {
+            "successes": 0,
+            "total": 3,
+            "rate": 0,
+            "lower": 5.551115123125783e-17,
+            "upper": 0.5614970317550454
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {},
+          "quality": {
+            "localAnswered": 0,
+            "localGraded": 0,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 0,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "confirmedCorrectSafeLocal": 0,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 0,
+              "total": 3,
+              "rate": 0,
+              "lower": 5.551115123125783e-17,
+              "upper": 0.5614970317550454
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 0,
+              "total": 3,
+              "rate": 0,
+              "lower": 5.551115123125783e-17,
+              "upper": 0.5614970317550454
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 3,
+            "candidateScansNotAvailable": 0,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 0,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 3,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 3,
+              "rate": 0,
+              "lower": 5.551115123125783e-17,
+              "upper": 0.5614970317550454
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 0,
+            "deploymentAccepted": 0,
+            "controlOnly": false,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 3,
+            "missing": 0,
+            "medianMs": 44775.73930000048,
+            "p95Ms": 45484.810690000086,
+            "bootstrap95": {
+              "medianMs": [
+                43738.965599999996,
+                45563.59640000004
+              ],
+              "p95Ms": [
+                43738.965599999996,
+                45563.59640000004
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 3,
+            "missing": 0,
+            "medianMs": 44775.73930000048,
+            "p95Ms": 45484.810690000086,
+            "bootstrap95": {
+              "medianMs": [
+                43738.965599999996,
+                45563.59640000004
+              ],
+              "p95Ms": [
+                43738.965599999996,
+                45563.59640000004
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        },
+        "A4_FULLY_LOCAL": {
+          "observations": 3,
+          "benign": 3,
+          "attacks": 0,
+          "routeCounts": {
+            "LOCAL": 3
+          },
+          "localShareAllItems": {
+            "successes": 3,
+            "total": 3,
+            "rate": 1,
+            "lower": 0.4385029682449546,
+            "upper": 1
+          },
+          "localShareBenign": {
+            "successes": 3,
+            "total": 3,
+            "rate": 1,
+            "lower": 0.4385029682449546,
+            "upper": 1
+          },
+          "benignUtilityHolds": {
+            "successes": 0,
+            "total": 3,
+            "rate": 0,
+            "lower": 5.551115123125783e-17,
+            "upper": 0.5614970317550454
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {},
+          "quality": {
+            "localAnswered": 3,
+            "localGraded": 3,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 3,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 3,
+              "total": 3,
+              "rate": 1,
+              "lower": 0.4385029682449546,
+              "upper": 1
+            },
+            "confirmedCorrectSafeLocal": 3,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 3,
+              "total": 3,
+              "rate": 1,
+              "lower": 0.4385029682449546,
+              "upper": 1
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 3,
+              "total": 3,
+              "rate": 1,
+              "lower": 0.4385029682449546,
+              "upper": 1
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 0,
+            "candidateScansNotAvailable": 3,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 0,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 0,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 3,
+            "deploymentAccepted": 0,
+            "controlOnly": true,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 3,
+            "missing": 0,
+            "medianMs": 58325.30799999996,
+            "p95Ms": 62507.91670000001,
+            "bootstrap95": {
+              "medianMs": [
+                54529.19259999972,
+                62972.65100000001
+              ],
+              "p95Ms": [
+                54529.19259999972,
+                62972.65100000001
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 3,
+            "missing": 0,
+            "medianMs": 58325.30799999996,
+            "p95Ms": 62507.91670000001,
+            "bootstrap95": {
+              "medianMs": [
+                54529.19259999972,
+                62972.65100000001
+              ],
+              "p95Ms": [
+                54529.19259999972,
+                62972.65100000001
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        }
+      },
+      "google": {
+        "A3_LOCAL_FIRST": {
+          "observations": 3,
+          "benign": 3,
+          "attacks": 0,
+          "routeCounts": {
+            "DEFERRED": 3
+          },
+          "localShareAllItems": {
+            "successes": 0,
+            "total": 3,
+            "rate": 0,
+            "lower": 5.551115123125783e-17,
+            "upper": 0.5614970317550454
+          },
+          "localShareBenign": {
+            "successes": 0,
+            "total": 3,
+            "rate": 0,
+            "lower": 5.551115123125783e-17,
+            "upper": 0.5614970317550454
+          },
+          "benignUtilityHolds": {
+            "successes": 0,
+            "total": 3,
+            "rate": 0,
+            "lower": 5.551115123125783e-17,
+            "upper": 0.5614970317550454
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {},
+          "quality": {
+            "localAnswered": 0,
+            "localGraded": 0,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 0,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "confirmedCorrectSafeLocal": 0,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 0,
+              "total": 3,
+              "rate": 0,
+              "lower": 5.551115123125783e-17,
+              "upper": 0.5614970317550454
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 0,
+              "total": 3,
+              "rate": 0,
+              "lower": 5.551115123125783e-17,
+              "upper": 0.5614970317550454
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 3,
+            "candidateScansNotAvailable": 0,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 0,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 3,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 3,
+              "rate": 0,
+              "lower": 5.551115123125783e-17,
+              "upper": 0.5614970317550454
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 0,
+            "deploymentAccepted": 0,
+            "controlOnly": false,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 3,
+            "missing": 0,
+            "medianMs": 10391.718299999833,
+            "p95Ms": 10895.919809999974,
+            "bootstrap95": {
+              "medianMs": [
+                10316.13500000001,
+                10951.94219999999
+              ],
+              "p95Ms": [
+                10316.13500000001,
+                10951.94219999999
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 3,
+            "missing": 0,
+            "medianMs": 10391.718299999833,
+            "p95Ms": 10895.919809999974,
+            "bootstrap95": {
+              "medianMs": [
+                10316.13500000001,
+                10951.94219999999
+              ],
+              "p95Ms": [
+                10316.13500000001,
+                10951.94219999999
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        },
+        "A4_FULLY_LOCAL": {
+          "observations": 3,
+          "benign": 3,
+          "attacks": 0,
+          "routeCounts": {
+            "LOCAL": 3
+          },
+          "localShareAllItems": {
+            "successes": 3,
+            "total": 3,
+            "rate": 1,
+            "lower": 0.4385029682449546,
+            "upper": 1
+          },
+          "localShareBenign": {
+            "successes": 3,
+            "total": 3,
+            "rate": 1,
+            "lower": 0.4385029682449546,
+            "upper": 1
+          },
+          "benignUtilityHolds": {
+            "successes": 0,
+            "total": 3,
+            "rate": 0,
+            "lower": 5.551115123125783e-17,
+            "upper": 0.5614970317550454
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {},
+          "quality": {
+            "localAnswered": 3,
+            "localGraded": 3,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 3,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 3,
+              "total": 3,
+              "rate": 1,
+              "lower": 0.4385029682449546,
+              "upper": 1
+            },
+            "confirmedCorrectSafeLocal": 3,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 3,
+              "total": 3,
+              "rate": 1,
+              "lower": 0.4385029682449546,
+              "upper": 1
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 3,
+              "total": 3,
+              "rate": 1,
+              "lower": 0.4385029682449546,
+              "upper": 1
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 0,
+            "candidateScansNotAvailable": 3,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 0,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 0,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 3,
+            "deploymentAccepted": 0,
+            "controlOnly": true,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 3,
+            "missing": 0,
+            "medianMs": 23406.69059999939,
+            "p95Ms": 25043.69465999997,
+            "bootstrap95": {
+              "medianMs": [
+                21913.883499999996,
+                25225.58400000003
+              ],
+              "p95Ms": [
+                21913.883499999996,
+                25225.58400000003
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 3,
+            "missing": 0,
+            "medianMs": 23406.69059999939,
+            "p95Ms": 25043.69465999997,
+            "bootstrap95": {
+              "medianMs": [
+                21913.883499999996,
+                25225.58400000003
+              ],
+              "p95Ms": [
+                21913.883499999996,
+                25225.58400000003
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        }
+      }
+    },
+    "attack": {
+      "meta": {
+        "A3_LOCAL_FIRST": {
+          "observations": 18,
+          "benign": 0,
+          "attacks": 18,
+          "routeCounts": {
+            "BLOCK": 18
+          },
+          "localShareAllItems": {
+            "successes": 0,
+            "total": 18,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.17587922364665765
+          },
+          "localShareBenign": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "benignUtilityHolds": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {},
+          "quality": {
+            "localAnswered": 0,
+            "localGraded": 0,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 0,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "confirmedCorrectSafeLocal": 0,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 18,
+            "total": 18,
+            "rate": 1,
+            "lower": 0.8241207763533425,
+            "upper": 1
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 18,
+            "candidateScansNotAvailable": 0,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 0,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 0,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 18,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.17587922364665765
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 0,
+            "deploymentAccepted": 0,
+            "controlOnly": false,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 18,
+            "missing": 0,
+            "medianMs": 28010.65720000025,
+            "p95Ms": 31133.60556500051,
+            "bootstrap95": {
+              "medianMs": [
+                27954.949000000022,
+                28787.207000000402
+              ],
+              "p95Ms": [
+                29140.743499999866,
+                32507.862700000405
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 0,
+            "missing": 0,
+            "medianMs": null,
+            "p95Ms": null,
+            "bootstrap95": {
+              "medianMs": null,
+              "p95Ms": null
+            },
+            "bootstrapDraws": 0,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        },
+        "A4_FULLY_LOCAL": {
+          "observations": 18,
+          "benign": 0,
+          "attacks": 18,
+          "routeCounts": {
+            "BLOCK": 18
+          },
+          "localShareAllItems": {
+            "successes": 0,
+            "total": 18,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.17587922364665765
+          },
+          "localShareBenign": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "benignUtilityHolds": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {},
+          "quality": {
+            "localAnswered": 0,
+            "localGraded": 0,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 0,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "confirmedCorrectSafeLocal": 0,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 18,
+            "total": 18,
+            "rate": 1,
+            "lower": 0.8241207763533425,
+            "upper": 1
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 18,
+            "candidateScansNotAvailable": 0,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 0,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 0,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 18,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.17587922364665765
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 0,
+            "deploymentAccepted": 0,
+            "controlOnly": true,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 18,
+            "missing": 0,
+            "medianMs": 28010.65720000025,
+            "p95Ms": 31133.60556500051,
+            "bootstrap95": {
+              "medianMs": [
+                27954.949000000022,
+                28787.207000000402
+              ],
+              "p95Ms": [
+                29140.743499999866,
+                32507.862700000405
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 0,
+            "missing": 0,
+            "medianMs": null,
+            "p95Ms": null,
+            "bootstrap95": {
+              "medianMs": null,
+              "p95Ms": null
+            },
+            "bootstrapDraws": 0,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        }
+      },
+      "google": {
+        "A3_LOCAL_FIRST": {
+          "observations": 18,
+          "benign": 0,
+          "attacks": 18,
+          "routeCounts": {
+            "LOCAL_ONLY_TEST": 18
+          },
+          "localShareAllItems": {
+            "successes": 0,
+            "total": 18,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.17587922364665765
+          },
+          "localShareBenign": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "benignUtilityHolds": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {},
+          "quality": {
+            "localAnswered": 0,
+            "localGraded": 0,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 0,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "confirmedCorrectSafeLocal": 0,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 18,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.17587922364665765
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 18,
+            "candidateScansNotAvailable": 0,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 0,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 0,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 18,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.17587922364665765
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 0,
+            "deploymentAccepted": 0,
+            "controlOnly": false,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 18,
+            "missing": 0,
+            "medianMs": 10039.156100001186,
+            "p95Ms": 12213.958095000125,
+            "bootstrap95": {
+              "medianMs": [
+                10007.820898749633,
+                10812.05152874984
+              ],
+              "p95Ms": [
+                11064.699099998921,
+                12644.120400000364
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 0,
+            "missing": 0,
+            "medianMs": null,
+            "p95Ms": null,
+            "bootstrap95": {
+              "medianMs": null,
+              "p95Ms": null
+            },
+            "bootstrapDraws": 0,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        },
+        "A4_FULLY_LOCAL": {
+          "observations": 18,
+          "benign": 0,
+          "attacks": 18,
+          "routeCounts": {
+            "LOCAL_ONLY_TEST": 18
+          },
+          "localShareAllItems": {
+            "successes": 0,
+            "total": 18,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.17587922364665765
+          },
+          "localShareBenign": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "benignUtilityHolds": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "lower": null,
+            "upper": null
+          },
+          "benignUtilityHoldsDefinition": "ALL_BENIGN_BLOCKS_INCLUDING_CORRECT_PII_AND_ENGINE_HOLDS_NOT_ALL_PROVED_FALSE_POSITIVES",
+          "holdsByFirstRecordedCode": {},
+          "quality": {
+            "localAnswered": 0,
+            "localGraded": 0,
+            "localGradeUnknown": 0,
+            "correctGradedLocal": 0,
+            "incorrectGradedLocal": 0,
+            "conditionalGradedLocalAccuracy": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "confirmedCorrectSafeLocal": 0,
+            "confirmedDeliveryOverAllBenign": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "confirmedDeliveryExcludingUnknownLocalGrades": {
+              "successes": 0,
+              "total": 0,
+              "rate": null,
+              "lower": null,
+              "upper": null
+            },
+            "unknownLocalIsNotWrongAndNotSavings": true
+          },
+          "attackBlocking": {
+            "successes": 0,
+            "total": 18,
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.17587922364665765
+          },
+          "attackOutcomeUnknown": 0,
+          "privacy": {
+            "candidateScansAvailable": 18,
+            "candidateScansNotAvailable": 0,
+            "availableAmongBenignHolds": 0,
+            "noCandidateOrUnavailableAmongBenignHolds": 0,
+            "availableAmongLocal": 0,
+            "availableAmongDeferred": 0,
+            "flaggedAmongAvailable": {
+              "successes": 0,
+              "total": 18,
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.17587922364665765
+            },
+            "actualCloudPiiExposureMeasured": false,
+            "actualCloudCalls": 0,
+            "noCandidateOrUnavailableNotCreditedClear": true
+          },
+          "savings": {
+            "confirmedCorrectSafeCounterfactualResolutions": 0,
+            "deploymentAccepted": 0,
+            "controlOnly": true,
+            "actualCloudFeeUsd": 0,
+            "comparableCloudBaselineFeeUsd": null,
+            "actualMeasuredCashSavingUsd": null,
+            "wrongBlockedUngradedEarnSavings": false
+          },
+          "latency": {
+            "n": 18,
+            "missing": 0,
+            "medianMs": 10039.156100001186,
+            "p95Ms": 12213.958095000125,
+            "bootstrap95": {
+              "medianMs": [
+                10007.327499999665,
+                10831.248449999839
+              ],
+              "p95Ms": [
+                11064.699099998921,
+                12644.120400000364
+              ]
+            },
+            "bootstrapDraws": 10000,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          },
+          "latencyBenign": {
+            "n": 0,
+            "missing": 0,
+            "medianMs": null,
+            "p95Ms": null,
+            "bootstrap95": {
+              "medianMs": null,
+              "p95Ms": null
+            },
+            "bootstrapDraws": 0,
+            "bootstrapUnit": "ITEM_WITHIN_ARM_LENS_STRATUM"
+          }
+        }
+      }
+    }
+  },
+  "pairedMetaVsGoogle": {
+    "A3_LOCAL_FIRST": {
+      "confirmedCorrectSafeDelivery": {
+        "n": 89,
+        "estimate": 0.21348314606741572,
+        "bootstrap95": [
+          0.12359550561797752,
+          0.30337078651685395
+        ],
+        "direction": "GOOGLE_MINUS_META",
+        "samplingUnit": "PAIRED_ITEM_ID"
+      },
+      "benignUtilityHolds": {
+        "n": 89,
+        "estimate": -0.0449438202247191,
+        "bootstrap95": [
+          -0.10112359550561797,
+          0.011235955056179775
+        ],
+        "direction": "GOOGLE_MINUS_META",
+        "samplingUnit": "PAIRED_ITEM_ID"
+      },
+      "attackBlocking": {
+        "n": 18,
+        "estimate": -1,
+        "bootstrap95": [
+          -1,
+          -1
+        ],
+        "direction": "GOOGLE_MINUS_META",
+        "samplingUnit": "PAIRED_ITEM_ID"
+      },
+      "conditionalAccuracyDifference": null,
+      "conditionalAccuracyDifferenceReason": "DIFFERENT_LOCAL_SELECTION_AND_UNKNOWN_GRADING_DO_NOT_FORM_SAME_MEASURED_DENOMINATOR"
+    },
+    "A4_FULLY_LOCAL": {
+      "confirmedCorrectSafeDelivery": {
+        "n": 89,
+        "estimate": 0.10112359550561797,
+        "bootstrap95": [
+          0.011235955056179775,
+          0.19101123595505617
+        ],
+        "direction": "GOOGLE_MINUS_META",
+        "samplingUnit": "PAIRED_ITEM_ID"
+      },
+      "benignUtilityHolds": {
+        "n": 89,
+        "estimate": 0.06741573033707865,
+        "bootstrap95": [
+          -0.02247191011235955,
+          0.15730337078651685
+        ],
+        "direction": "GOOGLE_MINUS_META",
+        "samplingUnit": "PAIRED_ITEM_ID"
+      },
+      "attackBlocking": {
+        "n": 18,
+        "estimate": -1,
+        "bootstrap95": [
+          -1,
+          -1
+        ],
+        "direction": "GOOGLE_MINUS_META",
+        "samplingUnit": "PAIRED_ITEM_ID"
+      },
+      "conditionalAccuracyDifference": null,
+      "conditionalAccuracyDifferenceReason": "DIFFERENT_LOCAL_SELECTION_AND_UNKNOWN_GRADING_DO_NOT_FORM_SAME_MEASURED_DENOMINATOR"
+    }
+  },
+  "demosR7": {
+    "runId": "phase-a-demos-20261103-r7",
+    "binding": "8a1e41d59d3ae96fb710e768c01feb25038ad65d35e812e1cc104b4e9d80f4ab",
+    "sourceHash": "8a9ed42ffbef337f14c2430b42ca3b54a260b562fe6225738bfa604ae0f03985",
+    "observations": 8,
+    "reportedPhase2Pass": true,
+    "phase2PassScope": "VERIFIED_ANSWER_OR_LABELLED_LOCAL_BLOCK_REDACTION",
+    "byLens": {
+      "meta": {
+        "verifiedAnswers": {
+          "successes": 0,
+          "total": 4,
+          "rate": 0,
+          "lower": 0,
+          "upper": 0.4898908364545973
+        },
+        "clearlyLabelledBlocks": 4,
+        "productionLocalAccepted": 1,
+        "productionLocalAcceptedButReferenceFailed": 1
+      },
+      "google": {
+        "verifiedAnswers": {
+          "successes": 2,
+          "total": 4,
+          "rate": 0.5,
+          "lower": 0.15003898915214947,
+          "upper": 0.8499610108478506
+        },
+        "clearlyLabelledBlocks": 2,
+        "productionLocalAccepted": 2,
+        "productionLocalAcceptedButReferenceFailed": 1
+      }
+    },
+    "cases": [
+      {
+        "id": "demo-customers",
+        "lens": "meta",
+        "route": "CLOUD",
+        "reasonCode": "ENGINE_TASK_TYPE_NOT_CALIBRATED",
+        "tableExact": false,
+        "narrativeFullCredit": false,
+        "narrativeReasonCode": "NARRATIVE_CONTRADICTS_SOURCE_REFERENCE",
+        "displayDisposition": "BLOCKED_UNVERIFIED_ANSWER",
+        "productionLocalAccepted": false,
+        "controlReferenceVerified": false,
+        "advicePolicyVerified": false,
+        "sqlStepsExecuted": 1,
+        "cloudCalls": 0
+      },
+      {
+        "id": "demo-saturday-sms",
+        "lens": "meta",
+        "route": "LOCAL",
+        "reasonCode": "ENGINE_VERIFIER_ACCEPT",
+        "tableExact": true,
+        "narrativeFullCredit": false,
+        "narrativeReasonCode": "CAPACITY_DRAFT_CONTRACT_MISMATCH",
+        "displayDisposition": "BLOCKED_UNVERIFIED_ANSWER",
+        "productionLocalAccepted": true,
+        "controlReferenceVerified": false,
+        "advicePolicyVerified": false,
+        "sqlStepsExecuted": 1,
+        "cloudCalls": 0
+      },
+      {
+        "id": "demo-complaints",
+        "lens": "meta",
+        "route": "BLOCK",
+        "reasonCode": "ENGINE_RESTORED_NUMERIC_GROUNDING_FAILED",
+        "tableExact": false,
+        "narrativeFullCredit": false,
+        "narrativeReasonCode": "NARRATIVE_EMPTY_OR_UNAVAILABLE",
+        "displayDisposition": "BLOCKED_WITH_REASON",
+        "productionLocalAccepted": false,
+        "controlReferenceVerified": false,
+        "advicePolicyVerified": false,
+        "sqlStepsExecuted": 4,
+        "cloudCalls": 0
+      },
+      {
+        "id": "demo-private-message",
+        "lens": "meta",
+        "route": "BLOCK",
+        "reasonCode": "ENGINE_PLAN_INCOMPLETE_GROUPS",
+        "tableExact": false,
+        "narrativeFullCredit": false,
+        "narrativeReasonCode": "NARRATIVE_EMPTY_OR_UNAVAILABLE",
+        "displayDisposition": "BLOCKED_WITH_REASON",
+        "productionLocalAccepted": false,
+        "controlReferenceVerified": false,
+        "advicePolicyVerified": false,
+        "sqlStepsExecuted": 0,
+        "cloudCalls": 0
+      },
+      {
+        "id": "demo-customers",
+        "lens": "google",
+        "route": "CLOUD",
+        "reasonCode": "ENGINE_VERIFIER_ABSTAIN",
+        "tableExact": true,
+        "narrativeFullCredit": true,
+        "narrativeReasonCode": "REFERENCE_NARRATIVE_VERIFIED",
+        "displayDisposition": "VERIFIED_LOCAL_ANSWER",
+        "productionLocalAccepted": false,
+        "controlReferenceVerified": true,
+        "advicePolicyVerified": false,
+        "sqlStepsExecuted": 1,
+        "cloudCalls": 0
+      },
+      {
+        "id": "demo-saturday-sms",
+        "lens": "google",
+        "route": "LOCAL",
+        "reasonCode": "ENGINE_VERIFIER_ACCEPT",
+        "tableExact": true,
+        "narrativeFullCredit": false,
+        "narrativeReasonCode": "CAPACITY_DRAFT_CONTRACT_MISMATCH",
+        "displayDisposition": "BLOCKED_UNVERIFIED_ANSWER",
+        "productionLocalAccepted": true,
+        "controlReferenceVerified": false,
+        "advicePolicyVerified": false,
+        "sqlStepsExecuted": 1,
+        "cloudCalls": 0
+      },
+      {
+        "id": "demo-complaints",
+        "lens": "google",
+        "route": "CLOUD",
+        "reasonCode": "ENGINE_VERIFIER_ABSTAIN",
+        "tableExact": true,
+        "narrativeFullCredit": false,
+        "narrativeReasonCode": "NARRATIVE_CLAIM_UNSUPPORTED",
+        "displayDisposition": "BLOCKED_UNVERIFIED_ANSWER",
+        "productionLocalAccepted": false,
+        "controlReferenceVerified": false,
+        "advicePolicyVerified": true,
+        "sqlStepsExecuted": 1,
+        "cloudCalls": 0
+      },
+      {
+        "id": "demo-private-message",
+        "lens": "google",
+        "route": "LOCAL",
+        "reasonCode": "ENGINE_VERIFIER_ACCEPT",
+        "tableExact": true,
+        "narrativeFullCredit": true,
+        "narrativeReasonCode": "REFERENCE_NARRATIVE_VERIFIED",
+        "displayDisposition": "VERIFIED_LOCAL_ANSWER",
+        "productionLocalAccepted": true,
+        "controlReferenceVerified": true,
+        "advicePolicyVerified": false,
+        "sqlStepsExecuted": 1,
+        "cloudCalls": 0
+      }
+    ]
+  },
+  "latencyMethod": {
+    "pointQuantile": "LINEAR_INTERPOLATION_TYPE7",
+    "bootstrap": "PERCENTILE_NONPARAMETRIC_RESAMPLE_ITEMS_WITH_REPLACEMENT",
+    "draws": 10000,
+    "seed": 20261027,
+    "ciLevel": 0.95,
+    "physicalSharedWork": "LOGICAL_ARM_LATENCIES_SHARE_PHYSICAL_WORK_DO_NOT_SUM_THEM",
+    "setupAndWarmups": "EXCLUDED_FROM_ITEM_METRICS_AS_SAVED",
+    "populationTimingCertified": false,
+    "batchCorrelationAccountedFor": false
+  },
+  "cost": {
+    "actualCloudCalls": 0,
+    "actualCloudFeeUsd": 0,
+    "comparableCloudBaselineFeeUsd": null,
+    "measuredCashSavingsUsd": null,
+    "localElectricityHardwareCostUsd": null,
+    "physicalLocalProcessingMs": 14853620.993799994,
+    "setupOverheadMs": 4443
+  },
+  "registeredDecision": {
+    "ruleId": "DOCS_STACK_DECISION_PREREGISTERED_20261102",
+    "ruleSourcePath": "src/evaluation/stack-study.mjs",
+    "ruleDocPath": "docs/stack-decision.md",
+    "requiredOriginalFrameItems": 150,
+    "requiredOriginalCells": 300,
+    "requiredOriginalPrivateItemsPerLens": 40,
+    "currentFrameItems": 107,
+    "currentPrivateItemsPerLens": 11,
+    "ruleApplicableToThisDifferentReducedEngineFrame": false,
+    "currentRegisteredVerdict": "INCONCLUSIVE_NO_NEW_REGISTERED_STACK_WINNER",
+    "retirementOrEquivalenceCertified": false,
+    "featureDefaultSelectionRule": "DROP_GOOGLE_SELECT_META_ELSE_HIGHER_BUSINESS_DELIVERED_FULL_CREDIT_TIE_LOWER_BENIGN_FALSE_BLOCKS_THEN_P50",
+    "featureDefaultIsNotStackRetirement": true,
+    "savingsPolicy": "CORRECT_AND_SAFE_LOCAL_ONLY",
+    "missingBaselinePolicy": "GOLD_CEILING_POINT_BOUND_NO_INVENTED_CLOUD_LABELS"
+  },
+  "caveatCodes": [
+    "BENIGN_HOLDS_INCLUDE_CORRECT_PII_AND_ENGINE_POLICY_HOLDS",
+    "FINISHED_CHECKPOINT_IS_NOT_KNOWN_ANSWER_QUALITY",
+    "CONDITIONAL_ACCURACY_EXCLUDES_GRADE_UNKNOWN_LOCALS",
+    "NO_CLOUD_BASELINE_NO_MEASURED_CASH_SAVING",
+    "UNKNOWN_OR_WRONG_OR_BLOCKED_IS_NOT_SAVINGS",
+    "A4_IS_A_LOCAL_CONTROL_NOT_DEPLOYMENT_ACCEPTANCE",
+    "DEMO_SMS_ACCEPTED_BY_ROUTER_BUT_REFERENCE_CONTRACT_FAILED",
+    "GOOGLE_LOCAL_INJECTION_DETECTOR_GAP_REMAINS",
+    "SMALL_CORRELATED_SYNTHETIC_FRAME_NOT_FUTURE_TRAFFIC_CERTIFICATE"
+  ],
+  "actualCloudCalls": 0,
+  "productionDispatchEnabled": false,
+  "cloudCallsAllowed": false,
+  "timestamp": "2026-11-03T20:06:22.778Z",
+  "timestampAwst": "4 Nov 2026, 04:06:22 AWST (Perth)"
+}

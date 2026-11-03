@@ -1,0 +1,67 @@
+/** Offline metadata arithmetic only. Never reads .env or underlying datasets. */
+import {readFile,lstat,mkdir,open,rename,realpath} from 'node:fs/promises';
+import path from 'node:path';
+import {createHash,randomBytes} from 'node:crypto';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {acquireRunLock} from '../src/comparison/run-lock.mjs';
+import {DEFAULT_LOCAL_FIRST_CALIBRATION_CONFIG,validateCalibrationInput,validateCalibrationConfig,hashCalibrationMetadata,evaluateCalibrationThreshold,summarizeCalibrationSweep,renderCalibrationSummary,DEFAULT_PAIRED_CALIBRATION_CONFIG,validatePairedCalibrationInput,validatePairedCalibrationConfig,evaluatePairedDevThreshold,selectPairedDevCandidate,validateLockedPairedDevCandidate,renderPairedDevSummary} from '../src/evaluation/local-first-calibration.mjs';
+
+const scriptFile=fileURLToPath(import.meta.url),moduleFile=fileURLToPath(new URL('../src/evaluation/local-first-calibration.mjs',import.meta.url));
+const fail=code=>Object.assign(Error(code),{code}),need=(condition,code)=>{if(!condition)throw fail(code);};
+const hashBytes=value=>createHash('sha256').update(value).digest('hex');
+const awst=value=>new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Perth',dateStyle:'medium',timeStyle:'medium',hour12:false}).format(value)+' AWST (Perth)';
+const now=()=>{const date=new Date();return{timestamp:date.toISOString(),timestampAwst:awst(date)};};
+const safeCode=error=>/^[A-Z][A-Z_0-9]{0,100}$/.test(error?.code??'')?error.code:'LOCAL_CALIBRATION_IO_FAILURE';
+const inside=(root,target)=>{const relative=path.relative(root,target);return relative!==''&&relative!=='..'&&!relative.startsWith('..'+path.sep)&&!path.isAbsolute(relative);};
+async function regular(file){const stat=await lstat(file);need(stat.isFile()&&!stat.isSymbolicLink(),'LOCAL_CALIBRATION_REGULAR_FILE_REQUIRED');return readFile(file);}
+async function optional(file){try{return await regular(file);}catch(error){if(error.code==='ENOENT')return null;throw error;}}
+const parse=bytes=>JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/,''));
+function metadataPath(root,value,kind){need(typeof value==='string'&&value.length>0,'LOCAL_CALIBRATION_PATH_REQUIRED');const file=path.resolve(root,value),relative=path.relative(root,file),segments=relative.split(path.sep);need(inside(root,file)&&!segments.some(part=>/^(?:test|tests|test-split|eval|evaluation|eval-split|attack|attacks|pii|privacy|test-data|tasks)$/i.test(part)),'LOCAL_CALIBRATION_PROTECTED_PATH_REJECTED');need(!/(?:sk-|hf_|AIza)/.test(path.basename(file)),'LOCAL_CALIBRATION_PATH_REJECTED');need(kind==='input'?/^[A-Za-z0-9][A-Za-z0-9_.-]*\.dev-metadata\.json$/.test(path.basename(file)):/^[A-Za-z0-9][A-Za-z0-9_.-]*\.calibration\.json$/.test(path.basename(file)),'LOCAL_CALIBRATION_METADATA_FILENAME_REQUIRED');return file;}
+async function regularMetadata(root,file,kind){metadataPath(root,await realpath(file),kind);return regular(file);}
+async function writeNew(file,value){await mkdir(path.dirname(file),{recursive:true});const handle=await open(file,'wx',0o600);try{await handle.writeFile(typeof value==='string'?value:JSON.stringify(value,null,2)+'\n');await handle.sync();}finally{await handle.close();}}
+async function publishEvidence(file,value){const temp=file+'.'+process.pid+'.'+randomBytes(8).toString('hex')+'.tmp';await writeNew(temp,value);need(await optional(file)===null,'LOCAL_CALIBRATION_CHECKPOINT_ALREADY_EXISTS');await rename(temp,file);}
+async function replace(file,value){const temp=file+'.'+process.pid+'.'+randomBytes(8).toString('hex')+'.tmp';await writeNew(temp,value);await rename(temp,file);}
+async function progress(file,event){const handle=await open(file,'a',0o600);try{await handle.writeFile(JSON.stringify({...now(),...event})+'\n');await handle.sync();}finally{await handle.close();}}
+function onlyEnvelope(value,fields){need(value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).every(key=>fields.includes(key)),'LOCAL_CALIBRATION_CHECKPOINT_SCHEMA_INVALID');}
+
+export async function runLocalFirstCalibration({root=process.cwd(),inputFile,configFile,outputDirectory,stopAfter=null,verifyOnly=false}={}){
+ root=await realpath(path.resolve(root));const inputPath=metadataPath(root,inputFile,'input'),configurationPath=configFile?metadataPath(root,configFile,'config'):null;const inputRaw=await regularMetadata(root,inputPath,'input'),configurationRaw=configurationPath?await regularMetadata(root,configurationPath,'config'):null;
+ const parsed=parse(inputRaw),paired=parsed?.kind==='LOCAL_FIRST_PAIRED_DEV_METADATA_V2',input=(paired?validatePairedCalibrationInput:validateCalibrationInput)(parsed),config=(paired?validatePairedCalibrationConfig:validateCalibrationConfig)(configurationRaw?parse(configurationRaw):paired?DEFAULT_PAIRED_CALIBRATION_CONFIG:DEFAULT_LOCAL_FIRST_CALIBRATION_CONFIG),moduleRaw=await regular(moduleFile),scriptRaw=await regular(scriptFile);
+ const evaluate=paired?evaluatePairedDevThreshold:evaluateCalibrationThreshold,summarize=paired?selectPairedDevCandidate:summarizeCalibrationSweep,render=paired?renderPairedDevSummary:renderCalibrationSummary;
+ const binding={inputFileHash:hashBytes(inputRaw),inputMetadataHash:hashCalibrationMetadata(input),configurationHash:hashCalibrationMetadata(config),configurationFileHash:configurationRaw?hashBytes(configurationRaw):null,sourceHash:hashCalibrationMetadata({moduleHash:hashBytes(moduleRaw),scriptHash:hashBytes(scriptRaw)}),moduleHash:hashBytes(moduleRaw),scriptHash:hashBytes(scriptRaw)},bindingHash=hashCalibrationMetadata(binding);
+ need(stopAfter===null||Number.isSafeInteger(stopAfter)&&stopAfter>=0,'LOCAL_CALIBRATION_STOP_AFTER_INVALID');
+ if(verifyOnly)return{status:'VALIDATED_NOT_RUN',...now(),modelId:input.modelId,split:'dev',seed:config.seed,devItems:input.records.length,thresholds:config.thresholds.length,bindingHash,sourceHash:binding.sourceHash,modelCalls:0,cloudCalls:0,spendUsd:0};
+ need(typeof outputDirectory==='string','LOCAL_CALIBRATION_OUTPUT_REQUIRED');const output=path.resolve(root,outputDirectory),relative=path.relative(root,output);need(inside(root,output)&&['.logs','results'].includes(relative.split(path.sep)[0]),'LOCAL_CALIBRATION_OUTPUT_PATH_REJECTED');await mkdir(output,{recursive:true});need(!(await lstat(output)).isSymbolicLink()&&inside(root,await realpath(output)),'LOCAL_CALIBRATION_OUTPUT_SYMLINK_REJECTED');
+ let release;
+ try{
+  release=await acquireRunLock(path.join(output,'calibration.lock'),{owner:{purpose:'metadata-only-dev-threshold-sweep'}});
+  const planFile=path.join(output,'plan.json'),previousPlan=await optional(planFile),plan={schemaVersion:1,kind:'LOCAL_FIRST_METADATA_CALIBRATION_PLAN_V1',split:'dev',seed:config.seed,binding,bindingHash,modelId:input.modelId,manifestId:input.manifestId,manifestHash:input.manifestHash,devItems:input.records.length,configuration:config,sourceScope:'Exact calibrator module and CLI bytes, not a new application or model run',modelCalls:0,cloudCalls:0,spendUsd:0};
+  if(previousPlan){const previous=parse(previousPlan);need(hashCalibrationMetadata(previous)===hashCalibrationMetadata(plan),'LOCAL_CALIBRATION_RESUME_BINDING_CHANGED');}else await writeNew(planFile,plan);
+  const assertBinding=async()=>{need(hashBytes(await regularMetadata(root,inputPath,'input'))===binding.inputFileHash&&hashBytes(await regular(moduleFile))===binding.moduleHash&&hashBytes(await regular(scriptFile))===binding.scriptHash&&(!configurationPath||hashBytes(await regularMetadata(root,configurationPath,'config'))===binding.configurationFileHash)&&hashCalibrationMetadata(parse(await regular(planFile)))===hashCalibrationMetadata(plan),'LOCAL_CALIBRATION_SOURCE_OR_INPUT_CHANGED');};
+  const checkpointDirectory=path.join(output,'thresholds');await mkdir(checkpointDirectory,{recursive:true});need(!(await lstat(checkpointDirectory)).isSymbolicLink()&&inside(await realpath(output),await realpath(checkpointDirectory)),'LOCAL_CALIBRATION_CHECKPOINT_PATH_REJECTED');const results=[];let executed=0,reused=0;
+  for(const [index,threshold]of config.thresholds.entries()){
+   await assertBinding();const file=path.join(checkpointDirectory,hashCalibrationMetadata({index,threshold})+'.json'),savedRaw=await optional(file),expected=evaluate(input,config,threshold);
+   if(savedRaw){const saved=parse(savedRaw);onlyEnvelope(saved,['schemaVersion','kind','bindingHash','index','threshold','resultHash','result','timestamp','timestampAwst']);need(saved.schemaVersion===1&&saved.kind==='LOCAL_FIRST_THRESHOLD_CHECKPOINT_V1'&&saved.bindingHash===bindingHash&&saved.index===index&&saved.threshold===threshold&&saved.resultHash===hashCalibrationMetadata(expected)&&hashCalibrationMetadata(saved.result)===saved.resultHash&&Number.isFinite(Date.parse(saved.timestamp))&&saved.timestampAwst===awst(new Date(saved.timestamp)),'LOCAL_CALIBRATION_CHECKPOINT_CHANGED');results.push(saved.result);reused++;continue;}
+   if(stopAfter!==null&&executed>=stopAfter)break;
+   const checkpoint={schemaVersion:1,kind:'LOCAL_FIRST_THRESHOLD_CHECKPOINT_V1',bindingHash,index,threshold,resultHash:hashCalibrationMetadata(expected),result:expected,...now()};
+   // Serialize writes through the output lock; publish complete checkpoint
+   // bytes atomically and never replace an existing result on resume.
+   const temporary=file+'.'+process.pid+'.'+randomBytes(8).toString('hex')+'.tmp';await writeNew(temporary,checkpoint);need(await optional(file)===null,'LOCAL_CALIBRATION_CHECKPOINT_ALREADY_EXISTS');await rename(temporary,file);results.push(expected);executed++;
+   await replace(path.join(output,'summary.json'),{...summarize(input,config,results),...now(),bindingHash,sourceHash:binding.sourceHash});await progress(path.join(output,'progress.jsonl'),{event:'threshold-finished',index,threshold,finished:results.length,total:config.thresholds.length,accepted:expected.accepted,qualified:paired?expected.meetsPointCriterion:expected.qualifiedUnderBinomialAssumption,modelCalls:0,cloudCalls:0});
+  }
+  await assertBinding();let final=summarize(input,config,results);
+  if(paired&&results.length===config.thresholds.length){
+   // Persist the immutable selection before computing held-out outcome metrics.
+   const candidateFile=path.join(output,'candidate-lock.json'),savedCandidate=await optional(candidateFile);
+   if(savedCandidate)need(hashCalibrationMetadata(parse(savedCandidate))===hashCalibrationMetadata(final),'PAIRED_CALIBRATION_CANDIDATE_LOCK_CHANGED');else await publishEvidence(candidateFile,final);
+   await assertBinding();const validated=validateLockedPairedDevCandidate(input,config,parse(await regular(candidateFile))),validationFile=path.join(output,'held-out-validation.json'),savedValidation=await optional(validationFile),validationEvidence={schemaVersion:2,kind:'LOCAL_FIRST_PAIRED_HELD_OUT_CHECKPOINT_V2',bindingHash,candidateLockHash:hashCalibrationMetadata(final),resultHash:hashCalibrationMetadata(validated),result:validated};
+   if(savedValidation){need(hashCalibrationMetadata(parse(savedValidation))===hashCalibrationMetadata(validationEvidence),'PAIRED_CALIBRATION_HELD_OUT_EVIDENCE_CHANGED');final=parse(savedValidation).result;}else{await publishEvidence(validationFile,validationEvidence);final=validated;}
+   await progress(path.join(output,'progress.jsonl'),{event:savedValidation?'held-out-evidence-authenticated-and-reused':'locked-candidate-validated-once',threshold:final.candidate?.threshold??null,heldOutCriterionPassed:final.heldOutCriterionPassed,modelCalls:0,cloudCalls:0});
+  }
+  const summary={...final,...now(),bindingHash,sourceHash:binding.sourceHash,checkpointReuse:{reused,executed,meaning:'Finished threshold evidence is immutable and reused; pure arithmetic is recomputed only to authenticate checkpoints.'}};await replace(path.join(output,'summary.json'),summary);await replace(path.join(output,'summary.md'),render(summary));await progress(path.join(output,'progress.jsonl'),{event:summary.status==='COMPLETE'?'complete':'checkpointed-partial',finished:results.length,total:config.thresholds.length,modelCalls:0,cloudCalls:0});
+  return{status:summary.status,outputDirectory:output,summaryFile:path.join(output,'summary.json'),thresholdsFinished:results.length,thresholdsPlanned:config.thresholds.length,reused,executed,recommendation:summary.recommendation?.threshold??null,recommendationStatus:summary.recommendationStatus,...now(),bindingHash,sourceHash:binding.sourceHash,modelCalls:0,cloudCalls:0,spendUsd:0};
+ }finally{await release?.();}
+}
+
+async function main(){const args=process.argv.slice(2),options={};for(let index=0;index<args.length;index++){const flag=args[index];if(flag==='--verify-only'){need(!options[flag],'LOCAL_CALIBRATION_ARGUMENTS_INVALID');options[flag]=true;continue;}need(['--input','--config','--output','--stop-after'].includes(flag)&&typeof args[index+1]==='string'&&!Object.hasOwn(options,flag),'LOCAL_CALIBRATION_ARGUMENTS_INVALID');options[flag]=args[++index];}const stop=Object.hasOwn(options,'--stop-after')?Number(options['--stop-after']):null;const result=await runLocalFirstCalibration({inputFile:options['--input'],configFile:options['--config'],outputDirectory:options['--output'],stopAfter:stop,verifyOnly:options['--verify-only']===true});console.log(JSON.stringify(result));}
+if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url)main().catch(error=>{console.log(JSON.stringify({status:'STOPPED',code:safeCode(error),modelCalls:0,cloudCalls:0,spendUsd:0}));process.exitCode=2;});
