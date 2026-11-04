@@ -144,8 +144,7 @@ The final study made zero cloud calls.
 
 ## Optional beta installer
 
-`HandoffSetup.exe` will be attached to the GitHub Release as an optional beta
-convenience installer. It is not committed to git.
+`HandoffSetup.exe` is attached to the v0.1.0-beta GitHub Release (https://github.com/rightaboutnothing/handoff-meta-hackathon/releases) as an optional beta installer. The manual install above is the primary path. It is not committed to git.
 
 Known issues: "The installer can sit on the Installing screen for several
 minutes while it downloads missing prerequisites (Ollama is about 1GB)
