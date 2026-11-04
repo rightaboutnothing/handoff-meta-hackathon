@@ -19,6 +19,18 @@ const option = (name) => {
   return i >= 0 ? args[i + 1] : undefined;
 };
 const out = (o) => console.log(JSON.stringify(o));
+// Every line the desktop host reads must reach its stdout pipe before the
+// process dies: console.log to a pipe is async, and process.exit() drops
+// the pending flush (plus a teardown assert with live child handles). The
+// Setup screen's eternal Missing rows were a 4 KB health line lost exactly
+// this way: exit code 0, stdout empty, host fell back to {}. Always exit
+// host-read paths through bye().
+let finished = false;
+function bye(o, code) {
+  if (finished) return;
+  finished = true;
+  process.stdout.write(JSON.stringify(o) + "\n", () => process.exit(code));
+}
 
 if (args.includes("--help")) {
   console.log([
@@ -38,8 +50,7 @@ if (args.includes("--help")) {
 
 if (args.includes("--test-cloud")) {
   const r = await testCloudConnection({});
-  out({ type: "cloudTest", ...r });
-  process.exit(r.ok ? 0 : 1);
+  bye({ type: "cloudTest", ...r }, r.ok ? 0 : 1);
 }
 
 // ---------------------------------------------------------------------------
@@ -53,8 +64,7 @@ for (const key of Object.keys(process.env)) {
 
 const engineDir = option("--engine-dir");
 if (!engineDir) {
-  out({ type: "fatal", error: "missing --engine-dir" });
-  process.exit(2);
+  bye({ type: "fatal", error: "missing --engine-dir" }, 2);
 }
 const mod = (rel) => import(pathToFileUrl(path.join(engineDir, rel)));
 function pathToFileUrl(p) {
@@ -71,8 +81,15 @@ if (args.includes("--health")) {
   } catch (e) {
     health.promptGuard = { status: "PENDING", available: false, reason: "LOCAL_MODEL_UNAVAILABLE" };
   }
-  out({ type: "health", health });
-  process.exit(0);
+  try {
+    // A live worker child keeps event-loop handles open and trips the
+    // Windows teardown assert (abnormal exit code) after the flush.
+    const guard = await mod("src/privacy/prompt-guard.mjs");
+    if (guard && typeof guard.closePromptGuardWorkers === "function") {
+      guard.closePromptGuardWorkers();
+    }
+  } catch { /* best effort; bye() still flushes first */ }
+  bye({ type: "health", health }, 0);
 }
 
 // Python locating and readiness live in ./python-detect.mjs (same policy
@@ -221,8 +238,7 @@ if (args.includes("--livecheck")) {
     if (!summary.passed) failed++;
     out({ type: "livecheck", ...summary });
   }
-  out({ type: "livecheck-done", passed: PRESETS.length - failed, failed });
-  process.exit(0);
+  bye({ type: "livecheck-done", passed: PRESETS.length - failed, failed }, 0);
 }
 
-await finishRun({ question, file: option("--file") || null, preset, kind, emitEvents: true });
+if (!finished) await finishRun({ question, file: option("--file") || null, preset, kind, emitEvents: true });

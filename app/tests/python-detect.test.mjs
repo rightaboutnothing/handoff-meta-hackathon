@@ -5,12 +5,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   parsePythonVersion, meetsMinimum, isAliasPath, parsePyLauncherList,
-  findPython,
+  findPython, checkPython,
 } from "../tools/python-detect.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -86,9 +86,59 @@ test("HANDOFF_PYTHON override wins when it reports 3.12+", () => {
     "C:\\Custom\\python.exe");
 });
 
+test("a killed package probe still reports the interpreter", () => {
+  // Slow first import (cold torch + Defender) killed at timeout: today's
+  // bug reported every row Missing although Python exists.
+  const stub = (exe, args) => {
+    if (args.includes("-c")) return { status: null, signal: "SIGTERM", stdout: "", stderr: "" };
+    if (exe === "py") return { status: 0, stdout: " -V:3.14-64        C:\\Py314\\python.exe *", stderr: "" };
+    if (exe === "where") return { status: 1, stdout: "", stderr: "" };
+    return { status: 0, stdout: "Python 3.14.6\n", stderr: "" };
+  };
+  const r = checkPython({ spawnSync: stub, env: {} });
+  assert.equal(r.python.present, true);
+  assert.equal(r.python.version, "3.14.6");
+  assert.equal(r.torch, false);
+  assert.equal(r.transformers, false);
+  assert.equal(r.safetensors, false);
+});
+
+test("a total miss reports stage tokens, never paths", () => {
+  const stub = () => { const e = new Error("nope"); e.code = "ENOENT"; throw e; };
+  const r = checkPython({ spawnSync: stub, env: {} });
+  assert.equal(r.python.present, false);
+  const d = r.python.debug;
+  assert.ok(d.includes("py-launcher:ENOENT"), "launcher failure named: " + d);
+  assert.ok(d.includes("conventional:ENOENT"), "conventional sweep named: " + d);
+  assert.ok(!d.includes("C:\\"), "no paths leak into diagnostics");
+});
+
+test("one missing package does not hide the rest", () => {
+  // Fast ImportError AFTER the version line: torch absent, rest present.
+  const stub = (exe, args) => {
+    if (args.includes("-c") && !args.includes("--version")) {
+      return {
+        status: 1, stdout: "py:3.14.6\ntransformers:5.22.1\nsafetensors:0.8.0\n",
+        stderr: "ModuleNotFoundError: No module named 'torch'\n",
+      };
+    }
+    if (exe === "py") return { status: 0, stdout: " -V:3.14-64        C:\\Py314\\python.exe *", stderr: "" };
+    if (exe === "where") return { status: 1, stdout: "", stderr: "" };
+    return { status: 0, stdout: "Python 3.14.6\n", stderr: "" };
+  };
+  const r = checkPython({ spawnSync: stub, env: {} });
+  assert.equal(r.python.present, true);
+  assert.equal(r.python.version, "3.14.6");
+  assert.equal(r.torch, false);
+  assert.equal(r.transformers, "5.22.1");
+  assert.equal(r.safetensors, "0.8.0");
+});
+
 test("live-run --health honors HANDOFF_PYTHON end to end", () => {
   // Repo scratch, not os.tmpdir: the sandbox user cannot always write
-  // another account's temp (mirrors the C# WorkRoot fallback).
+  // another account's temp (mirrors the C# WorkRoot fallback). The scratch
+  // root may not exist on a fresh clone, so create it first.
+  mkdirSync(join(root, ".tmp"), { recursive: true });
   const dir = mkdtempSync(join(root, ".tmp", "pydetect-"));
   try {
     const bat = join(dir, "fakepy.bat");

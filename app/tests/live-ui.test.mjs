@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f) => readFileSync(join(root, f), "utf8");
@@ -58,6 +59,21 @@ test("live steps render stage, actor and outcome", () => {
   assert.ok(js.includes("Kept local") && js.includes("Blocked, kept local"), "route chips exist");
   assert.ok(js.includes("details redacted on this PC"), "redaction counts are shown");
   assert.ok(js.includes("Nothing left this PC"), "failures reassure locally");
+});
+
+test("host-read probe lines flush before exit", () => {
+  // Regression: console.log to a pipe is async; process.exit() after out()
+  // dropped a 4 KB health line, and the Setup screen showed eternal
+  // Missing rows with exit code 0. Host-read paths must exit via bye().
+  const runner = read("tools/live-run.mjs");
+  assert.ok(runner.includes("() => process.exit(code)"), "bye exits after the flush callback");
+  const code = runner.replace(/\/\/.*$/gm, "");
+  const exits = [...code.matchAll(/process\.exit\(/g)].length;
+  assert.equal(exits, 2, "only bye() and --help exit directly, got " + exits);
+  for (const call of ["bye({ type: \"cloudTest\"", "bye({ type: \"health\"", "bye({ type: \"livecheck-done\""]) {
+    assert.ok(runner.includes(call), "host-read path flushes: " + call);
+  }
+  assert.ok(runner.includes("if (!finished) await finishRun"), "probe paths never fall through to an engine run");
 });
 
 test("livecheck reports the model check and honors the missing-model flag", () => {
@@ -112,6 +128,23 @@ test("test connection always shows exactly one outcome", () => {
   assert.ok(js.includes('hostSend({ cmd: "testCloud" })'), "an allowed test still probes");
 });
 
+test("check again shows progress and refuses overlap", () => {
+  const html = read("index.html");
+  const js = read("src/app.js");
+  assert.ok(html.includes('id="check-state"'), "status slot sits next to Check again");
+  for (const s of ["Checking…", "Check already running…", "Checked in ", "Check failed: ", "no interpreter found", "/3 pkgs, PG "]) {
+    assert.ok(js.includes(s), "check state says: " + s);
+  }
+  assert.ok(js.match(/noteCheckReply\(\)/g).length >= 2, "both replies advance the check");
+});
+
+test("a failed python check says why instead of sitting at checking", () => {
+  const js = read("src/app.js");
+  assert.ok(js.includes("state.pyError"), "health failure is remembered");
+  assert.ok(js.includes("Python check failed: "), "failure reason reaches the status line");
+  assert.ok(js.includes("Click Check again."), "recovery action is named");
+});
+
 test("package install is gated on python and reports failures honestly", () => {
   const js = read("src/app.js");
   const host = read("host/MainForm.cs");
@@ -122,4 +155,73 @@ test("package install is gated on python and reports failures honestly", () => {
   assert.ok(!host.includes("download.pytorch.org"), "no split CPU-index install remains");
   assert.ok(host.includes("pip.Code != 0"), "nonzero pip exit is a failure");
   assert.ok(host.includes("pip exited with code"), "failure shows the exact pip output");
+});
+
+test("live runs animate the top strip as stages progress", () => {
+  // The strip used to move only in demo flows: the live path appended list
+  // items but never touched a strip node. Engine events must drive it.
+  const js = read("src/app.js");
+  const start = js.slice(js.indexOf("function startLiveRun("), js.indexOf("const LIVE_STAGE"));
+  assert.ok(start.includes('pipeReset("prompt")'), "run resets the strip");
+  assert.ok(start.includes('pset("prompt", "check")'), "prompt node spins at start");
+  assert.ok(js.includes("STRIP_BY_STAGE"), "engine stages map to strip nodes");
+  const step = js.slice(js.indexOf("function appendLiveStep("), js.indexOf("function routeChip("));
+  assert.ok(step.includes("stripAdvance(run, node)"), "each event advances the strip");
+  assert.ok(step.includes("run.stripCloud = true"), "cloud observed only on handed_off");
+  assert.ok(step.includes("run.stripBlocked = true"), "blocked paints red at the current node");
+  assert.ok(js.includes("stripFinish(run, res)"), "the verdict finalizes the strip");
+  assert.ok(js.includes("if (run.stripCloud)"), "cloud node needs an observed handoff");
+});
+
+test("engine citations render as numbered chips, not raw hashes", () => {
+  const js = read("src/app.js");
+  assert.ok(js.includes("function citeHtml(text)"), "citation renderer exists");
+  assert.ok(js.includes("citeHtml(res.answer)"), "answers render through it");
+  assert.ok(js.includes('<sup class="cite"'), "chips are superscript");
+  assert.ok(js.includes("seen.indexOf(ref)"), "repeats reuse their number");
+  const css = read("styles.css");
+  assert.ok(css.includes(".cite{"), "chip style exists");
+});
+
+test("cloud toggle stays honest while the kill switch is engaged", () => {
+  // The kill switch is one-way per session (restart clears it). Flipping
+  // the toggle on afterwards must not claim cloud is allowed: Test refuses
+  // while the switch is engaged, so the toggle must say so too.
+  const js = read("src/app.js");
+  const fn = js.slice(js.indexOf("function setCloud(on)"), js.indexOf("function setCheckState("));
+  assert.ok(fn.includes('$("killbtn")') && fn.includes(".disabled"), "toggle sees the kill switch");
+  assert.ok(fn.includes("restart the app to allow cloud calls again"), "recovery path is named on screen");
+  const handler = js.slice(js.indexOf('$("testbtn").addEventListener'), js.indexOf("function setCloud(on)"));
+  assert.ok(handler.includes("Kill switch is on"), "Test names the kill switch instead of probing");
+});
+
+test("page scripts parse as real modules", () => {
+  // Regression: node --check on a .js file containing import statements
+  // passes vacuously, which once hid an unclosed function that broke the
+  // whole page (blank nav, dead composer, SyntaxError at EOF). Parse every
+  // page module for real through stdin with an explicit module goal, so no
+  // file extension or package scope can void the check.
+  const checkModule = (source) =>
+    execFileSync(process.execPath,
+      ["--input-type=module", "--check", "-"],
+      { input: source, stdio: ["pipe", "pipe", "pipe"] });
+  for (const f of [
+    "src/app.js", "src/role.mjs", "src/savings-view.mjs",
+    "src/presets.mjs", "src/live-log.mjs", "src/engine/cloud.mjs",
+    "src/engine/config.mjs", "src/engine/engine.mjs",
+    "src/engine/mock-engine.mjs", "src/engine/models.mjs",
+  ]) {
+    checkModule(read(f));
+  }
+});
+
+test("pgHealth unwraps the health envelope before normalizing", () => {
+  // Regression: the host embeds live-run's whole envelope
+  // ({type:"health",health:{...}}) in m.health, so normalizing the envelope
+  // itself read every row Missing. The handler must unwrap one level.
+  const js = read("src/app.js");
+  assert.ok(js.includes("(m.health && m.health.health) || m.health"), "envelope is unwrapped with a bare-object fallback");
+  const handler = js.slice(js.indexOf('} else if (m.type === "pgHealth")'), js.indexOf('} else if (m.type === "hfTokenSaved")'));
+  assert.ok(handler.includes("normalizeHealth(rawHealth)"), "normalized input is the unwrapped object");
+  assert.ok(!handler.includes("normalizeHealth(m.health)"), "envelope is never normalized directly");
 });

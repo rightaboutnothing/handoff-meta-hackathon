@@ -11,6 +11,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   testCloudConnection, CLOUD_BASE_URL, CLOUD_MODEL, CLOUD_PROBE_TEXT,
+  CLOUD_TIMEOUT_MS,
 } from "../src/engine/cloud.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -33,7 +34,40 @@ test("every status maps to its message", async () => {
   assert.deepEqual((await testCloudConnection({ key: "k", fetchImpl: at(500) })).error, "Error 500");
   assert.deepEqual((await testCloudConnection({
     key: "k", fetchImpl: () => { throw new Error("down"); },
-  })).error, "Network error");
+  })).error, "Network error: down");
+  assert.deepEqual((await testCloudConnection({
+    key: "k",
+    fetchImpl: () => { const e = new Error("fetch failed"); e.cause = { code: "ECONNREFUSED", message: "connect ECONNREFUSED 127.0.0.1:9" }; throw e; },
+  })).error, "Network error: connect ECONNREFUSED 127.0.0.1:9");
+});
+
+test("http error bodies and key echoes are scrubbed", async () => {
+  const withBody = (status, text) => async () => ({ status, text: async () => text });
+  assert.equal(
+    (await testCloudConnection({ key: "k", fetchImpl: withBody(500, '{"error":{"message":"engine exploded"}}') })).error,
+    "Error 500: engine exploded");
+  assert.equal(
+    (await testCloudConnection({ key: "k", fetchImpl: withBody(500, "not json") })).error,
+    "Error 500");
+  const echoed = await testCloudConnection({
+    key: "secret-key-123",
+    fetchImpl: withBody(400, '{"error":{"message":"bad key secret-key-123 rejected"}}'),
+  });
+  assert.equal(echoed.error, "Error 400: bad key [key] rejected");
+  assert.ok(!echoed.error.includes("secret-key-123"), "key never leaks into errors");
+});
+
+test("the probe waits out cold starts, then names the timeout", async () => {
+  assert.equal(CLOUD_TIMEOUT_MS, 60000);
+  const abortAware = (url, init) => new Promise((_, reject) => {
+    const e = new Error("aborted");
+    e.name = "AbortError";
+    if (init.signal.aborted) reject(e);
+    else init.signal.addEventListener("abort", () => reject(e));
+  });
+  const r = await testCloudConnection({ key: "k", timeoutMs: 40, fetchImpl: abortAware });
+  assert.equal(r.ok, false);
+  assert.equal(r.error, "Network error: timed out after 40ms");
 });
 
 test("success reports the model and latency", async () => {
@@ -108,5 +142,6 @@ test("live-run --test-cloud keeps MODEL_API_KEY past the scrub", () => {
   const line = raw.split("\n").find((l) => l.trim().startsWith("{"));
   const r = JSON.parse(line);
   assert.equal(r.type, "cloudTest");
-  assert.equal(r.error, "Network error");
+  assert.ok(r.error.startsWith("Network error: "), "names the cause: " + r.error);
+  assert.ok(/ECONNREFUSED|connect|bad port/.test(r.error), "closed port fails locally: " + r.error);
 });

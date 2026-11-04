@@ -41,10 +41,14 @@ export function parsePyLauncherList(text) {
 
 const newer = (a, b) => a.major !== b.major ? a.major > b.major : a.minor > b.minor;
 
-export function findPython(deps) {
+export function findPython(deps, notes) {
   const spawn = (deps && deps.spawnSync) || realSpawn;
   const env = (deps && deps.env) || process.env;
-  const run = (exe, args) => {
+  // Optional diagnostics: when every stage misses, the caller reports
+  // these tokens on screen instead of a bare "not found". Stage names and
+  // spawn codes only, never values, keys or full user paths.
+  const note = (s) => { if (Array.isArray(notes)) notes.push(s); };
+  const run = (label, exe, args) => {
     try {
       // Wrapper scripts (.bat/.cmd) need a shell; everything else spawns
       // directly. Args here are fixed safe tokens, never user text.
@@ -53,78 +57,124 @@ export function findPython(deps) {
         ? { timeout: 15000, encoding: "utf8", windowsHide: true, shell: true }
         : { timeout: 15000, encoding: "utf8", windowsHide: true });
       if (r && r.status === 0) return String(r.stdout || "") + String(r.stderr || "");
-    } catch { /* next candidate */ }
+      note(label + ":status-" + (r ? r.status : "null"));
+    } catch (e) { note(label + ":" + (e && e.code ? e.code : "spawn-fail")); }
     return null;
   };
   // One probe: --version must succeed AND parse to >= 3.12 numerically.
-  const probe = (exe) => {
-    const t = run(exe, ["--version"]);
+  const probe = (label, exe) => {
+    const t = run(label, exe, ["--version"]);
     if (t == null) return null;
     const v = parsePythonVersion(t);
     return meetsMinimum(v) ? { exe, version: v } : null;
   };
   if (env.HANDOFF_PYTHON && !isAliasPath(env.HANDOFF_PYTHON)) {
-    const hit = probe(env.HANDOFF_PYTHON);
+    const hit = probe("handoff-python", env.HANDOFF_PYTHON);
+    note("handoff-python:" + (hit ? "hit" : "miss"));
     if (hit) return hit.exe;
   }
-  const list = run("py", ["-0p"]);
+  const list = run("py-launcher", "py", ["-0p"]);
   if (list != null) {
-    let best = null;
-    for (const c of parsePyLauncherList(list)) {
-      const hit = probe(c);
+    const cands = parsePyLauncherList(list);
+    note("py-launcher:" + cands.length + "-cands");
+    let best = null, usable = 0;
+    for (const c of cands) {
+      const hit = probe("py-cand", c);
       if (hit && (!best || newer(hit.version, best.version))) best = hit;
+      if (hit) usable += 1;
     }
+    note("py-launcher:" + usable + "-usable");
     if (best) return best.exe;
   }
   for (const name of ["python", "python3"]) {
     // Resolve through `where` so a live WindowsApps alias is skipped by
     // path instead of being executed; a dead alias fails the probe below.
     let paths = null;
-    const w = run("where", [name]);
+    const w = run("where-" + name, "where", [name]);
     if (w != null) {
       paths = w.split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !isAliasPath(s));
+      note("where-" + name + ":" + paths.length + "-paths");
     } else {
       paths = [name];
     }
     for (const c of paths) {
-      const hit = probe(c);
+      const hit = probe("path-cand", c);
       if (hit) return hit.exe;
     }
   }
+  let conventional = 0;
   for (const c of ["C:\\Python312\\python.exe", "C:\\Python313\\python.exe", "C:\\Python314\\python.exe"]) {
-    const hit = probe(c);
+    const hit = probe("conventional", c);
     if (hit) return hit.exe;
+    conventional += 1;
   }
+  note("conventional:" + conventional + "-missed");
   return null;
 }
 
-// Full readiness probe for the Setup screen: version plus the three
-// package imports, all through the ONE located interpreter.
+// Full readiness probe for the Setup screen: the interpreter version plus
+// the three package imports, all through the ONE located interpreter.
+// The version comes from a bare --version call (no imports), so a slow or
+// missing torch never hides an installed Python. Each package imports in
+// isolation with its own failure line, stdout is unbuffered and flushed per
+// line, and hub/GPU side-channels are off, so even a timeout kill leaves
+// every completed row parsed instead of reporting the machine bare.
+const PACKAGE_PROBE_TIMEOUT_MS = 120000;
+const PACKAGE_PROBE_NAMES = ["transformers", "safetensors", "torch"];
+
 export function checkPython(deps) {
   const spawn = (deps && deps.spawnSync) || realSpawn;
-  const exe = findPython(deps);
-  if (!exe) return { python: { present: false }, torch: false, transformers: false, safetensors: false };
+  const baseEnv = (deps && deps.env) || process.env;
+  const notes = [];
+  const exe = findPython(deps, notes);
+  if (!exe) {
+    return {
+      python: { present: false, debug: notes.slice(0, 8).join(", ") },
+      torch: false, transformers: false, safetensors: false,
+    };
+  }
   const shell = /\.(?:bat|cmd)$/i.test(exe || "");
-  const probe = spawn(exe, ["-c",
-    "import sys, importlib;" +
-    "print('py:'+sys.version.split()[0]);" +
-    "print('torch:'+importlib.import_module('torch').__version__);" +
-    "print('transformers:'+importlib.import_module('transformers').__version__);" +
-    "print('safetensors:'+importlib.import_module('safetensors').__version__);",
-  ], shell
-    ? { timeout: 60000, encoding: "utf8", windowsHide: true, shell: true }
-    : { timeout: 60000, encoding: "utf8", windowsHide: true });
-  const lines = String((probe && probe.stdout) || "").split("\n");
+  let version = "";
+  try {
+    const v = spawn(exe, ["--version"], shell
+      ? { timeout: 15000, encoding: "utf8", windowsHide: true, shell: true }
+      : { timeout: 15000, encoding: "utf8", windowsHide: true });
+    const parsed = parsePythonVersion(String((v && v.stdout) || "") + String((v && v.stderr) || ""));
+    if (parsed) version = parsed.major + "." + parsed.minor + "." + parsed.patch;
+  } catch { /* presence already proven; version stays empty */ }
+  const script =
+    "import sys, importlib\n" +
+    "print('py:'+sys.version.split()[0], flush=True)\n" +
+    PACKAGE_PROBE_NAMES.map((n) =>
+      "try:\n" +
+      "    print('" + n + ":'+importlib.import_module('" + n + "').__version__, flush=True)\n" +
+      "except Exception:\n" +
+      "    print('" + n + ":missing', flush=True)\n").join("");
+  let lines = [];
+  try {
+    const probe = spawn(exe, ["-u", "-c", script], shell
+      ? { timeout: PACKAGE_PROBE_TIMEOUT_MS, encoding: "utf8", windowsHide: true, shell: true,
+          env: { ...baseEnv, HF_HUB_OFFLINE: "1", TRANSFORMERS_OFFLINE: "1",
+            HF_HUB_DISABLE_TELEMETRY: "1", CUDA_VISIBLE_DEVICES: "" } }
+      : { timeout: PACKAGE_PROBE_TIMEOUT_MS, encoding: "utf8", windowsHide: true,
+          env: { ...baseEnv, HF_HUB_OFFLINE: "1", TRANSFORMERS_OFFLINE: "1",
+            HF_HUB_DISABLE_TELEMETRY: "1", CUDA_VISIBLE_DEVICES: "" } });
+    lines = String((probe && probe.stdout) || "").split("\n");
+  } catch { /* killed or failed: parse whatever completed above */ }
   const val = (k) => {
     const l = lines.find((x) => x.startsWith(k + ":"));
     return l ? l.slice(k.length + 1).trim() : null;
   };
-  const version = val("py");
-  if (!version) return { python: { present: false }, torch: false, transformers: false, safetensors: false };
+  const pyLine = val("py");
+  if (pyLine) version = pyLine;
+  const pkg = (n) => {
+    const v = val(n);
+    return v && v !== "missing" ? v : false;
+  };
   return {
     python: { present: true, version, exe },
-    torch: val("torch") || false,
-    transformers: val("transformers") || false,
-    safetensors: val("safetensors") || false,
+    torch: pkg("torch"),
+    transformers: pkg("transformers"),
+    safetensors: pkg("safetensors"),
   };
 }

@@ -1,0 +1,6 @@
+SAMPLE DELIVERY NOTES (synthetic, for local testing only)
+
+- Route north: two vans, average drop time 9 minutes.
+- Late arrivals cluster on rainy days when the depot ramp floods.
+- Customers ask most often about tracking updates, not speed.
+- Damaged boxes come from one loose strap on van two.

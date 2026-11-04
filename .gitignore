@@ -604,6 +604,7 @@ build/
 !/app/assets/handoff.png
 !/app/assets/logo.png
 !/app/data/samples/customers.csv
+!/app/data/samples/delivery-notes.txt
 !/app/host/AdminPin.cs
 !/app/host/AppPaths.cs
 !/app/host/EngineBridge.cs

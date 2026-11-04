@@ -37,6 +37,9 @@ const state = {
   role: "user",
   hasPin: false,
   cloudOn: true,
+  pyError: "",
+  checkStarted: 0,
+  checkPending: 0,
   files: [],
   privacyLog: [],
   liveReady: false,
@@ -232,6 +235,7 @@ function onHostMessage(e) {
   } else if (m.type === "modelCheck") {
     state.modelStatus = m.result;
     renderSetup();
+    noteCheckReply();
   } else if (m.type === "pgHealth") {
     state.hasToken = m.hasToken === true;
     const tag = $("hf-tag");
@@ -239,8 +243,21 @@ function onHostMessage(e) {
       tag.textContent = state.hasToken ? "Saved on this PC" : "Not saved";
       tag.className = state.hasToken ? "tag t-green" : "tag t-grey";
     }
-    if (m.ok) state.pyStatus = normalizeHealth(m.health);
+    state.pyError = "";
+    if (m.ok) {
+      try {
+        // The host embeds live-run's whole envelope ({type:"health",health:{...}}),
+        // so unwrap one level before normalizing; a bare health object still works.
+        const rawHealth = (m.health && m.health.health) || m.health || {};
+        state.pyStatus = normalizeHealth(rawHealth);
+      } catch (err) {
+        state.pyError = "unexpected health data";
+      }
+    } else {
+      state.pyError = m.error || "check failed";
+    }
     renderSetup();
+    noteCheckReply();
   } else if (m.type === "hfTokenSaved") {
     state.hasToken = m.saved === true;
     const tag = $("hf-tag");
@@ -501,6 +518,53 @@ function paintResult(id, r) {
     pfillTo(id);
   }
   return r;
+}
+
+// Live runs drive the same strip the demo flows animate. Engine stages
+// advance the token monotonically (out-of-order events never move it
+// backwards), and the final result paints the verdict. The cloud node is
+// marked only when a handed_off event was actually observed.
+const STRIP_ORDER = ["prompt", "checks", "privacy", "cloud", "answer"];
+const STRIP_BY_STAGE = {
+  received: "prompt", thinking: "checks", screened: "checks",
+  self_check: "checks", confidence: "privacy", decision: "privacy",
+  handed_off: "cloud", answered: "answer",
+};
+function stripAdvance(run, node) {
+  if (!run || run.stripDone || run.stripBlocked) return;
+  let cur = STRIP_ORDER.indexOf(run.stripNode || "prompt");
+  const want = STRIP_ORDER.indexOf(node);
+  if (want < 0 || want < cur) return;
+  while (cur < want) {
+    pset(STRIP_ORDER[cur], "pass");
+    pfillTo(STRIP_ORDER[cur]);
+    cur += 1;
+  }
+  run.stripNode = STRIP_ORDER[want];
+  pto(run.stripNode);
+  pset(run.stripNode, "check");
+}
+function stripFinish(run, res) {
+  if (!run || run.stripDone) return;
+  run.stripDone = true;
+  const route = res && res.route;
+  if (route === "error" || !res) {
+    paintResult(run.stripNode || "prompt", { status: "red" });
+    return;
+  }
+  if (run.stripBlocked) {
+    if (res.piiRedacted) pto("privacy", "redacted");
+    pset("answer", "pass");
+    pfillTo("answer");
+    pto("answer");
+    return;
+  }
+  ["prompt", "checks", "privacy"].forEach((n) => { pset(n, "pass"); pfillTo(n); });
+  if (res.piiRedacted) pto("privacy", "redacted");
+  if (run.stripCloud) { pset("cloud", "pass"); pfillTo("cloud"); }
+  pset("answer", "pass");
+  pfillTo("answer");
+  pto("answer");
 }
 
 // Run [[stageName, thunk], ...] under one strip node. Returns
@@ -1348,7 +1412,15 @@ function runModelCheck() {
     renderSetup();
     return;
   }
+  if (state.checkPending > 0) {
+    setCheckState("Check already running… " + checkElapsed());
+    return;
+  }
   $("setup-status").textContent = "Checking the local stack…";
+  state.pyError = "";
+  state.checkStarted = Date.now();
+  state.checkPending = 2;
+  setCheckState("Checking…");
   hostSend({ cmd: "modelCheck" });
   hostSend({ cmd: "pgHealth" });
 }
@@ -1414,7 +1486,9 @@ function renderSetup() {
   $("setup-rows").innerHTML = rows.map(setupRowHtml).join("");
   renderLicences(rows);
   state.liveReady = !!(bridge && allModelsReady(ollama, state.pyStatus));
-  if (bridge && state.modelStatus && !state.modelStatus.present) {
+  if (bridge && state.pyError) {
+    $("setup-status").textContent = "Python check failed: " + state.pyError + " Click Check again.";
+  } else if (bridge && state.modelStatus && !state.modelStatus.present) {
     $("setup-status").textContent = "Ollama is not answering at 127.0.0.1:11434. Install it, start it, then download the models below.";
   } else if (state.liveReady) {
     $("setup-status").textContent = "Every row is ready. The Ask box is live.";
@@ -1552,6 +1626,9 @@ function startLiveRun({ text, preset, filePreset, filePicked, fileLabel }) {
       if (state.liveRun && state.liveRun.status) state.liveRun.status.textContent = "Cancelling…";
     });
   }
+  state.liveRun.stripNode = "prompt";
+  pipeReset("prompt");
+  pset("prompt", "check");
   hostSend({
     cmd: "engineRun", runId: id, prompt: encodeURIComponent(text),
     kind: preset ? "preset" : "free", preset: preset || "",
@@ -1580,6 +1657,14 @@ function appendLiveStep(run, ev) {
   run.steps.appendChild(li);
   const t = $("thread");
   t.scrollTop = t.scrollHeight;
+  if (ev.stage === "handed_off") run.stripCloud = true;
+  if (ev.stage === "blocked") {
+    run.stripBlocked = true;
+    paintResult(run.stripNode || "privacy", { status: "red" });
+  } else {
+    const node = STRIP_BY_STAGE[ev.stage];
+    if (node) stripAdvance(run, node);
+  }
 }
 
 // Known-limit note markers: the engine's exact question-boundary strings.
@@ -1593,6 +1678,19 @@ function isBoundaryHold(res) {
   return BOUNDARY_HOLD.some((m) => text.includes(m));
 }
 
+// Citation chips: the engine pins every claim to a source row
+// ([cite: <hash>:row-N:M]). The hashes prove grounding but read as spam,
+// so answers render them as numbered chips with the full reference on hover.
+function citeHtml(text) {
+  const seen = [];
+  return esc(text).replace(/\[cite:\s*([^\]]+)\]/g, (m, ref) => {
+    let n = seen.indexOf(ref);
+    if (n < 0) { seen.push(ref); n = seen.length; }
+    else n += 1;
+    return '<sup class="cite" title="' + esc(ref) + '">[' + n + "]</sup>";
+  });
+}
+
 function routeChip(route) {
   if (route === "local") return '<span class="tag t-green">Kept local</span>';
   if (route === "deferred_cloud") return '<span class="tag t-amber">Handoff would go to cloud (cloud disabled)</span>';
@@ -1603,6 +1701,7 @@ function routeChip(route) {
 function finishLive(run, res) {
   if (!run || run.resultSeen) return;
   run.resultSeen = true;
+  stripFinish(run, res);
   if (run.card) {
     const cancel = run.card.querySelector("[data-livecancel]");
     if (cancel) cancel.remove();
@@ -1610,7 +1709,7 @@ function finishLive(run, res) {
   if (run.status) run.status.textContent = "";
   const failed = !res || res.route === "error";
   const answer = !failed && res.answer
-    ? '<div class="txt">' + esc(res.answer) + "</div>"
+    ? '<div class="txt">' + citeHtml(res.answer) + "</div>"
     : '<div class="txt">' + esc(res && res.error ? res.error : "The run ended without a result. Nothing left this PC.") + "</div>";
   const meta = [];
   if (!failed && res.latencyMs !== null && res.latencyMs !== undefined) {
@@ -1757,11 +1856,49 @@ $("testbtn").addEventListener("click", () => {
 });
 
 function setCloud(on) {
+  if (on && $("killbtn") && $("killbtn").disabled) {
+    $("cloudst").textContent = "Kill switch is on - restart the app to allow cloud calls again";
+    return;
+  }
   state.cloudOn = on;
   $("killbanner").hidden = on;
   $("cloudsw").classList.toggle("off", !on);
   $("cloudsw").setAttribute("aria-checked", on ? "true" : "false");
   $("cloudst").textContent = on ? "Cloud ON - redacted calls allowed" : "Cloud OFF - on-device answers only";
+}
+
+// Check-again progress next to the button: what is running, how long it
+// has taken, and how the last check ended. Overlapping clicks are refused
+// instead of stacking competing runs.
+function setCheckState(t) {
+  const el = $("check-state");
+  if (el) el.textContent = t;
+}
+function checkElapsed() {
+  const from = state.checkStarted || Date.now();
+  return Math.max(0, Math.round((Date.now() - from) / 1000)) + "s";
+}
+function checkSummary() {
+  const py = state.pyStatus || {};
+  const interp = py.python || {};
+  if (!interp.present) {
+    return "no interpreter found" + (interp.debug ? " (" + interp.debug + ")" : "");
+  }
+  const pkgs = ["torch", "transformers", "safetensors"].filter((n) => py[n]).length;
+  const pg = py.promptGuard || {};
+  const pgCount = ["86m", "22m"].filter((id) => pg[id] && pg[id].present).length;
+  return "py " + (interp.version || "?") + " " + (interp.exe || "") +
+    ", " + pkgs + "/3 pkgs, PG " + pgCount + "/2";
+}
+function noteCheckReply() {
+  if (state.checkPending > 0) state.checkPending -= 1;
+  if (state.checkPending > 0) {
+    setCheckState("Checking… " + checkElapsed());
+    return;
+  }
+  setCheckState(state.pyError
+    ? "Check failed: " + state.pyError
+    : "Checked in " + checkElapsed() + ": " + checkSummary());
 }
 
 // Connection result tag in Settings > Cloud model. Every Test press ends

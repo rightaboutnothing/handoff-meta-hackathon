@@ -30,10 +30,12 @@ const REQUIRED = [
   "app/src/engine/config.mjs",
   "app/src/engine/mock-engine.mjs",
   "app/src/engine/models.mjs",
+  "app/src/engine/cloud.mjs",
   "app/src/presets.mjs",
   "app/src/live-log.mjs",
   "app/src/savings-view.mjs",
   "app/tools/live-run.mjs",
+  "app/tools/python-detect.mjs",
   "app/tools/fetch-prompt-guard.py",
   "app/data/savings.json",
   "app/data/samples/customers.csv",
@@ -61,4 +63,42 @@ test("dist UI files are non-empty and savings data is example-marked", { skip: N
   assert.ok(html.includes("brand-logo"), "index.html must contain the brand logo");
   const savings = JSON.parse(readFileSync(join(dist, "app/data/savings.json"), "utf8"));
   assert.equal(savings.example, true, "shipped savings.json must stay example-marked");
+});
+
+test("every static import in shipped modules resolves to a shipped file", { skip: NEED_DIST }, async () => {
+  // Regression: tools/python-detect.mjs and src/engine/cloud.mjs were once
+  // imported by live-run.mjs but missing from dist, so every --health and
+  // --test-cloud run died on import with no stdout. This walks the import
+  // closure of the shipped UI tree (not dist, which may lag the sources).
+  const { readFileSync } = await import("node:fs");
+  const shipped = new Set(REQUIRED.filter((r) => r.endsWith(".mjs") || r.endsWith(".js"))
+    .map((r) => r.replace(/^app\//, "")));
+  const seen = new Set();
+  const queue = [...shipped].filter((r) => r.startsWith("src/") || r.startsWith("tools/"));
+  const missing = [];
+  while (queue.length) {
+    const rel = queue.pop();
+    if (seen.has(rel)) continue;
+    seen.add(rel);
+    let text = "";
+    try { text = readFileSync(join(root, rel), "utf8"); } catch { continue; }
+    for (const m of text.matchAll(/from\s+["'](\.[^"']+)["']/g)) {
+      const target = posixNormalize(posixDir(rel) + "/" + m[1]);
+      if (target.startsWith("node:")) continue;
+      if (!shipped.has(target)) missing.push(rel + " imports " + m[1]);
+      else if (!seen.has(target)) queue.push(target);
+    }
+  }
+  assert.deepEqual(missing, [], "unshipped imports: " + missing.join("; "));
+
+  function posixDir(p) { return p.split("/").slice(0, -1).join("/"); }
+  function posixNormalize(p) {
+    const parts = [];
+    for (const seg of p.split("/")) {
+      if (seg === "" || seg === ".") continue;
+      if (seg === "..") parts.pop();
+      else parts.push(seg);
+    }
+    return parts.join("/");
+  }
 });

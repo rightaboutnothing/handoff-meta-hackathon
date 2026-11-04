@@ -657,7 +657,8 @@ internal sealed class MainForm : Form
             await WithTimeout(
                 core.AddScriptToExecuteOnDocumentCreatedAsync(
                     "window.addEventListener('error', function (e) { " +
-                    "window.chrome.webview.postMessage('pageerror: ' + e.message); });" +
+                    "window.chrome.webview.postMessage('pageerror: ' + e.message + " +
+                    "' @ ' + e.filename + ':' + e.lineno + ':' + e.colno); });" +
                     "window.addEventListener('unhandledrejection', function (e) { " +
                     "window.chrome.webview.postMessage('unhandledrejection: ' + e.reason); });"
                 ), 5000, "page error hook").ConfigureAwait(true);
@@ -1265,14 +1266,35 @@ internal sealed class MainForm : Form
                 appDir, null,
                 (line) => { if (line != null) healthLines.Add(line); },
                 5, CancellationToken.None).ConfigureAwait(false);
-            string raw = "{}";
+            // A health line on stdout IS the success signal: node teardown
+            // after a big piped write can report an abnormal exit code even
+            // when every byte arrived, so the exit code alone must not fail
+            // a good check (and an empty one must say so on screen).
+            string raw = null;
             for (int i = healthLines.Count - 1; i >= 0; i--)
             {
                 string t = healthLines[i].Trim();
                 if (t.StartsWith("{") && t.EndsWith("}")) { raw = t; break; }
             }
-            PostJson(core, "{\"type\":\"pgHealth\",\"ok\":" + (r.Code == 0 ? "true" : "false") +
+            bool healthOk = raw != null;
+            if (!healthOk)
+            {
+                raw = "{}";
+            }
+            try
+            {
+                string head = raw == null ? "" : raw.Substring(0, Math.Min(400, raw.Length));
+                Program.LogLaunchInfo("setup", "health node=" + node + " engine=" + engineDir +
+                    " code=" + r.Code + " lines=" + healthLines.Count + " rawLen=" + raw.Length +
+                    " rawHead=" + head);
+            }
+            catch { }
+            string healthError = healthOk ? "" :
+                (r.Code == 0 ? "the health check printed nothing" :
+                "the health check exited with code " + r.Code + " and printed nothing");
+            PostJson(core, "{\"type\":\"pgHealth\",\"ok\":" + (healthOk ? "true" : "false") +
                 ",\"hasToken\":" + (EngineBridge.HasHfToken(Program.DataRoot) ? "true" : "false") +
+                (healthOk ? "" : ",\"error\":\"" + EngineBridge.JsonEscape(healthError) + "\"") +
                 ",\"health\":" + raw.Trim() + "}");
         }
         catch (Exception ex)
@@ -1580,7 +1602,7 @@ internal sealed class MainForm : Form
                 appDir, env,
                 (line) => { if (line != null) outs.Add(line); },
                 2, CancellationToken.None).ConfigureAwait(false);
-            string msg = "{\"type\":\"cloudTest\",\"ok\":false,\"error\":\"Network error\"}";
+            string msg = null;
             foreach (string line in outs)
             {
                 string t = line.Trim();
@@ -1589,6 +1611,12 @@ internal sealed class MainForm : Form
                     msg = t;
                     break;
                 }
+            }
+            if (msg == null)
+            {
+                // No result line: the probe died before reporting (missing
+                // module, crash). Name the exit instead of blaming the net.
+                msg = "{\"type\":\"cloudTest\",\"ok\":false,\"error\":\"Network error (probe printed nothing, exit " + r.Code + ")\"}";
             }
             PostJson(core, msg);
             Program.LogLaunchInfo("setup", "cloud test finished code=" + r.Code);
