@@ -6,6 +6,16 @@
 
 **Send the question, never the data.**
 
+## For judges: summary
+
+Handoff is a local-first Windows app that lets a small business use AI on its private files without sending them away. You attach a file, local Llama analyses it behind Llama Guard 3, Prompt Guard 2 and PII checks, and only masked text can ever reach Muse Spark.
+
+I started multi-model, trying several models and routing approaches, then ran a pre-registered local head-to-head of the Meta stack against the Google stack on synthetic data. In the sealed overnight run Meta blocked 18 of 18 prompt-injection attacks and Google blocked 0 of 18, and since injection hidden in business files is the core threat for this product, I built the app on Meta only.
+
+One honest caveat: the formal study verdict was inconclusive on accuracy and savings because Google kept more tasks local, so I claim Meta as the stronger guard, not proven better overall.
+
+Start at [Desktop app](#desktop-app), watch the [demo video](#demo-video), and see the numbers in [Final night-run results](#final-night-run-results).
+
 Handoff is a local-first private AI gateway for business files. Local models write bounded SQL, compute tables on the device, check answers against the evidence, and prepare only checked, anonymised proposals when a cloud handoff is needed. Personal values stay in a local vault and are restored locally. The goal is useful answers over company data with fewer cloud calls and an auditable boundary.
 
 This is a research prototype. Production dispatch is disabled. The final study made **zero cloud calls**, and neither stack has established production readiness or a compliance guarantee.
@@ -14,7 +24,7 @@ This branch is a **clean publication snapshot** of development commit `407f27b`.
 
 ## Demo video
 
-Demo video: [link coming]
+Demo video: https://youtu.be/j65dCtI1KdI
 
 ## Desktop app
 
@@ -134,9 +144,8 @@ The final study made zero cloud calls.
 
 ## Optional beta installer
 
-`HandoffSetup.exe` is attached to the GitHub Release as an optional beta
-convenience installer. It is not committed to git (Tom uploads it at
-release time).
+`HandoffSetup.exe` will be attached to the GitHub Release as an optional beta
+convenience installer. It is not committed to git.
 
 Known issues: "The installer can sit on the Installing screen for several
 minutes while it downloads missing prerequisites (Ollama is about 1GB)
@@ -164,7 +173,7 @@ if (!(Test-Path -LiteralPath .env)) {
 }
 ```
 
-Provider-key entries in `.env.example` are empty. Keep any real credentials in the ignored `.env` file. No Meta API key is needed for the static demo or the selected unit tests. Meta cloud access remains paused; do not use the historical API diagnostic scripts as a setup step. Keep cloud budgets unset or zero and production dispatch disabled.
+Provider-key entries in `.env.example` are empty. Keep any real credentials in the ignored `.env` file. No Meta API key is needed for the static demo or the selected unit tests. The final study made no cloud calls; do not use the historical API diagnostic scripts as a setup step. Keep cloud budgets unset or zero and production dispatch disabled.
 
 The self-contained **Stage 8 illustrative UI** can run without model calls, private results or configuration:
 
@@ -184,11 +193,10 @@ The measured local runtime was pinned headless **Ollama 0.40.13** on Windows. Py
 | Meta model | Local role |
 |---|---|
 | Llama 3.1 8B | Answer generation and bounded SQL planning |
-| Llama 3.2 3B | Text inspection and preparation |
 | Llama Guard 3 8B | Harmful-content screening |
 | Prompt Guard 2 86M | Injection screening, locked threshold 0.5 |
 
-The Google comparison stack uses Gemma 3 12B, Gemma 3 4B and ShieldGemma 2B. It has no native injection detector in this measured configuration. Prompt Guard 22M was an earlier comparison, not the final primary detector. Muse Spark 1.3 is the server-side Meta cloud target; it was not called in the final night run. Earlier retrieval work used local Ollama embeddings and a file-backed vector store; it is separate from the final SQL-engine measurement.
+The Google comparison stack uses Gemma 3 12B, Gemma 3 4B and ShieldGemma 2B. It has no native injection detector in this measured configuration. Prompt Guard 22M was an earlier comparison, not the final primary detector. Muse Spark 1.3 is the server-side Meta cloud target; it was not called in the final night run. Earlier retrieval work used local Ollama embeddings and a file-backed vector store; it is separate from the final SQL-engine measurement. The research preparation role used Llama 3.2 3B; the desktop app does not need it.
 
 ```mermaid
 flowchart LR
@@ -224,7 +232,7 @@ Benign-task holds include correct PII/SQL/grounding holds and unavailable cloud 
 
 In A4, Meta produced 56 local control answers: 29 correct, 11 wrong and 16 ungraded. Google produced 50: 38 correct, 4 wrong and 8 ungraded. These control results do not establish router savings. Both SMS demos failed an independent capacity/draft contract despite provisional acceptance.
 
-**Registered verdict: Inconclusive; retain both research stacks.** The original 150-item whole-stack retirement rule does not apply to this reduced engine frame. Google delivered more useful local answers and lower latency; Meta caught more of the 18 attacks. Neither result certifies future traffic. The 8B and 12B answerers, preparation models and detectors differ, so this is a whole-stack comparison.
+**Registered verdict: Inconclusive; retain both research stacks.** The original 150-item whole-stack retirement rule does not apply to this reduced engine frame. Google delivered more useful local answers and lower latency; Meta caught more of the 18 attacks. Neither result certifies future traffic. The 8B and 12B answerers, preparation models and detectors differ, so this is a whole-stack comparison. Product decision after the study: because Meta caught every attack and Google caught none, the desktop app is built on the Meta stack only; the Google stack remains in this repo as research.
 
 Actual cloud fees were **US$0**. No equivalent cloud baseline or measured cash saving exists for this run. The morning report includes a clearly labelled hypothetical fee estimate using an assumed token budget and published reference tariff; it is not an invoice, net ROI or measured cloud-quality comparison. Wrong, blocked, deferred and ungraded answers earn no savings credit.
 
