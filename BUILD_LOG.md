@@ -1570,8 +1570,8 @@ Explicit authorization covered exiting only Ollama tray PID24344; its executable
 **STOP after the authorized listener diagnosis:** the pinned headless runtime is now running, but the original Ollama tray app is also running. The existing no-tray preflight rejects it with `META_REWRITE_STUDY_PINNED_LISTENER_REQUIRED`. No check, pin or threshold was changed or bypassed, and the tray app was not closed. [Full metadata-only diagnosis](results/2026-10-30-meta-rewrite-study-v1/listener-diagnostic.json).
 
 - Captured the original underlying subprocess error: `CmdletizationQuery_NotFound,Get-NetTCPConnection` / `CimJobException`, meaning no listening TCP object on port11434. Independent netstat and process inventory both confirmed absence. The pinned executable hash matched.
-- Started the existing verified headless startup script under the explicit conditional authorization, preserving the existing local identity and pins. Listener PID**37852**, executable `C:\Users\itoma\AppData\Local\Handoff\ollama-pins\0.40.13\ollama.exe`, local API version**0.40.13**. Binary and983 library hashes passed the unchanged verifier.
-- The exact process check now returns `listeners:1,allListeningPinned:true,trayRunning:true,setupRunning:false`. The additional tray PID is**24344**, executable `C:\Users\itoma\AppData\Local\Programs\Ollama\ollama app.exe`. Windows file-version metadata is absent; no tray version is invented.
+- Started the existing verified headless startup script under the explicit conditional authorization, preserving the existing local identity and pins. Listener executable `%LOCALAPPDATA%\Handoff\ollama-pins\0.40.13\ollama.exe`, local API version**0.40.13**. Binary and983 library hashes passed the unchanged verifier.
+- The exact process check now returns `listeners:1,allListeningPinned:true,trayRunning:true,setupRunning:false`. The additional tray executable is `%LOCALAPPDATA%\Programs\Ollama\ollama app.exe`. Windows file-version metadata is absent; no tray version is invented.
 
 | Check / stage | Result |
 |---|---|

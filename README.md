@@ -12,6 +12,16 @@ This is a research prototype. Production dispatch is disabled. The final study m
 
 This branch is a **clean publication snapshot** of development commit `407f27b`. The full development history is kept privately. Private datasets, runtime configuration, model weights, vaults, checkpoints, credentials and unreviewed results are deliberately absent. The branch has one root commit and no development-history parents.
 
+## Demo video
+
+Demo video: [link coming]
+
+## Desktop app
+
+The Handoff desktop app (Windows), with a self-installing setup, is being added to this repository.
+
+Installer and screenshots: [coming]
+
 ## Setup and what this snapshot can run
 
 Use Node.js 24 or newer and npm. Install dependencies without invoking historical data-generation hooks:
