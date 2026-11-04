@@ -17,7 +17,7 @@ const privateSegments=new Set(['.git','.logs','.handoff','.cache','.codex','.aws
 const newResults=/^results\/(?:2026-11-02-(?:engine-build(?:-v2)?|engine-inspection-dev|stack-study|tuesday-fix)|2026-11-03-(?:phase-ab|phase-a))\//;
 const binary=/\.(?:png|jpe?g|webp|gif|ico|xlsx|docx|pdf)$/i;
 const text=/\.(?:mjs|cjs|js|ts|tsx|css|html|md|txt|json|jsonl|csv|yaml|yml|ps1|py)$/i;
-const codeOrDocs=/^(?:(?:src|scripts|tests|config|docs|dashboard)\/|demo\/)/;
+const codeOrDocs=/^(?:(?:src|scripts|tests|config|docs|dashboard|app)\/|demo\/)/;
 const allowedRootDocs=new Set(['README','README.md','METHOD','METHOD.md','BUILD_LOG','BUILD_LOG.md','LICENSE','LICENSE.md','BLOCKED','BLOCKED.md','MORNING_REPORT.md','TUESDAY_REPORT.md']);
 const maxTextBytes=5*1024*1024,maxBinaryBytes=20*1024*1024;
 
@@ -31,7 +31,7 @@ export function validateEnginePublicationPath(input,{explicitResult=false}={}){
  if(explicitResult)need(newResults.test(file),'ENGINE_PUBLICATION_EXPLICIT_RESULT_PATH_FORBIDDEN');
  const isResult=newResults.test(file);
  need(file==='.env.example'||file==='.gitignore'||allowedRootDocs.has(file)||/^(?:package(?:-lock)?\.json)$/.test(file)||codeOrDocs.test(file)||isResult,'ENGINE_PUBLICATION_PATH_OUTSIDE_ALLOWLIST');
- need(file==='.env.example'||file==='.gitignore'||file==='LICENSE'||text.test(file)||binary.test(file),'ENGINE_PUBLICATION_FILE_TYPE_FORBIDDEN');
+ const appSource=/^app\/[^\0\r\n]+\.(?:cs|csproj|svg)$/i;need(file==='.env.example'||file==='app/.env.example'||file==='.gitignore'||file==='LICENSE'||text.test(file)||binary.test(file)||appSource.test(file),'ENGINE_PUBLICATION_FILE_TYPE_FORBIDDEN');
  // Raw datasets cannot be smuggled into the publication roots as assets.
  need(!/(?:^|\/)(?:gpqa|attack|jailbreak|protected-corpus)[^/]*\.(?:jsonl|csv|txt|md)$/i.test(file),'ENGINE_PUBLICATION_PROTECTED_DATA_PATH_FORBIDDEN');
  return{file,isResult,isBinary:binary.test(file)};

@@ -18,9 +18,137 @@ Demo video: [link coming]
 
 ## Desktop app
 
-The Handoff desktop app (Windows), with a self-installing setup, is being added to this repository.
+The Handoff desktop app (Windows), with a self-installing setup, lives in
+`app/` in this repository. Source, installer source, tests and the
+synthetic demo spreadsheet are all committed there.
 
-Installer and screenshots: [coming]
+## Run it (desktop app): manual install
+
+The manual source install below is the primary, fully supported path.
+Follow these steps on Windows from a fresh clone:
+
+```powershell
+git clone https://github.com/rightaboutnothing/handoff-meta-hackathon
+cd handoff-meta-hackathon\app
+```
+
+All commands below run from the `app/` folder of the clone.
+
+Prerequisites, all from official sources. This is everything the app's
+First-run setup checks, in the same words:
+
+- Windows 10/11 with the WebView2 runtime (already in Windows):
+  `https://go.microsoft.com/fwlink/p/?LinkId=2124703`
+- Node.js 24+ x64: `https://nodejs.org/en/download`
+- Python 3.12+ x64: `https://www.python.org/downloads/` (tick "Add to
+  PATH" during install). Setup accepts any Python >= 3.12, comparing
+  major and minor versions as numbers, and prefers the py launcher's
+  newest 3.12+ install. The WindowsApps alias is ignored, a HANDOFF_PYTHON
+  environment variable overrides everything, Check again always
+  re-detects (nothing is cached), and the same interpreter runs the
+  package install and Prompt Guard.
+- Ollama: `https://ollama.com/download`, with these pulls (about
+  11.5 GB of models in total; skip any row already present):
+
+```powershell
+ollama pull llama3.1:8b            # Local answers, 4.9 GB, Llama 3.1 Community Licence
+ollama pull llama-guard3:8b        # Safety screening, 4.9 GB, Llama 3.1 Community Licence
+ollama pull nomic-embed-text:v1.5  # Retrieval embeddings, 274 MB, Apache 2.0
+```
+
+- Python packages for Prompt Guard (`torch`, `transformers`,
+  `safetensors`, about 2 GB): Setup installs them with one pip run
+  using the detected Python, or run the same install yourself:
+
+```powershell
+py -3.12 -m pip install --upgrade torch transformers safetensors huggingface_hub
+```
+
+- Meta Llama Prompt Guard 2 (gated Hugging Face repos: accept the
+  licence on each page and create a read-only token, entered in Setup
+  and stored only on the PC, never in the repo):
+  `https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M`
+  (injection screening, primary, about 1.2 GB) and
+  `https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-22M`
+  (comparison, about 300 MB), shown in Setup as "Gated Hugging Face
+  repo".
+- Meta Model API key for the optional Muse Spark cloud handoff (see
+  below): entered in Settings by an Admin; cloud stays off by default.
+
+Troubleshooting: if Python shows Missing, install it with PATH ticked,
+restart Handoff and click Check again.
+
+Run the app test suites (offline). Build-artifact checks (dist/,
+packaged-exe checks) report as skipped until you build below; every
+source check passes:
+
+```powershell
+node --test tests/*.test.mjs
+$msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
+& $msbuild setup/tests/SetupTests.csproj /p:Configuration=Release
+.\setup\tests\bin\Release\SetupTests.exe
+```
+
+Start the web UI locally (live local engine; needs the models above):
+
+```powershell
+python -m http.server 8099
+```
+
+Then open `http://127.0.0.1:8099/index.html` in a browser.
+
+Headless engine check against your Ollama models (no cloud call):
+
+```powershell
+node tools/live-run.mjs --help
+```
+
+Build the desktop exe and start it:
+
+```powershell
+Copy-Item setup/app.manifest.txt setup/app.manifest
+```
+
+`setup/app.manifest` ships as `app.manifest.txt` because the publication
+scanner has no `.manifest` type; the content is byte-identical, and the
+copy above restores the name MSBuild expects. Then place the WebView2 SDK
+binaries in `host/lib` (git-excluded): install the
+`Microsoft.Web.WebView2` NuGet package and copy its `runtimes` loader plus
+the managed assemblies there. Then:
+
+```powershell
+python tools/build-dist.py
+.\dist\Handoff.exe
+```
+
+Cloud step key (Muse Spark, optional, stays OFF by default): open
+Settings > Cloud model as an Admin, paste the Meta Model API key into
+the masked input and press Save (Clear removes it). The key is stored
+in `%LOCALAPPDATA%\Handoff\handoff-config.json`, the same local file
+the engine reads, shown back only as `Key saved ••••last4`,
+and Test connection makes one fixed one-word probe call and shows
+Connected or the exact error. Manual fallback: set the `MODEL_API_KEY`
+environment variable before launching the app. (`app/.env`, copied from
+`app/.env.example`, records the same variable name; never commit it.)
+The final study made zero cloud calls.
+
+## Optional beta installer
+
+`HandoffSetup.exe` is attached to the GitHub Release as an optional beta
+convenience installer. It is not committed to git (Tom uploads it at
+release time).
+
+Known issues: "The installer can sit on the Installing screen for several
+minutes while it downloads missing prerequisites (Ollama is about 1GB)
+and shows no detailed progress; on the Components page the scroll
+position can reset. If it stalls, use the manual install above."
+
+## Built during the event
+
+Everything under `app/` was built during the hackathon; the front end was
+built with Muse Spark. The app calls Muse Spark through the Meta Model
+API for the cloud step, and local Meta open-weights models (Llama 3.1 8B,
+Llama Guard 3, Prompt Guard) for the private step.
 
 ## Setup and what this snapshot can run
 

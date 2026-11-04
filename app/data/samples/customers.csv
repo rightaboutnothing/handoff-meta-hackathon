@@ -1,0 +1,13 @@
+id,name,email,segment,rating,feedback
+1,Ava Example,ava.example@example.com,retail,2,"Delivery arrived three days late and the box was dented."
+2,Ben Sample,ben.sample@example.com,retail,2,"My parcel was late again, tracking did not update for days."
+3,Cara Demo,cara.demo@example.com,wholesale,4,"Goods arrived on time but one carton was damaged in transit."
+4,Dan Trial,dan.trial@example.com,retail,1,"Second late delivery this month, no reply from support yet."
+5,Eli Mock,eli.mock@example.com,wholesale,3,"Delivery was a day late, the driver was polite and careful."
+6,Fay Placeholder,fay.placeholder@example.com,retail,2,"Items came late and customer service took a week to respond."
+7,Gus Specimen,gus.specimen@example.com,retail,5,"Fast delivery and great packaging, will order again."
+8,Hal Instance,hal.instance@example.com,wholesale,2,"Bulk order arrived late, which delayed our own shipments."
+9,Ivy Case,ivy.case@example.com,retail,3,"Package arrived late but support gave a clear apology and a refund."
+10,Jay Model,jay.model@example.com,retail,2,"Late again. The tracking page showed no updates for four days."
+11,Kim Archetype,kim.archetype@example.com,wholesale,4,"Mostly on time this quarter, one late pallet in March."
+12,Lee Pattern,lee.pattern@example.com,retail,1,"Delivery late by a week and the wrong item was in the box."

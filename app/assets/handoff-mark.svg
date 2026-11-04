@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Handoff mark">
+  <title>Handoff mark</title>
+  <rect x="14" y="14" width="17" height="36" rx="8.5" fill="#0C6CFF" transform="rotate(24 22.5 32)"/>
+  <rect x="33.5" y="14" width="17" height="36" rx="8.5" fill="#50ADFF" transform="rotate(24 42 32)"/>
+</svg>

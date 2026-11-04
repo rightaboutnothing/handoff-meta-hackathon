@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <OutputType>Exe</OutputType>
+    <OutputPath>bin\Release\</OutputPath>
+    <AssemblyName>SetupTests</AssemblyName>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>HandoffSetup</RootNamespace>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Net.Http" />
+    <Compile Include="Tests.cs" />
+    <Compile Include="ProgramStub.cs" />
+    <Compile Include="..\..\host\EngineBridge.cs" />
+    <Compile Include="..\Prereqs.cs" />
+    <Compile Include="..\SetupControls.cs" />
+    <Compile Include="..\SetupForm.cs" />
+    <Compile Include="..\SetupWizard.cs" />
+    <Compile Include="..\..\host\PythonDetect.cs" />
+    <EmbeddedResource Include="..\..\assets\handoff.ico">
+      <LogicalName>handoff.ico</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
